@@ -21,6 +21,12 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Query
+import com.n3t.mobile.data.model.user.ChangePasswordRequest
+import com.n3t.mobile.data.model.user.UpdateProfileRequest
+import com.n3t.mobile.data.model.location.LocationRequest
+import com.n3t.mobile.data.model.location.LocationResponse
+import retrofit2.http.DELETE
+import retrofit2.http.PUT
 
 interface N3TApiService {
 
@@ -67,7 +73,29 @@ interface N3TApiService {
     fun deleteLicensePlate(@Body body: RequestDeleteLicensePlate): Call<JsonElement>
 
 
-    // ====== PROFILE ======
+    // ====== PROFILE / USER ======
     @GET(ApiEndPoint.USER_PROFILE_APP)
     fun getUserProfile(): Call<JsonElement>
+
+    @PUT(ApiEndPoint.USER_PROFILE_APP)
+    fun updateUserProfile(@Body request: UpdateProfileRequest): Call<JsonElement>
+
+    @POST(ApiEndPoint.CHANGE_PASSWORD)
+    fun changePassword(@Body request: ChangePasswordRequest): Call<JsonElement>
+
+    @DELETE(ApiEndPoint.DELETE_ACCOUNT)
+    fun deleteAccount(): Call<JsonElement>
+
+    // ====== LOCATION ======
+    @POST(ApiEndPoint.LOCATION_FAVORITE)
+    fun addFavoriteLocation(@Body request: LocationRequest): Call<JsonElement>
+
+    @GET(ApiEndPoint.LOCATION_FAVORITE)
+    fun getFavoriteLocations(): Call<ApiResponse<List<LocationResponse>>>
+
+    @POST(ApiEndPoint.LOCATION_HISTORY)
+    fun saveSearchHistory(@Body request: LocationRequest): Call<JsonElement>
+
+    @GET(ApiEndPoint.LOCATION_RECENT)
+    fun getRecentLocations(): Call<ApiResponse<List<LocationResponse>>>
 }

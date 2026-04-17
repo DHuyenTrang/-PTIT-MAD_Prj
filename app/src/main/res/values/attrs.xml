@@ -57,6 +57,9 @@
         <attr name="icon" />
     </declare-styleable>
 
+    <declare-styleable name="VoiceAssistantOverlayWidget">
+    </declare-styleable>
+
     <declare-styleable name="GofaSpeedBoard">
         <attr name="size" />
         <attr name="speedLimit" format="integer" />

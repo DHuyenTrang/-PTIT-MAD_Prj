@@ -5,7 +5,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.n3t.mobile.R
-import com.n3t.mobile.core.widgets.GofaCell
 import com.n3t.mobile.core.widgets.GofaCellCustom
 import com.n3t.mobile.core.widgets.getBorderType
 import com.n3t.mobile.data.model.search_map.ResultPlaceDetail

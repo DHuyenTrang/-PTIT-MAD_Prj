@@ -485,6 +485,9 @@ class MapFragment : Fragment() {
     private fun setupUI() {
         // Setup PlaceTypeSession widget
         binding.bottomSheetDashboard.widgetSessionPlaceType.setupData()
+        
+        // Setup Search Fine (License Plate) widget
+        binding.bottomSheetDashboard.searchFineWidget.setUpData()
     }
 
     // endregion
