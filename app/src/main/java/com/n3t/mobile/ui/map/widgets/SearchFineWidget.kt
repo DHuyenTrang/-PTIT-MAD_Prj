@@ -37,7 +37,8 @@ class SearchFineWidget(
     attrs: AttributeSet? = null
 ) : LinearLayoutCompat(context, attrs), CallBackBottomSheet, CallBackDeleteLicensePlate {
 
-    var binding: WidgetSearchFineBinding
+    var binding: WidgetSearchFineBinding =
+        WidgetSearchFineBinding.inflate(LayoutInflater.from(context), this, true)
     private val licensePlateViewModel by inject<LicensePlateViewModel>(LicensePlateViewModel::class.java)
     
     private var searchFineAdapter = SearchFineAdapter(this, emptyList())
@@ -49,7 +50,6 @@ class SearchFineWidget(
     private var currentDialog: BottomSheetDialog? = null
 
     init {
-        binding = WidgetSearchFineBinding.inflate(LayoutInflater.from(context), this, true)
         bindingDialog.tvError.visibility = View.GONE
     }
 

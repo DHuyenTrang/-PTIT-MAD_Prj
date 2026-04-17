@@ -29,12 +29,12 @@ val viewModelModule = module {
     viewModel { ForgotPasswordViewModel(get()) }
     viewModel { VerifyOtpViewModel(get(), get()) }
     viewModel { SplashViewModel(get()) }
-    viewModel { MapViewModel(get()) }
+    viewModel { MapViewModel(get(), get(), get()) }
     viewModel { SearchViewModel(get()) }
     viewModel { DetailPlaceViewModel(get()) }
     viewModel { RoutingViewModel(get()) }
-    viewModel { NavigationViewModel() }
-    viewModel { SettingViewModel(get()) }
+    viewModel { NavigationViewModel(get()) }
+    viewModel { SettingViewModel(get(), get()) }
     viewModel { SavePlaceViewModel(get(), get()) }
     viewModel { LicensePlateViewModel(get()) }
     viewModel { VoiceAssistantViewModel(get()) }

@@ -88,6 +88,9 @@ import com.n3t.mobile.view_model.license_plate.LicensePlateViewModel
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
+import com.n3t.mobile.data.repositories.PlaceRepository
+import com.n3t.mobile.data.model.api_util.whenLeftRight
+import com.n3t.mobile.view_model.setting.AppSettingViewModel
 
 /**
  * MapFragment — displays Mapbox map with location tracking, gestures, bottom sheet dashboard,
@@ -101,7 +104,9 @@ class MapFragment : Fragment() {
     private val mapViewModel: MapViewModel by activityViewModel()
     private val voiceAssistantViewModel: VoiceAssistantViewModel by activityViewModel()
     private val licensePlateViewModel: LicensePlateViewModel by activityViewModel()
+    private val appSettingViewModel: AppSettingViewModel by inject()
     private val appStore: AppStore by inject()
+    private val placeRepository: PlaceRepository by inject()
 
     // Map references
     private lateinit var mapView: MapView
@@ -208,7 +213,7 @@ class MapFragment : Fragment() {
         startLocationTracking()
 
         // Load custom map style
-        val styleUrl = mapViewModel.getCurrentStyleUrl()
+        val styleUrl = appSettingViewModel.mapStyleURLStr.value ?: mapViewModel.getCurrentStyleUrl()
         mapView.mapboxMap.loadStyle(styleUrl) { style ->
             setupMapStyle(style)
             addStationImages(style)
@@ -217,14 +222,16 @@ class MapFragment : Fragment() {
 
     private fun setupMapStyle(style: Style) {
         // Apply light preset based on theme
+        val isDark = appSettingViewModel.isDarkMode.value ?: false
+        val preset = if (isDark) "night" else "day"
         val styleImportId = style.getStyleImports().firstOrNull()?.id
         styleImportId?.let {
-            style.setStyleImportConfigProperty(it, "lightPreset", com.mapbox.bindgen.Value.valueOf("day"))
+            style.setStyleImportConfigProperty(it, "lightPreset", com.mapbox.bindgen.Value.valueOf(preset))
         }
     }
 
-    private fun reloadMapStyle(mapStyleURL: MapStyleURL) {
-        mapView.mapboxMap.loadStyle(mapStyleURL.getStyleUrl()) { style ->
+    private fun reloadMapStyle(styleUrl: String) {
+        mapView.mapboxMap.loadStyle(styleUrl) { style ->
             setupMapStyle(style)
             addStationImages(style)
             // Re-render station markers after style reload
@@ -692,13 +699,37 @@ class MapFragment : Fragment() {
                 }
             }
             is VoiceAssistantIntent.NavigateTo -> {
-                ttsManager?.speak("Đang tìm kiếm ${intent.destination}") {
+                ttsManager?.speak("Đang tìm kiếm và dẫn đường đến ${intent.destination}") {
                     activity?.runOnUiThread {
                         voiceAssistantViewModel.onIntentExecuted()
-                        val searchIntent = Intent(requireContext(), SearchActivity::class.java).apply {
-                            putExtra("query", intent.destination)
+                        
+                        viewLifecycleOwner.lifecycleScope.launch {
+                            val locationStr = mapViewModel.currentLocation.value?.let { CoordinateModel(it.latitude, it.longitude) }
+                            val result = placeRepository.searchSuggestions(intent.destination, locationStr, "")
+                            result.whenLeftRight(
+                                left = {
+                                    Toast.makeText(requireContext(), "Không tìm thấy địa điểm", Toast.LENGTH_SHORT).show()
+                                },
+                                right = { suggestions ->
+                                    val first = suggestions.firstOrNull()
+                                    if (first != null) {
+                                        viewLifecycleOwner.lifecycleScope.launch {
+                                            val detailResult = placeRepository.getPlaceDetail(first.placeId, "")
+                                            detailResult.whenLeftRight(
+                                                left = {
+                                                    Toast.makeText(requireContext(), "Không thể lấy chi tiết địa điểm", Toast.LENGTH_SHORT).show()
+                                                },
+                                                right = { detail ->
+                                                    navigateToRouting(detail)
+                                                }
+                                            )
+                                        }
+                                    } else {
+                                        Toast.makeText(requireContext(), "Không tìm thấy địa điểm", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            )
                         }
-                        startActivity(searchIntent)
                     }
                 }
             }
@@ -849,14 +880,23 @@ class MapFragment : Fragment() {
     // region Feature 12: Observe ViewModel (Map Style + Stations)
 
     private fun observeViewModel() {
+        // Observe LiveData from AppSettingViewModel outside coroutines
+        appSettingViewModel.mapStyleURLStr.observe(viewLifecycleOwner) { styleUrl ->
+            reloadMapStyle(styleUrl)
+        }
+
+        appSettingViewModel.isDarkMode.observe(viewLifecycleOwner) { isDark ->
+            mapView.mapboxMap.style?.let { style ->
+                val preset = if (isDark) "night" else "day"
+                val styleImportId = style.getStyleImports().firstOrNull()?.id
+                styleImportId?.let {
+                    style.setStyleImportConfigProperty(it, "lightPreset", com.mapbox.bindgen.Value.valueOf(preset))
+                }
+            }
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                // Observe map style changes
-                launch {
-                    mapViewModel.mapStyle.collect { mapStyleURL ->
-                        reloadMapStyle(mapStyleURL)
-                    }
-                }
 
                 // Observe station data changes
                 launch {

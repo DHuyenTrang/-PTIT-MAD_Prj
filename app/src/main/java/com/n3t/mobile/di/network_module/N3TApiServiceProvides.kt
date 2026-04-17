@@ -17,7 +17,7 @@ fun providesN3TApiService(
     client: OkHttpClient,
 ): N3TApiService {
     return Retrofit.Builder()
-        .baseUrl("http://192.168.1.4:8080/")
+        .baseUrl("http://192.168.2.15:8080/")
         .addConverterFactory(GsonConverterFactory.create(factory))
         .client(client)
         .build()
@@ -72,7 +72,7 @@ fun providesStationApiService(
     client: OkHttpClient,
 ): StationApiService {
     return Retrofit.Builder()
-        .baseUrl("http://192.168.1.4:8000/")
+        .baseUrl("http://192.168.2.15:8000/")
         .addConverterFactory(GsonConverterFactory.create(factory))
         .client(client)
         .build()

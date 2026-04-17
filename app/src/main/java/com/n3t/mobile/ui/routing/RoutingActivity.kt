@@ -12,10 +12,13 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.activity.OnBackPressedCallback
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mapbox.geojson.Point
 import com.mapbox.maps.CameraOptions
 import com.mapbox.maps.plugin.annotation.annotations
+import androidx.core.graphics.drawable.toBitmap
+import com.n3t.mobile.utils.extensions.getBitmap
 import com.mapbox.maps.plugin.annotation.generated.PointAnnotationManager
 import com.mapbox.maps.plugin.annotation.generated.PointAnnotationOptions
 import com.mapbox.maps.plugin.annotation.generated.createPointAnnotationManager
@@ -36,11 +39,13 @@ import java.io.Serializable
 import kotlin.math.max
 import kotlin.math.min
 import androidx.core.view.isVisible
+import org.koin.android.ext.android.inject
 
 class RoutingActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRoutingBinding
     private val viewModel: RoutingViewModel by viewModel()
+    private val appSettingViewModel: com.n3t.mobile.view_model.setting.AppSettingViewModel by inject()
 
     private lateinit var routeAdapter: ItemRouteDetailAdapter
     private var pointManager: PointAnnotationManager? = null
@@ -73,10 +78,32 @@ class RoutingActivity : AppCompatActivity() {
         setupViews()
         observeViewModel()
         loadRoutes()
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                navigateToDashboard()
+            }
+        })
+    }
+
+    private fun navigateToDashboard() {
+        val i = Intent(this, com.n3t.mobile.ui.dashboard.DashboardActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        }
+        startActivity(i)
+        finish()
     }
 
     private fun setupMap() {
-        binding.mapView.mapboxMap.loadStyle(MapStyleURL.DEFAULT.getStyleUrl()) {
+        val styleUrl = appSettingViewModel.mapStyleURLStr.value ?: MapStyleURL.DEFAULT.getStyleUrl()
+        binding.mapView.mapboxMap.loadStyle(styleUrl) { style ->
+            val isDark = appSettingViewModel.isDarkMode.value ?: false
+            val preset = if (isDark) "night" else "day"
+            val styleImportId = style.getStyleImports().firstOrNull()?.id
+            styleImportId?.let { id ->
+                style.setStyleImportConfigProperty(id, "lightPreset", com.mapbox.bindgen.Value.valueOf(preset))
+            }
+            
             pointManager = binding.mapView.annotations.createPointAnnotationManager()
             drawLineUtils = com.n3t.mobile.utils.DrawLineUtils(binding.mapView.mapboxMap)
             renderEndpoints()
@@ -100,7 +127,7 @@ class RoutingActivity : AppCompatActivity() {
         binding.bottomSheetRoute.btnAddDestination.visibility = View.GONE
         binding.bottomSheetRoute.btnSwap.visibility = View.GONE
 
-        binding.bottomSheetRoute.btnClose.setOnClickListener { finish() }
+        binding.bottomSheetRoute.btnClose.setOnClickListener { navigateToDashboard() }
         binding.bottomSheetRoute.btnStart.setOnClickListener {
             val selectedRoute = viewModel.uiState.value.selectedRoute ?: return@setOnClickListener
             val from = origin ?: return@setOnClickListener
@@ -141,6 +168,16 @@ class RoutingActivity : AppCompatActivity() {
     }
 
     private fun observeViewModel() {
+        appSettingViewModel.isDarkMode.observe(this) { isDark ->
+            binding.mapView.mapboxMap.style?.let { style ->
+                val preset = if (isDark) "night" else "day"
+                val styleImportId = style.getStyleImports().firstOrNull()?.id
+                styleImportId?.let { id ->
+                    style.setStyleImportConfigProperty(id, "lightPreset", com.mapbox.bindgen.Value.valueOf(preset))
+                }
+            }
+        }
+
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
@@ -195,8 +232,23 @@ class RoutingActivity : AppCompatActivity() {
         val to = destination ?: return
 
         manager.deleteAll()
-        manager.create(PointAnnotationOptions().withPoint(Point.fromLngLat(from.longitude, from.latitude)))
-        manager.create(PointAnnotationOptions().withPoint(Point.fromLngLat(to.longitude, to.latitude)))
+
+        val icon = ContextCompat.getDrawable(this, R.drawable.ic_circle_border_white)
+        icon?.toBitmap()?.let { bitmap ->
+            manager.create(
+                PointAnnotationOptions()
+                    .withPoint(Point.fromLngLat(from.longitude, from.latitude))
+                    .withIconImage(bitmap)
+            )
+        }
+
+        val destinationBinding = com.n3t.mobile.databinding.ViewGofaDestinationAnnotationBinding.inflate(layoutInflater)
+        val destBitmap = destinationBinding.root.getBitmap()
+        manager.create(
+            PointAnnotationOptions()
+                .withPoint(Point.fromLngLat(to.longitude, to.latitude))
+                .withIconImage(destBitmap)
+        )
     }
 
     private fun focusCameraForAllRoutes(routes: List<RouteOptionUiModel>) {

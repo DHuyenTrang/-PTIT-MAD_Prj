@@ -46,6 +46,8 @@ import com.mapbox.maps.extension.style.layers.properties.generated.LineJoin
 import com.mapbox.maps.extension.style.sources.generated.geoJsonSource
 import com.mapbox.services.android.navigation.v5.NavigationMapRoute
 import com.n3t.mobile.view_model.setting.AppSettingViewModel
+import com.n3t.mobile.data.model.common.MapStyleURL
+import com.n3t.mobile.data.model.common.getStyleUrl
 import org.koin.android.ext.android.inject
 
 class MoveHistoryDetailFragment : Fragment() {
@@ -77,11 +79,8 @@ class MoveHistoryDetailFragment : Fragment() {
         _binding?.let {
             mapView = it.mapView
             
-            mapView?.mapboxMap?.loadStyle(Style.MAPBOX_STREETS) { style ->
-                setupLocationPuck()
-                drawTrackingHistory(style)
-                updateMapStyle(style)
-            }
+            // Map style loading will be handled by the observer in listenLiveData()
+            setupLocationPuck()
         }
     }
 
@@ -199,6 +198,20 @@ class MoveHistoryDetailFragment : Fragment() {
 
     @SuppressLint("SetTextI18n")
     private fun listenLiveData() {
+        // Observe Map Style and Theme
+        appSettingViewModel.mapStyleURLStr.observe(viewLifecycleOwner) { styleUrl ->
+            mapView?.mapboxMap?.loadStyle(styleUrl) { style ->
+                drawTrackingHistory(style)
+                updateMapStyle(style)
+            }
+        }
+
+        appSettingViewModel.isDarkMode.observe(viewLifecycleOwner) { isDark ->
+            mapView?.mapboxMap?.style?.let { style ->
+                updateMapStyle(style)
+            }
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -285,10 +298,11 @@ class MoveHistoryDetailFragment : Fragment() {
     }
 
     private fun updateMapStyle(style: Style) {
-        _binding?.let {
-            appSettingViewModel.themeMode.observe(viewLifecycleOwner) {
-                // Future Implementation for Theme Loading
-            }
+        val isDark = appSettingViewModel.isDarkMode.value ?: false
+        val preset = if (isDark) "night" else "day"
+        val styleImportId = style.getStyleImports().firstOrNull()?.id
+        styleImportId?.let {
+            style.setStyleImportConfigProperty(it, "lightPreset", com.mapbox.bindgen.Value.valueOf(preset))
         }
     }
 

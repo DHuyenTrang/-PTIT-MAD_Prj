@@ -27,6 +27,7 @@
         android:networkSecurityConfig="@xml/network_security_config">
         <activity
             android:name=".ui.splash_screen.SplashScreenActivity"
+            android:theme="@style/SplashTheme"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

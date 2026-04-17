@@ -39,6 +39,10 @@ class SettingFragment : Fragment() {
                 result.data?.data?.let { uri ->
                     selectedImageUri = uri
                     binding.ivAvatar.setImageURI(uri)
+                    
+                    val displayName = appStore.getDisplayName()
+                    val phoneNumber = appStore.getPhoneNumber()
+                    viewModel.updateProfileAvatar(requireContext(), uri, displayName, phoneNumber)
                 }
             }
         }
@@ -61,11 +65,10 @@ class SettingFragment : Fragment() {
 
     private fun loadUserData() {
         val displayName = appStore.getDisplayName()
-        val phoneNumber = appStore.getPhoneNumber()
+        val email = appStore.getPhoneNumber()
 
         binding.tvDisplayName.text = displayName ?: "Người dùng"
-        binding.etName.setText(displayName ?: "")
-        binding.etEmail.setText(phoneNumber ?: "")
+//        binding.etEmail.setText(email ?: "")
     }
 
     private fun setupListeners() {
@@ -120,6 +123,12 @@ class SettingFragment : Fragment() {
                             }
                             startActivity(intent)
                             requireActivity().finish()
+                        }
+                        is SettingUIState.UpdateProfileSuccess -> {
+                            binding.progressBar.visibility = View.GONE
+                            binding.rowLogout.isEnabled = true
+                            Toast.makeText(requireContext(), "Cập nhật thành công", Toast.LENGTH_SHORT).show()
+                            viewModel.resetState()
                         }
                         is SettingUIState.Error -> {
                             binding.progressBar.visibility = View.GONE

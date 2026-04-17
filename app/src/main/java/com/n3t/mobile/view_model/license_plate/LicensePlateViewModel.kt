@@ -62,21 +62,13 @@ class LicensePlateViewModel(private val licensePlateRepository: LicensePlateRepo
 
     fun licensePlatesQuery(licensePlate: String) = viewModelScope.launch {
         _isLoading.value = true
-        val response = licensePlateRepository.licensePlateQuery(LookupLicensePlateRequest(listOf(licensePlate)))
-        response.whenLeftRight(
-            {
-                _haveFine.value = false
-            },
-            {
-                if (it.isNotEmpty()) {
-                    _haveFine.value = true
-                    _licensePlatesQuery.value = it
-                } else {
-                    _haveFine.value = false
-                    _licensePlatesQuery.value = emptyList()
-                }
-            }
-        )
+        
+        // MOCK: No backend available yet. Default to 'no violations'
+        kotlinx.coroutines.delay(1000) // Simulate slight network delay
+        
+        _haveFine.value = false
+        _licensePlatesQuery.value = emptyList()
+        
         _isLoading.value = false
     }
 

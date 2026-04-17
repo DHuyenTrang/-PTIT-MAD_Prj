@@ -169,7 +169,7 @@
                             android:id="@+id/txtDistanceString"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="-12dp"
+                            android:layout_marginTop="5dp"
                             android:autoSizeTextType="uniform"
                             android:maxLines="1"
                             android:text="1"

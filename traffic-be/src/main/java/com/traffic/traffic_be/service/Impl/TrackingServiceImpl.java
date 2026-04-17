@@ -47,8 +47,18 @@ public class TrackingServiceImpl implements TrackingService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User không tồn tại"));
 
+        // Client queries in ms but tracking events are logged in seconds.
+        long bTime = beginTime;
+        long eTime = endTime;
+        if (bTime > 100000000000L) {
+            bTime = bTime / 1000;
+        }
+        if (eTime > 100000000000L) {
+            eTime = eTime / 1000;
+        }
+
         List<MovingHistory> histories = movingHistoryRepository.findByUserIdAndTimestampBetweenOrderByTimestampDesc(
-                user.getId(), beginTime, endTime
+                user.getId(), bTime, eTime
         );
 
         return histories.stream().map(h -> TrackingHistoryInformation.builder()
@@ -57,7 +67,7 @@ public class TrackingServiceImpl implements TrackingService {
                 .speed_max(h.getSpeedMax())
                 .speed_current(h.getSpeedCurrent())
                 .bearing(h.getBearing())
-                .timestamp(h.getTimestamp())
+                .timestamp(h.getTimestamp() < 100000000000L ? h.getTimestamp() * 1000 : h.getTimestamp()) // Always return MS to client
                 .name(h.getName())
                 .build()
         ).collect(Collectors.toList());

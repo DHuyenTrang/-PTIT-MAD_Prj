@@ -1,5 +1,8 @@
 package com.n3t.mobile.ui.navigation
 
+import com.n3t.mobile.utils.extensions.visibleWithFadeAnimation
+import com.n3t.mobile.utils.extensions.visibleWithScaleAnimation
+
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
@@ -15,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.window.layout.WindowMetricsCalculator
+import androidx.activity.OnBackPressedCallback
 import com.mapbox.geojson.Point
 import com.mapbox.maps.CameraOptions
 import com.mapbox.maps.EdgeInsets
@@ -31,6 +35,9 @@ import com.mapbox.maps.plugin.annotation.generated.createPointAnnotationManager
 import com.mapbox.maps.plugin.gestures.OnMoveListener
 import com.mapbox.maps.plugin.gestures.addOnMoveListener
 import com.mapbox.maps.plugin.gestures.removeOnMoveListener
+import com.mapbox.maps.plugin.gestures.OnScaleListener
+import com.mapbox.maps.plugin.gestures.OnShoveListener
+import com.mapbox.maps.plugin.gestures.gestures
 import com.mapbox.maps.plugin.locationcomponent.location
 import com.mapbox.services.android.navigation.v5.location.engine.LocationEngine
 import com.mapbox.services.android.navigation.v5.location.engine.LocationEngineProvider
@@ -61,6 +68,7 @@ import com.n3t.mobile.view_model.navigation.NavigationViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.io.Serializable
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 
 class NavigationActivity : AppCompatActivity(),
     LocationPermissionHelper.PermissionListener,
@@ -70,6 +78,7 @@ class NavigationActivity : AppCompatActivity(),
 
     private lateinit var binding: ActivityNavigationBinding
     private val viewModel: NavigationViewModel by viewModel()
+    private val appSettingViewModel: com.n3t.mobile.view_model.setting.AppSettingViewModel by inject()
 
     private var pointManager: PointAnnotationManager? = null
     private var drawLineUtils: DrawLineUtils? = null
@@ -98,6 +107,7 @@ class NavigationActivity : AppCompatActivity(),
     private var needShowRecenterButtonWhenSpeedDown: Boolean = false
     private var isOverviewRoute: Boolean = false
     private var isProcessingOffRoute: Boolean = false
+    private var isUserOffRoute: Boolean = false
     private var totalTraveled: Double = 0.0
     private val transitionOptions: (ValueAnimator.() -> Unit) = { duration = 1500 }
 
@@ -116,7 +126,7 @@ class NavigationActivity : AppCompatActivity(),
 
         locationManager = MyLocationManager(this)
         locationEngine = LocationEngineProvider.getBestLocationEngine(this)
-        mapboxNavigation = MapboxNavigation(this, MapboxNavigationOptions.builder().build())
+        mapboxNavigation = MapboxNavigation(this, MapboxNavigationOptions.builder().maximumDistanceOffRoute(30.0).build())
         mapboxNavigation?.setLocationEngine(locationEngine!!)
         mapboxNavigation?.addProgressChangeListener(this)
         mapboxNavigation?.addOffRouteListener(this)
@@ -142,27 +152,18 @@ class NavigationActivity : AppCompatActivity(),
 
         permissionHelper = LocationPermissionHelper(this)
 
-        // Setup puck with NavigationLocationProvider
-        binding.mapView.location.apply {
-            updateSettings {
-                enabled = true
-                pulsingEnabled = true
-                puckBearingEnabled = true
-                puckBearing = PuckBearing.COURSE
-                showAccuracyRing = false
-            }
-            setLocationProvider(navigationLocationProvider)
-            locationPuck = LocationPuck2D(
-                topImage = ImageHolder.from(R.drawable.ic_navigation_arrow),
-                bearingImage = ImageHolder.from(R.drawable.ic_navigation_puck_background),
-                shadowImage = ImageHolder.from(R.drawable.ic_navigation_puck_background),
-            )
-        }
+
         pointManager = binding.mapView.annotations.createPointAnnotationManager()
 
         drawEndpoints()
         setupNavigationSession()
         permissionHelper?.checkLocationPermission(this)
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                finishNavigation()
+            }
+        })
     }
 
     override fun onStop() {
@@ -171,9 +172,33 @@ class NavigationActivity : AppCompatActivity(),
     }
 
     private fun setupMap() {
-        binding.mapView.mapboxMap.loadStyle(MapStyleURL.DEFAULT.getStyleUrl()) {
+        val styleUrl = appSettingViewModel.mapStyleURLStr.value ?: MapStyleURL.DEFAULT.getStyleUrl()
+        binding.mapView.mapboxMap.loadStyle(styleUrl) { style ->
+            val isDark = appSettingViewModel.isDarkMode.value ?: false
+            val preset = if (isDark) "night" else "day"
+            val styleImportId = style.getStyleImports().firstOrNull()?.id
+            styleImportId?.let { id ->
+                style.setStyleImportConfigProperty(id, "lightPreset", com.mapbox.bindgen.Value.valueOf(preset))
+            }
+
             drawLineUtils = DrawLineUtils(binding.mapView.mapboxMap)
             drawSelectedRoute()
+            binding.mapView.location.apply {
+                updateSettings {
+                    enabled = true
+                    pulsingEnabled = true
+                    puckBearingEnabled = true
+                    puckBearing = PuckBearing.COURSE
+                    showAccuracyRing = false
+                    layerAbove = com.n3t.mobile.utils.DrawLineUtils.LAYER_ROUTE_ID
+                }
+                setLocationProvider(navigationLocationProvider)
+                locationPuck = LocationPuck2D(
+                    topImage = ImageHolder.from(R.drawable.ic_navigation_arrow),
+                    bearingImage = ImageHolder.from(R.drawable.ic_navigation_puck_background),
+                    shadowImage = ImageHolder.from(R.drawable.ic_navigation_puck_background),
+                )
+            }
             focusSelectedRoute()
             setupGestureListeners()
         }
@@ -201,9 +226,11 @@ class NavigationActivity : AppCompatActivity(),
         binding.btnReCenter.setOnClickListener {
             focusToMyLocation()
             isShowBtnMyLocation = false
-            binding.btnClose.visibility = View.VISIBLE
-            binding.btnReCenter.visibility = View.GONE
-            binding.btnShowRoute.visibility = View.GONE
+            binding.btnClose.visibleWithFadeAnimation(true)
+            binding.btnReCenter.visibleWithScaleAnimation(false)
+            binding.btnShowRoute.visibleWithScaleAnimation(false)
+            isPitch = false
+            isZoom = false
             isOverviewRoute = false
         }
     }
@@ -212,6 +239,16 @@ class NavigationActivity : AppCompatActivity(),
      * Observe ViewModel UI state for instruction/distance/ETA/maneuver updates.
      */
     private fun observeNavigationState() {
+        appSettingViewModel.isDarkMode.observe(this) { isDark ->
+            binding.mapView.mapboxMap.style?.let { style ->
+                val preset = if (isDark) "night" else "day"
+                val styleImportId = style.getStyleImports().firstOrNull()?.id
+                styleImportId?.let { id ->
+                    style.setStyleImportConfigProperty(id, "lightPreset", com.mapbox.bindgen.Value.valueOf(preset))
+                }
+            }
+        }
+
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
@@ -311,7 +348,7 @@ class NavigationActivity : AppCompatActivity(),
             location?.let {
                 _currentLocation = it
                 currentLocationPoint = Point.fromLngLat(it.longitude, it.latitude)
-                viewModel.updateLocation(it)
+                viewModel.updateLocation(it, currentRouteProgress)
             }
         }
 
@@ -319,7 +356,7 @@ class NavigationActivity : AppCompatActivity(),
             MyLocationListener { location ->
                 _currentLocation = location
                 currentLocationPoint = Point.fromLngLat(location.longitude, location.latitude)
-                viewModel.updateLocation(location)
+                viewModel.updateLocation(location, currentRouteProgress)
             }
         )
     }
@@ -332,6 +369,24 @@ class NavigationActivity : AppCompatActivity(),
 
     private fun setupGestureListeners() {
         binding.mapView.mapboxMap.addOnMoveListener(onMoveListener)
+        binding.mapView.gestures.addOnScaleListener(onScaleListener)
+        binding.mapView.gestures.addOnShoveListener(onShoveListener)
+    }
+
+    private val onScaleListener = object : OnScaleListener {
+        override fun onScaleBegin(detector: com.mapbox.android.gestures.StandardScaleGestureDetector) {}
+        override fun onScale(detector: com.mapbox.android.gestures.StandardScaleGestureDetector) {
+            isZoom = true
+        }
+        override fun onScaleEnd(detector: com.mapbox.android.gestures.StandardScaleGestureDetector) {}
+    }
+
+    private val onShoveListener = object : OnShoveListener {
+        override fun onShoveBegin(detector: com.mapbox.android.gestures.ShoveGestureDetector) {}
+        override fun onShove(detector: com.mapbox.android.gestures.ShoveGestureDetector) {
+            isPitch = true
+        }
+        override fun onShoveEnd(detector: com.mapbox.android.gestures.ShoveGestureDetector) {}
     }
 
     private val onMoveListener = object : OnMoveListener {
@@ -341,9 +396,9 @@ class NavigationActivity : AppCompatActivity(),
 
         override fun onMove(detector: com.mapbox.android.gestures.MoveGestureDetector): Boolean {
             if (isShowBtnMyLocation) {
-                binding.btnClose.visibility = View.GONE
-                binding.btnReCenter.visibility = View.VISIBLE
-                binding.btnShowRoute.visibility = View.VISIBLE
+                binding.btnClose.visibleWithFadeAnimation(false)
+                binding.btnReCenter.visibleWithScaleAnimation(true)
+                binding.btnShowRoute.visibleWithScaleAnimation(true)
             }
 
             val speedKmh = (_currentLocation?.speed ?: 0f) * 3.6f
@@ -564,11 +619,30 @@ class NavigationActivity : AppCompatActivity(),
             _currentLocation = it
             currentLocationPoint = Point.fromLngLat(it.longitude, it.latitude)
             viewModel.updateLocation(it)
-            // TODO: Implement off-route re-routing (Phase 4)
-            // isProcessingOffRoute = true
-            // 1. Call routing API with current location → destination
-            // 2. Update route → redraw → restart navigation session
-            // 3. isProcessingOffRoute = false
+            
+            val dest = destination ?: return
+            
+            isProcessingOffRoute = true
+            isUserOffRoute = true
+            currentRouteProgress = null
+            
+            val destPoint = Point.fromLngLat(dest.longitude, dest.latitude)
+            
+            viewModel.searchRouteForNavigation(currentLocationPoint!!, destPoint, it.bearing.toInt()) { route ->
+                if (route != null) {
+                    isProcessingOffRoute = false
+                    selectedRoute = route
+                    activeDirectionsRoute = GoongRouteNavigationMapper.toDirectionsRoute(route.rawRoute!!)
+                    
+                    drawLineUtils?.updateRoute(RouteFormatUtils.decodePolyline(route.encodedPolyline))
+                    focusSelectedRoute()
+                    
+                    mapboxNavigation?.stopNavigation()
+                    activeDirectionsRoute?.let { mapboxNavigation?.startNavigation(it) }
+                } else {
+                    isProcessingOffRoute = false
+                }
+            }
         }
     }
 
@@ -580,7 +654,7 @@ class NavigationActivity : AppCompatActivity(),
         currentRouteProgress = routeProgress
         totalTraveled = routeProgress?.distanceTraveled() ?: 0.0
 
-        viewModel.updateLocation(location)
+        viewModel.updateLocation(location, routeProgress)
 
         // ── Snap-to-route puck update (ported from gofa) ──────────
         var puckLocation: android.location.Location = location
@@ -636,6 +710,14 @@ class NavigationActivity : AppCompatActivity(),
         mapboxNavigation?.removeOffRouteListener(this)
         mapboxNavigation?.removeNavigationEventListener(this)
         viewModel.stopNavigation()
+        navigateToDashboard()
+    }
+
+    private fun navigateToDashboard() {
+        val i = Intent(this, com.n3t.mobile.ui.dashboard.DashboardActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        }
+        startActivity(i)
         finish()
     }
 
