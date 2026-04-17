@@ -1,6 +1,8 @@
 package com.n3t.mobile.data.datasources.local
 
 object PrefKeys {
+    const val mapType = "map_type"
+    const val soundSetting = "sound"
     const val accessToken = "access_token"
     const val refreshToken = "refresh_token"
     const val expireTime = "expire_time"
@@ -12,6 +14,7 @@ object PrefKeys {
     // Theme
     const val theme = "n3t_theme"
     const val isDarkTheme = "dark_theme"
+    const val mapStyleURL = "map_style_url"
 
     // Places
     const val recentPlaces = "n3t_recent_places"

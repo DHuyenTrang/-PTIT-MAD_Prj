@@ -4,6 +4,10 @@ import com.n3t.mobile.data.api.ApiEndPoint
 import com.n3t.mobile.data.model.api_util.ApiResponse
 import com.n3t.mobile.data.model.authen.LogoutResponse
 import com.n3t.mobile.data.model.authen.login.*
+import com.n3t.mobile.data.model.tracking.RequestTrackingMovementModel
+import com.n3t.mobile.data.model.tracking.RequestTrackingMovementModelV2
+import com.n3t.mobile.data.model.tracking.ResponseReverseMultipleLocation
+import com.n3t.mobile.data.model.tracking.TrackingHistoryInformation
 import com.n3t.mobile.data.model.authen.refresh_token.RefreshTokenRequest
 import com.n3t.mobile.data.model.authen.refresh_token.RefreshTokenResponse
 import com.n3t.mobile.data.model.authen.verify_otp.VerifyOTPData
@@ -67,7 +71,7 @@ interface N3TApiService {
     fun licensePlateQuery(@Body body: LookupLicensePlateRequest): Call<List<TrafficInfoModel>>
 
     @GET(ApiEndPoint.GET_LICENSE_PLATES)
-    fun getLicensePlates(): Call<List<String>>
+    fun getLicensePlates(): Call<ApiResponse<List<String>>>
 
     @POST(ApiEndPoint.DELETE_LICENSE_PLATE)
     fun deleteLicensePlate(@Body body: RequestDeleteLicensePlate): Call<JsonElement>
@@ -98,4 +102,18 @@ interface N3TApiService {
 
     @GET(ApiEndPoint.LOCATION_RECENT)
     fun getRecentLocations(): Call<ApiResponse<List<LocationResponse>>>
+
+    // ====== TRACKING / HISTORY ======
+    @POST(ApiEndPoint.TRACKING_MOVEMENT)
+    fun trackingMovement(@Body body: RequestTrackingMovementModel): Call<JsonElement>
+
+    @POST(ApiEndPoint.TRACKING_MOVEMENT) // Use same or V2 path if available
+    fun trackingMovementV2(@Body body: RequestTrackingMovementModelV2): Call<JsonElement>
+
+    @GET(ApiEndPoint.TRACKING_HISTORY)
+    fun trackingHistory(
+        @Query("beginTime") beginTime: Long,
+        @Query("endTime") endTime: Long,
+    ): Call<ApiResponse<List<TrackingHistoryInformation>>>
+
 }

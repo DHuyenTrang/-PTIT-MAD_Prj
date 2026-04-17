@@ -3,7 +3,6 @@ package com.n3t.mobile.di.network_module.interceptor
 import android.util.Log
 import com.n3t.mobile.BuildConfig
 import com.n3t.mobile.data.api.ApiEndPoint
-import com.n3t.mobile.data.api.Environment
 import com.n3t.mobile.data.datasources.local.AppStore
 import com.n3t.mobile.data.model.authen.refresh_token.RefreshTokenResponse
 import com.google.gson.Gson
@@ -98,7 +97,7 @@ class AuthenInterceptor(
             newHeaders.add("X-Id", userId.toString())
         }
 
-        val baseUrl = Environment.instance.baseUrlApi
+        val baseUrl = "http://192.168.1.4:8080/"
         val newRequest = chain.request().newBuilder()
             .url(baseUrl + ApiEndPoint.REFRESH_TOKEN.substring(1))
             .post(requestBody)

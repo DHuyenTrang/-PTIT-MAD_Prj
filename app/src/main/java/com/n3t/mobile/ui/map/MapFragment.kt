@@ -1,7 +1,9 @@
 package com.n3t.mobile.ui.map
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.location.Location
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,7 +11,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -60,20 +64,27 @@ import com.n3t.mobile.data.model.common.getStyleUrl
 import com.n3t.mobile.data.model.place.StationModel
 import com.n3t.mobile.data.model.place.StationProvider
 import com.n3t.mobile.databinding.FragmentMapBinding
+import com.n3t.mobile.domain.model.VoiceAssistantIntent
 import com.n3t.mobile.ui.map.widget.ChooseMapTypeFragment
 import com.n3t.mobile.ui.map.widget.StationInfoBottomSheet
 import com.n3t.mobile.ui.search.SearchActivity
 import com.n3t.mobile.utils.location.LocationPermissionHelper
 import com.n3t.mobile.utils.location.MyLocationManager
 import com.n3t.mobile.utils.Constants
+import com.n3t.mobile.utils.voice.SpeechRecognizerManager
+import com.n3t.mobile.utils.voice.TextToSpeechManager
 import com.n3t.mobile.core.mapbox.navigation.NavigationLocationProvider
 import com.n3t.mobile.ui.setting.SettingActivity
 import com.n3t.mobile.view_model.map.MapViewModel
+import com.n3t.mobile.view_model.voice.VoiceAssistantViewModel
 import com.n3t.mobile.data.datasources.local.AppStore
 import com.n3t.mobile.data.model.place_flow.CoordinateModel
 import com.n3t.mobile.ui.routing.RoutingActivity
 import com.n3t.mobile.ui.save_place.SavePlaceActivity
 import com.n3t.mobile.data.model.place_flow.PlaceDetailUiModel
+import com.n3t.mobile.ui.moving_history.MoveHistoryActivity
+import com.n3t.mobile.utils.extensions.setSafeOnClickListener
+import com.n3t.mobile.view_model.license_plate.LicensePlateViewModel
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
@@ -88,6 +99,8 @@ class MapFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val mapViewModel: MapViewModel by activityViewModel()
+    private val voiceAssistantViewModel: VoiceAssistantViewModel by activityViewModel()
+    private val licensePlateViewModel: LicensePlateViewModel by activityViewModel()
     private val appStore: AppStore by inject()
 
     // Map references
@@ -98,6 +111,21 @@ class MapFragment : Fragment() {
     private var locationManager: MyLocationManager? = null
     private var permissionHelper: LocationPermissionHelper? = null
     private val navigationLocationProvider = NavigationLocationProvider()
+
+    // Voice Assistant
+    private var speechRecognizerManager: SpeechRecognizerManager? = null
+    private var ttsManager: TextToSpeechManager? = null
+
+    // Permission launcher for RECORD_AUDIO
+    private val recordAudioPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            startVoiceAssistant()
+        } else {
+            Toast.makeText(requireContext(), R.string.msg_need_record_permission, Toast.LENGTH_SHORT).show()
+        }
+    }
 
     // State
     private var isFollowCamera: Boolean = true
@@ -136,6 +164,9 @@ class MapFragment : Fragment() {
         setupGestureListeners()
         listenAppEvents()
         observeViewModel()
+
+        // Initialize TTS
+        ttsManager = TextToSpeechManager(requireContext())
     }
 
     override fun onStart() {
@@ -148,6 +179,10 @@ class MapFragment : Fragment() {
 
     override fun onDestroyView() {
         locationManager?.stopLocationUpdates()
+        speechRecognizerManager?.destroy()
+        speechRecognizerManager = null
+        ttsManager?.shutdown()
+        ttsManager = null
         pointAnnotationManager = null
         _binding = null
         super.onDestroyView()
@@ -488,6 +523,10 @@ class MapFragment : Fragment() {
         
         // Setup Search Fine (License Plate) widget
         binding.bottomSheetDashboard.searchFineWidget.setUpData()
+        binding.bottomSheetDashboard.btnTravelHistory.setOnClickListener {
+            val intent = Intent(requireContext(), MoveHistoryActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     // endregion
@@ -513,15 +552,17 @@ class MapFragment : Fragment() {
         }
 
         // Map type button → show ChooseMapTypeFragment
-        binding.btnMapType.setOnClickListener {
+        binding.btnMapType.setSafeOnClickListener {
             val tag = "ChooseMapTypeFragment"
-            val existing = childFragmentManager.findFragmentByTag(tag) as? BottomSheetDialogFragment
-            if (existing != null && existing.isAdded) return@setOnClickListener
+            val existingFragment =
+                childFragmentManager.findFragmentByTag(tag) as? BottomSheetDialogFragment
+
+            if (existingFragment != null && existingFragment.isAdded) {
+                // Nếu đang hiển thị thì không làm gì hoặc dismiss
+                return@setSafeOnClickListener
+            }
 
             val bottomSheet = ChooseMapTypeFragment()
-            bottomSheet.onMapStyleSelected = { mapStyleURL ->
-                mapViewModel.setMapStyle(mapStyleURL)
-            }
             bottomSheet.show(childFragmentManager, tag)
         }
 
@@ -560,7 +601,129 @@ class MapFragment : Fragment() {
                 startActivity(intent)
             }
         }
+
+        // --- Voice Assistant ---
+        binding.btnBot.setOnClickListener {
+            onBotClicked()
+        }
+
+        binding.voiceAssistantOverlay.onCloseClick = {
+            dismissVoiceAssistant()
+        }
     }
+
+    // region Feature: Voice Assistant
+
+    private fun onBotClicked() {
+        val ctx = context ?: return
+        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO)
+            == PackageManager.PERMISSION_GRANTED
+        ) {
+            startVoiceAssistant()
+        } else {
+            recordAudioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+
+    private fun startVoiceAssistant() {
+        voiceAssistantViewModel.startListening()
+
+        speechRecognizerManager?.destroy()
+        speechRecognizerManager = SpeechRecognizerManager(
+            context = requireContext(),
+            listener = object : SpeechRecognizerManager.Listener {
+                override fun onReadyForSpeech() {}
+
+                override fun onPartialResult(partialText: String) {
+                    voiceAssistantViewModel.onPartialResult(partialText)
+                }
+
+                override fun onResult(text: String) {
+                    voiceAssistantViewModel.onSpeechResult(text)
+                }
+
+                override fun onError(errorCode: Int, errorMessage: String) {
+                    voiceAssistantViewModel.onSpeechError(errorMessage)
+                    Toast.makeText(requireContext(), errorMessage, Toast.LENGTH_SHORT).show()
+                }
+
+                override fun onEndOfSpeech() {}
+            }
+        )
+        speechRecognizerManager?.startListening()
+    }
+
+    private fun dismissVoiceAssistant() {
+        speechRecognizerManager?.destroy()
+        ttsManager?.stop()
+        voiceAssistantViewModel.dismiss()
+    }
+
+    private fun executeVoiceIntent(intent: VoiceAssistantIntent) {
+        when (intent) {
+            is VoiceAssistantIntent.NavigateHome -> {
+                val home = appStore.getHomePlaceDetail()
+                if (home != null) {
+                    ttsManager?.speak("Đang dẫn đường về nhà") {
+                        activity?.runOnUiThread {
+                            voiceAssistantViewModel.onIntentExecuted()
+                            navigateToRouting(home)
+                        }
+                    }
+                } else {
+                    ttsManager?.speak("Bạn chưa cài đặt địa chỉ nhà") {
+                        activity?.runOnUiThread { voiceAssistantViewModel.onIntentExecuted() }
+                    }
+                }
+            }
+            is VoiceAssistantIntent.NavigateOffice -> {
+                val office = appStore.getOfficePlaceDetail()
+                if (office != null) {
+                    ttsManager?.speak("Đang dẫn đường đến cơ quan") {
+                        activity?.runOnUiThread {
+                            voiceAssistantViewModel.onIntentExecuted()
+                            navigateToRouting(office)
+                        }
+                    }
+                } else {
+                    ttsManager?.speak("Bạn chưa cài đặt địa chỉ cơ quan") {
+                        activity?.runOnUiThread { voiceAssistantViewModel.onIntentExecuted() }
+                    }
+                }
+            }
+            is VoiceAssistantIntent.NavigateTo -> {
+                ttsManager?.speak("Đang tìm kiếm ${intent.destination}") {
+                    activity?.runOnUiThread {
+                        voiceAssistantViewModel.onIntentExecuted()
+                        val searchIntent = Intent(requireContext(), SearchActivity::class.java).apply {
+                            putExtra("query", intent.destination)
+                        }
+                        startActivity(searchIntent)
+                    }
+                }
+            }
+            is VoiceAssistantIntent.CheckFine -> {
+                ttsManager?.speak("Đang tra cứu phạt nguội biển số ${intent.licensePlate}") {
+                    activity?.runOnUiThread {
+                        voiceAssistantViewModel.onIntentExecuted()
+                        licensePlateViewModel.licensePlatesQuery(intent.licensePlate)
+                    }
+                }
+            }
+            is VoiceAssistantIntent.GeneralResponse -> {
+                ttsManager?.speak(intent.message) {
+                    activity?.runOnUiThread { voiceAssistantViewModel.onIntentExecuted() }
+                }
+            }
+            is VoiceAssistantIntent.Unknown -> {
+                ttsManager?.speak("Xin lỗi, tôi không hiểu yêu cầu") {
+                    activity?.runOnUiThread { voiceAssistantViewModel.onIntentExecuted() }
+                }
+            }
+        }
+    }
+
+    // endregion
 
     private fun navigateToRouting(destination: PlaceDetailUiModel) {
         val currentLocation = mapViewModel.currentLocation.value
@@ -572,7 +735,7 @@ class MapFragment : Fragment() {
         startActivity(
             RoutingActivity.newIntent(
                 context = requireContext(),
-                origin = CoordinateModel(currentLocation.longitude, currentLocation.latitude),
+                origin = CoordinateModel(currentLocation.latitude, currentLocation.longitude),
                 destination = destination.coordinate,
                 destinationName = destination.name,
                 destinationAddress = destination.formattedAddress
@@ -703,6 +866,33 @@ class MapFragment : Fragment() {
                         } else if (mapViewModel.stationProvider == StationProvider.NONE) {
                             removeStationLayer()
                         }
+                    }
+                }
+
+                // Observe Voice Assistant UI state
+                launch {
+                    voiceAssistantViewModel.uiState.collect { state ->
+                        val overlay = binding.voiceAssistantOverlay
+                        overlay.visibility = if (state.isOverlayVisible) View.VISIBLE else View.GONE
+                        overlay.onChangebotInteractionState(state.interactionState)
+
+                        if (state.recognizedText.isNotBlank()) {
+                            overlay.changeRecongizedText(state.recognizedText)
+                        }
+                        if (state.responseText.isNotBlank()) {
+                            overlay.changeRecongizedText(state.responseText)
+                        }
+
+                        state.errorMessage?.let { msg ->
+                            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+
+                // Observe Voice Assistant intent events
+                launch {
+                    voiceAssistantViewModel.intentEvent.collect { intent ->
+                        executeVoiceIntent(intent)
                     }
                 }
             }

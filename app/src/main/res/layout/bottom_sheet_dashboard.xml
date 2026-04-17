@@ -63,18 +63,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" />
 
-            <!--Tra cứu phạt nguội-->
-            <com.n3t.mobile.ui.map.widgets.SearchFineWidget
-                android:id="@+id/searchFineWidget"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_coordinator_layout" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="4dp"
-                android:background="@android:color/transparent" />
-
             <!--Lịch sử di chuyển-->
             <LinearLayout
                 android:id="@+id/btnTravelHistory"
@@ -99,6 +87,18 @@
                     android:layout_height="wrap_content"
                     android:src="@drawable/ic_chevron_right" />
             </LinearLayout>
+
+            <!--Tra cứu phạt nguội-->
+            <com.n3t.mobile.ui.map.widgets.SearchFineWidget
+                android:id="@+id/searchFineWidget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@android:color/transparent" />
+
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 </LinearLayout>

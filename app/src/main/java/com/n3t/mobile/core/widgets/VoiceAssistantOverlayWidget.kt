@@ -16,6 +16,8 @@ class VoiceAssistantOverlayWidget(
     attrs: AttributeSet?
 ) : ConstraintLayout(context, attrs) {
     var binding: VoiceOverlayWidgetBinding? = null
+    var onCloseClick: (() -> Unit)? = null
+
     init {
         binding =
             VoiceOverlayWidgetBinding.inflate(LayoutInflater.from(context), this, true)
@@ -30,7 +32,9 @@ class VoiceAssistantOverlayWidget(
 
     private fun updateUI() {
         binding?.let {
-
+            it.ivStopGoGpt.setOnClickListener {
+                onCloseClick?.invoke()
+            }
         }
     }
 

@@ -13,16 +13,24 @@ import com.n3t.mobile.view_model.authen.register.RegisterUIState
 import com.n3t.mobile.view_model.authen.register.RegisterViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import android.util.Patterns
 
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
     private val viewModel: RegisterViewModel by viewModel()
 
+    private var email: String = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Email is pre-filled from AuthEntryActivity
+        email = intent.getStringExtra("EMAIL") ?: ""
+        if (email.isNotEmpty()) {
+            binding.etEmail.setText(email)
+            binding.etEmail.isEnabled = false // Email already validated, don't allow editing
+        }
 
         setupListeners()
         observeViewModel()
@@ -30,12 +38,13 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun setupListeners() {
         binding.btnRegister.setOnClickListener {
-            val email = binding.etEmail.text.toString().trim()
             val password = binding.etCurrentPassword.text.toString().trim()
 
             var isValid = true
 
-            if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            // Email was already validated in AuthEntryActivity
+            if (email.isEmpty()) {
+                binding.txtEmailError.text = "Email không hợp lệ"
                 binding.txtEmailError.visibility = View.VISIBLE
                 isValid = false
             } else {
@@ -51,7 +60,7 @@ class RegisterActivity : AppCompatActivity() {
             }
 
             if (isValid) {
-                viewModel.checkEmail(email)
+                viewModel.sendOtp(email)
             }
         }
     }
@@ -64,24 +73,21 @@ class RegisterActivity : AppCompatActivity() {
                         is RegisterUIState.Loading -> {
                             binding.btnRegister.isEnabled = false
                         }
-                        is RegisterUIState.EmailExistsError -> {
+                        is RegisterUIState.Error -> {
                             binding.btnRegister.isEnabled = true
                             binding.txtEmailError.text = state.message
                             binding.txtEmailError.visibility = View.VISIBLE
                         }
-                        is RegisterUIState.Error -> {
+                        is RegisterUIState.OtpSent -> {
                             binding.btnRegister.isEnabled = true
-                            binding.txtEmailError.text = "Có lỗi xảy ra, vui lòng thử lại."
-                            binding.txtEmailError.visibility = View.VISIBLE
-                        }
-                        is RegisterUIState.Success -> {
-                            binding.btnRegister.isEnabled = true
-                            // Navigate to OTP Screen
+                            // Navigate to OTP screen in REGISTER mode
                             val intent = Intent(this@RegisterActivity, VerifyOtpActivity::class.java).apply {
                                 putExtra("EMAIL", state.email)
                                 putExtra("PASSWORD", binding.etCurrentPassword.text.toString().trim())
+                                putExtra("MODE", VerifyOtpActivity.MODE_REGISTER)
                             }
                             startActivity(intent)
+                            viewModel.resetState()
                         }
                         RegisterUIState.Idle -> {
                             binding.btnRegister.isEnabled = true

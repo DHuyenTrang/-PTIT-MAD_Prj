@@ -45,35 +45,76 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/base_content_margin_title"
-            android:text="Khám phá ngay lộ trình thông minh cho riêng bạn."
+            android:text="Nhập Email để đăng nhập hoặc đăng ký tài khoản."
             android:textAppearance="@style/Gofa.TextBase.Bold.LineHeight"
             android:textColor="@color/onSurfaceVariant"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvWelcome" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnNavigateLogin"
-            style="@style/Gofa.SignInButton"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/inputEmail"
+            style="@style/Gofa.TextField"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="60dp"
-            android:text="Đăng nhập qua Email"
-            app:layout_constraintHorizontal_bias="0.0"
+            android:layout_marginTop="32dp"
+            android:hint="Email"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvDescription" />
+            app:layout_constraintTop_toBottomOf="@+id/tvDescription">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeActionLabel="done"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:textAppearance="@style/Gofa.TextBase"
+                android:textColor="@color/onSurfaceVariant" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/txtError"
+            style="@style/Gofa.TextSm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:drawableStart="@drawable/ic_info"
+            android:drawablePadding="4dp"
+            android:drawableTint="@color/error"
+            android:gravity="center_vertical"
+            android:text="Email không hợp lệ"
+            android:textColor="@color/error"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@+id/inputEmail"
+            app:layout_constraintStart_toStartOf="@+id/inputEmail"
+            app:layout_constraintTop_toBottomOf="@+id/inputEmail"
+            tools:visibility="visible" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnNavigateRegister"
-            style="@style/Gofa.OutlinedButton"
+            android:id="@+id/btnContinue"
+            style="@style/Gofa.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Đăng ký tài khoản"
+            android:layout_marginTop="24dp"
+            android:text="Tiếp tục"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnNavigateLogin" />
+            app:layout_constraintTop_toBottomOf="@+id/txtError" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/btnContinue"
+            app:layout_constraintEnd_toEndOf="@+id/btnContinue"
+            app:layout_constraintStart_toStartOf="@+id/btnContinue"
+            app:layout_constraintTop_toTopOf="@+id/btnContinue"
+            tools:visibility="visible" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
     </com.n3t.mobile.core.widgets.SafeAreaView>

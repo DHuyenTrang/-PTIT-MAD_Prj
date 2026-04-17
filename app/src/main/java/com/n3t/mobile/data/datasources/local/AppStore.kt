@@ -4,6 +4,10 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.n3t.mobile.data.model.common.MapStyleURL
+import com.n3t.mobile.data.model.common.ThemeMode
+import com.n3t.mobile.data.model.common.getStyleUrl
+import com.n3t.mobile.data.model.map.MapType
 import com.n3t.mobile.data.model.place_flow.PlaceDetailUiModel
 
 class AppStore(context: Context) {
@@ -217,7 +221,7 @@ class AppStore(context: Context) {
 
     // ====== TRACKING ======
     fun getTrackingHistoryState(): Boolean {
-        return _storage.getBoolean(PrefKeys.trackingHistory, false)
+        return _storage.getBoolean(PrefKeys.trackingHistory, true)
     }
 
     fun setTrackingHistoryState(isTracking: Boolean) {
@@ -225,12 +229,55 @@ class AppStore(context: Context) {
     }
 
     // ====== THEME ======
-    fun getTheme(): String {
-        return _storage.getString(PrefKeys.theme, "system") ?: "system"
+    fun getTheme(): ThemeMode {
+        return when (_storage.getString(PrefKeys.theme, "system")) {
+            "light" -> ThemeMode.LIGHT
+            "dark" -> ThemeMode.DARK
+            else -> ThemeMode.SYSTEM
+        }
     }
 
-    fun setTheme(theme: String) {
-        _storage.edit().putString(PrefKeys.theme, theme).apply()
+    fun setTheme(theme: ThemeMode) {
+        _storage.edit().putString(PrefKeys.theme, theme.name.lowercase()).apply()
+    }
+
+    fun setDarkTheme(isDark: Boolean) {
+        _storage.edit().putBoolean(PrefKeys.isDarkTheme,isDark ).apply()
+    }
+
+    fun getDarkTheme(): Boolean {
+        return _storage.getBoolean(PrefKeys.isDarkTheme,false)
+    }
+
+    fun getMapStyleURL(): String {
+        return when (_storage.getString(PrefKeys.mapStyleURL, "default")) {
+            "satellite" -> MapStyleURL.SATELLITE.getStyleUrl()
+            else -> MapStyleURL.DEFAULT.getStyleUrl()
+        }
+    }
+
+    fun setMapStyleURL(url: String) {
+        _storage.edit().putString(PrefKeys.mapStyleURL, url).apply()
+    }
+
+    fun getSoundSetting(): String? {
+        return _storage.getString(PrefKeys.soundSetting, null)
+    }
+
+    fun setSoundSetting(soundSetting: String) {
+        _storage.edit().putString(PrefKeys.soundSetting, soundSetting).apply()
+    }
+
+    fun getMapType(): MapType {
+        return when (_storage.getString(PrefKeys.mapType, "MAP_3D")) {
+            "SATELLITE" -> MapType.SATELLITE
+            "MAP_3D" -> MapType.MAP_3D
+            else -> MapType.MAP_3D
+        }
+    }
+
+    fun setMapType(mapType: String?) {
+        _storage.edit().putString(PrefKeys.mapType, mapType).apply()
     }
 
     // ====== ONBOARDING ======

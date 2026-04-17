@@ -4,6 +4,7 @@ import com.n3t.mobile.data.api.ApiEndPoint
 import com.n3t.mobile.data.model.google.places.GoongAutocompleteResponse
 import com.n3t.mobile.data.model.google.places.GoongPlaceDetailsResponse
 import com.n3t.mobile.data.model.goong.directions.GoongDirectionsResponse
+import com.n3t.mobile.data.model.goong.geocode.GoongGeocodeStreetResponse
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
@@ -35,4 +36,11 @@ interface GoongApiService {
         @Query("vehicle") vehicle: String = "car",
         @Query("alternatives") alternatives: Boolean = true,
     ): Response<GoongDirectionsResponse>
+
+    @GET(ApiEndPoint.GOONG_GEOCODE_STREET)
+    suspend fun getGeocodeStreet(
+        @Query("api_key") apiKey: String,
+        @Query("latlng") latlng: String,
+        @Query("has_deprecated_administrative_unit") hasDeprecatedAdminUnit: Boolean? = true,
+    ): Response<GoongGeocodeStreetResponse>
 }

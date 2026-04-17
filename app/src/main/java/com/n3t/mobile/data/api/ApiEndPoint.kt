@@ -31,8 +31,8 @@ object ApiEndPoint {
     const val LOCATION_RECENT = "/v5/api/location/recent"
 
     // ====== TRACKING / HISTORY ======
-    const val TRACKING_MOVEMENT = "/tracking/movement"
-    const val TRACKING_HISTORY = "/tracking/history"
+    const val TRACKING_MOVEMENT = "/v5/api/tracking/movement"
+    const val TRACKING_HISTORY = "/v5/api/tracking/history"
 
     // ====== REVERSE GEOCODING ======
     const val REVERSE_LOCATION = "/gateway/nominatim-v3/reverse"
@@ -53,4 +53,5 @@ object ApiEndPoint {
     const val GOONG_AUTOCOMPLETE = "v2/place/autocomplete"
     const val GOONG_DETAIL = "v2/place/detail"
     const val GOONG_DIRECTION = "v2/direction"
+    const val GOONG_GEOCODE_STREET = "v2/geocode/street"
 }

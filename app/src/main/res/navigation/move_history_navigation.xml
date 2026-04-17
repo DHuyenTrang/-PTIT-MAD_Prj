@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/moveHistoryFragment"
-        android:name="com.gofa.mobile.ui.move_history.MovingHistoryFragment"
+        android:name="com.n3t.mobile.ui.moving_history.MovingHistoryFragment"
         android:label="move_history_fragment"
         tools:layout="@layout/fragment_moving_history">
         <action
@@ -16,7 +16,7 @@
     </fragment>
     <fragment
         android:id="@+id/moveHistoryDetailFragment"
-        android:name="com.gofa.mobile.ui.move_history.MoveHistoryDetailFragment"
+        android:name="com.n3t.mobile.ui.moving_history.MoveHistoryDetailFragment"
         android:label="fragment_move_history_detail"
         tools:layout="@layout/fragment_move_history_detail" />
 

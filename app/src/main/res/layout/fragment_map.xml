@@ -31,6 +31,15 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
+        <ImageView
+            android:id="@+id/btnBot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/activity_padding_horizontal"
+            android:src="@drawable/ic_go_gpt"
+            app:layout_constraintTop_toTopOf="@id/btnMyLocation"
+            app:layout_constraintRight_toRightOf="parent" />
+
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:id="@+id/layout_bottom_sheet"
             android:layout_width="match_parent"
@@ -49,14 +58,14 @@
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-        <ImageView
-            android:id="@+id/btnBot"
-            android:layout_width="wrap_content"
+        <com.n3t.mobile.core.widgets.VoiceAssistantOverlayWidget
+            android:id="@+id/voiceAssistantOverlay"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/activity_padding_horizontal"
-            android:src="@drawable/ic_go_gpt"
-           app:layout_constraintTop_toTopOf="@id/btnMyLocation"
-            app:layout_constraintRight_toRightOf="parent" />
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
         <ImageButton
             android:id="@+id/btnVolume"

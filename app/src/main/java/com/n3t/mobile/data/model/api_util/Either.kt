@@ -26,6 +26,12 @@ sealed class Either<out F, out S> {
 fun <F, S> Either<F, S>.isLeft() = this is Either.Failure
 fun <F, S> Either<F, S>.isRight() = this is Either.Success
 
+val <F, S> Either<F, S>.right: S?
+    get() = (this as? Either.Success)?.value
+
+val <F, S> Either<F, S>.left: F?
+    get() = (this as? Either.Failure)?.value
+
 fun <F, S> Either<F, S>.whenLeftRight(
     left: (F) -> Unit,
     right: (S) -> Unit
