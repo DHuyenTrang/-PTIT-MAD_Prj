@@ -91,6 +91,9 @@ class SettingFragment : Fragment() {
 
         binding.rowLogout.setOnClickListener {
             viewModel.logout()
+            val intent = Intent(requireContext(), AuthEntryActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
         }
     }
 

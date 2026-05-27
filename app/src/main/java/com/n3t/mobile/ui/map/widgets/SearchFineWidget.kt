@@ -270,12 +270,18 @@ class SearchFineWidget(
                         detailBinding.rycFineDetail.visibility = View.GONE
                         detailBinding.llNoViolationRecords.visibility = View.GONE
                     } else {
-                        // The trafficInfoModel in the original gofa returns an inner array or properties mapped to searchFineDetailAdapter.
-                        // Assuming the penalty list here is not empty if haveFine is true.
-                        detailBinding.pgLoading.visibility = View.GONE
-                        detailBinding.rycFineDetail.visibility = View.VISIBLE
-                        detailBinding.llNoHaveFine.visibility = View.GONE
-                        detailBinding.llNoViolationRecords.visibility = View.GONE
+                        val queryList = licensePlateViewModel.licensePlatesQuery.value
+                        if (queryList.isEmpty()) {
+                            detailBinding.pgLoading.visibility = View.GONE
+                            detailBinding.rycFineDetail.visibility = View.GONE
+                            detailBinding.llNoHaveFine.visibility = View.GONE
+                            detailBinding.llNoViolationRecords.visibility = View.VISIBLE
+                        } else {
+                            detailBinding.pgLoading.visibility = View.GONE
+                            detailBinding.rycFineDetail.visibility = View.VISIBLE
+                            detailBinding.llNoHaveFine.visibility = View.GONE
+                            detailBinding.llNoViolationRecords.visibility = View.GONE
+                        }
                     }
                 }
             }

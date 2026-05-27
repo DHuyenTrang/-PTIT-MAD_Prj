@@ -90,7 +90,12 @@
     <color name="onSurface">@color/color_text_primary</color>
     <color name="onSurfaceVariant">@color/color_text_secondary</color>
     <color name="surfaceContainer">@color/color_surface_container</color>
+    <color name="surfaceContainerHigh">@color/color_surface_container_high</color>
+    <color name="surfaceBright">@color/color_surface_container_high</color>
     <color name="background">@color/color_background</color>
+    <color name="onBackground">@color/color_text_primary</color>
+    <color name="error">@color/color_error</color>
+    <color name="onError">@color/color_on_error</color>
     <color name="outline">@color/color_border_primary</color>
     <color name="outlineVariant">@color/color_border_secondary</color>
 

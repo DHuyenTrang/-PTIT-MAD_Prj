@@ -4,6 +4,6 @@
     <item android:drawable="@color/primary50" />
 
     <item
-        android:drawable="@drawable/ic_logo"
+        android:drawable="@mipmap/ic_launcher"
         android:gravity="center" />
 </layer-list>
