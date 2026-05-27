@@ -1,6 +1,5 @@
 package com.n3t.mobile.di.network_module
 
-import com.n3t.mobile.data.api.Environment
 import com.n3t.mobile.data.datasources.remote.GoongApiService
 import com.n3t.mobile.data.datasources.remote.N3TApiService
 import com.n3t.mobile.data.datasources.remote.StationApiService
@@ -18,7 +17,7 @@ fun providesN3TApiService(
     client: OkHttpClient,
 ): N3TApiService {
     return Retrofit.Builder()
-        .baseUrl(Environment.instance.baseUrlApi)
+        .baseUrl("http://192.168.2.12:8080/")
         .addConverterFactory(GsonConverterFactory.create(factory))
         .client(client)
         .build()
@@ -30,10 +29,10 @@ fun providesBuildApiServiceHttpClient(
     loggerInterceptor: LoggerInterceptor,
 ): OkHttpClient {
     val builder = OkHttpClient.Builder()
-        .readTimeout(Environment.instance.maxConnectTimeout, TimeUnit.SECONDS)
-        .writeTimeout(Environment.instance.maxConnectTimeout, TimeUnit.SECONDS)
-        .connectTimeout(Environment.instance.maxConnectTimeout, TimeUnit.SECONDS)
-        .callTimeout(Environment.instance.maxConnectTimeout, TimeUnit.SECONDS)
+        .readTimeout(10, TimeUnit.SECONDS)
+        .writeTimeout(10, TimeUnit.SECONDS)
+        .connectTimeout(10, TimeUnit.SECONDS)
+        .callTimeout(10, TimeUnit.SECONDS)
     builder.addInterceptor(authenInterceptor)
     builder.addInterceptor(loggerInterceptor)
     return builder.build()
@@ -44,10 +43,10 @@ fun providesBuildGoogleHttpClient(
     loggerInterceptor: LoggerInterceptor,
 ): OkHttpClient {
     return OkHttpClient.Builder()
-        .readTimeout(Environment.instance.maxConnectTimeout, TimeUnit.SECONDS)
-        .writeTimeout(Environment.instance.maxConnectTimeout, TimeUnit.SECONDS)
-        .connectTimeout(Environment.instance.maxConnectTimeout, TimeUnit.SECONDS)
-        .callTimeout(Environment.instance.maxConnectTimeout, TimeUnit.SECONDS)
+        .readTimeout(10, TimeUnit.SECONDS)
+        .writeTimeout(10, TimeUnit.SECONDS)
+        .connectTimeout(10, TimeUnit.SECONDS)
+        .callTimeout(10, TimeUnit.SECONDS)
         .addInterceptor(googleAndroidAppHeaderInterceptor)
         .addInterceptor(loggerInterceptor)
         .build()
@@ -73,7 +72,7 @@ fun providesStationApiService(
     client: OkHttpClient,
 ): StationApiService {
     return Retrofit.Builder()
-        .baseUrl("http://192.168.2.15:8000/")
+        .baseUrl("http://127.0.0.1:8000/")
         .addConverterFactory(GsonConverterFactory.create(factory))
         .client(client)
         .build()

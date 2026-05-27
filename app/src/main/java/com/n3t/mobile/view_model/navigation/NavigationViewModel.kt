@@ -2,15 +2,20 @@ package com.n3t.mobile.view_model.navigation
 
 import android.location.Location
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.mapbox.geojson.Point
 import com.n3t.mobile.core.navigation.RouteProgressCalculator
+import com.n3t.mobile.data.model.api_util.whenLeftRight
 import com.n3t.mobile.data.model.map.ModifierMap
+import com.n3t.mobile.data.model.place_flow.CoordinateModel
 import com.n3t.mobile.data.model.place_flow.RouteOptionUiModel
+import com.n3t.mobile.data.repositories.RoutingRepository
 import com.n3t.mobile.utils.NavigationConstants
 import com.n3t.mobile.utils.RouteFormatUtils
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,7 +45,9 @@ data class NavigationUiState(
         get() = destinationName.ifBlank { destinationAddress }
 }
 
-class NavigationViewModel : ViewModel() {
+class NavigationViewModel(
+    private val routingRepository: RoutingRepository
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(NavigationUiState())
     val uiState: StateFlow<NavigationUiState> = _uiState.asStateFlow()
@@ -83,7 +90,25 @@ class NavigationViewModel : ViewModel() {
         )
     }
 
-    fun updateLocation(location: Location) {
+    fun updateRoute(newRoute: RouteOptionUiModel) {
+        val routePoints = newRoute.rawRoute?.overviewPolyline?.points
+            ?.let(RouteFormatUtils::decodePolyline)
+            .orEmpty()
+            .ifEmpty { RouteFormatUtils.decodePolyline(newRoute.encodedPolyline) }
+
+        _uiState.update { state ->
+            state.copy(
+                selectedRoute = newRoute,
+                routePoints = routePoints,
+                remainingPoints = routePoints,
+                isOffRoute = false,
+                durationText = newRoute.durationText,
+                distanceText = newRoute.distanceText
+            )
+        }
+    }
+
+    fun updateLocation(location: Location, routeProgress: com.mapbox.services.android.navigation.v5.routeprogress.RouteProgress? = null) {
         val currentRoute = _uiState.value.selectedRoute ?: return
         val rawRoute = currentRoute.rawRoute
         val routePoints = rawRoute?.overviewPolyline?.points
@@ -125,16 +150,21 @@ class NavigationViewModel : ViewModel() {
             _navigationZoomLevel.value = zoomLevel
         }
 
-        // ── Build maneuver instruction (ported from gofa RoutingViewModel) ──
-        val upcomingRoadName = snapshot.upcomingStepName
-        val currentRoadName = snapshot.roadName
+        // ── Build maneuver instruction ──
+        val upcomingRoadName = routeProgress?.currentLegProgress()?.upComingStep()?.name() ?: snapshot.upcomingStepName
+        val currentRoadName = routeProgress?.currentLegProgress()?.currentStep()?.name() ?: snapshot.roadName
         val nextRoadName = upcomingRoadName.ifEmpty { currentRoadName }
 
-        val modifier = ModifierMap.getValueOf(snapshot.upcomingModifier)
-        val type = snapshot.upcomingType
+        val typeRaw = routeProgress?.currentLegProgress()?.upComingStep()?.maneuver()?.type() ?: snapshot.upcomingType
+        val modifierRaw = routeProgress?.currentLegProgress()?.upComingStep()?.maneuver()?.modifier() ?: snapshot.upcomingModifier
+        
+        val modifier = ModifierMap.getValueOf(modifierRaw)
+        val type = typeRaw
+
+        val stepDistanceRaw = routeProgress?.currentLegProgress()?.currentStepProgress()?.distanceRemaining() ?: snapshot.stepDistanceRemaining
 
         val distLabel = processLabelDistanceRemaining(
-            processDistanceRemaining(snapshot.stepDistanceRemaining)
+            processDistanceRemaining(stepDistanceRaw)
         )
 
         val instructionLabel = if (type == "roundabout" || type == "exit roundabout") {
@@ -143,8 +173,13 @@ class NavigationViewModel : ViewModel() {
             modifier.toInstructionLabel()
         }
 
-        val fullInstruction = if (nextRoadName.isNotEmpty()) {
-            "$distLabel$instructionLabel vào $nextRoadName"
+        val cleanNextRoadName = nextRoadName
+            .replace(Regex("(?i)^(?:rẽ|quẹo|chếch|đi thẳng|quay đầu|vào vòng xuyến|thoát khỏi vòng xuyến|đi dọc theo|đi tiếp).*?\\s(?:vào|trên)\\s+"), "")
+            .replace(Regex("(?i)^(?:rẽ|quẹo|chếch|vào vòng xuyến|thoát khỏi vòng xuyến|đi thẳng|quay đầu)(?:\\s+(?:phải|trái))?\\s+"), "")
+            .trim()
+
+        val fullInstruction = if (cleanNextRoadName.isNotEmpty()) {
+            "$distLabel$instructionLabel vào"
         } else {
             "$distLabel$instructionLabel"
         }
@@ -152,8 +187,9 @@ class NavigationViewModel : ViewModel() {
         _uiState.update { state ->
             state.copy(
                 instructionText = fullInstruction,
-                roadName = nextRoadName.ifBlank { state.roadName },
+                roadName = cleanNextRoadName.ifBlank { state.roadName },
                 progressPercent = snapshot.progressPercent,
+
                 isOffRoute = snapshot.isOffRoute,
                 routePoints = snapshot.routePoints,
                 remainingPoints = snapshot.remainingPoints,
@@ -162,7 +198,7 @@ class NavigationViewModel : ViewModel() {
                 durationText = formatDuration(snapshot.remainingDurationSeconds),
                 maneuverModifier = modifier,
                 maneuverIconRes = modifier.toDrawableRes(),
-                nextRoadName = nextRoadName,
+                nextRoadName = cleanNextRoadName,
             )
         }
     }
@@ -208,6 +244,39 @@ class NavigationViewModel : ViewModel() {
             String.format(Locale.getDefault(), "%.1f km", distanceMeters / 1000.0)
         } else {
             String.format(Locale.getDefault(), "%d m", distanceMeters.roundToInt())
+        }
+    }
+
+    fun searchRouteForNavigation(
+        currentLocationPoint: Point,
+        destinationPoint: Point,
+        bearing: Int,
+        callback: (RouteOptionUiModel?) -> Unit
+    ) {
+        viewModelScope.launch {
+            val origin = CoordinateModel(currentLocationPoint.latitude(), currentLocationPoint.longitude())
+            val dest = CoordinateModel(destinationPoint.latitude(), destinationPoint.longitude())
+            
+            val response = routingRepository.computeRoutes(
+                origin = origin,
+                destination = dest,
+                avoidTolls = false,
+                avoidHighways = false
+            )
+            
+            response.whenLeftRight(
+                left = {
+                    callback(null)
+                },
+                right = { routes ->
+                    // Assuming we take the first route
+                    if (routes.isNotEmpty()) {
+                        callback(routes[0])
+                    } else {
+                        callback(null)
+                    }
+                }
+            )
         }
     }
 }

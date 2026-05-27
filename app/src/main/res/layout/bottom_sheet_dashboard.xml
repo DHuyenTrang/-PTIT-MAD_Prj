@@ -63,62 +63,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" />
 
-            <!--Tra cứu phạt nguội-->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_coordinator_layout"
-                android:background="@color/surfaceContainer"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingEnd="16dp"
-                    android:paddingStart="16dp"
-                    android:paddingTop="16dp"
-                    android:text="TRA CỨU PHẠT NGUỘI"
-                    android:textAppearance="@style/Gofa.TextXs.Bold"
-                    android:textColor="@color/onSurfaceVariant" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@android:drawable/ic_dialog_alert"
-                        app:tint="@color/warning" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Chưa có biển số"
-                        android:textAppearance="@style/Gofa.TextSm.Bold"
-                        android:textColor="@color/onSurface" />
-
-                    <Button
-                        android:id="@+id/btnAddPlate"
-                        style="@style/Gofa.Button"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="8dp"
-                        android:layout_marginTop="16dp"
-                        android:text="Thêm biển"
-                        app:cornerRadius="24dp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="4dp"
-                android:background="@android:color/transparent" />
-
             <!--Lịch sử di chuyển-->
             <LinearLayout
                 android:id="@+id/btnTravelHistory"
@@ -143,6 +87,18 @@
                     android:layout_height="wrap_content"
                     android:src="@drawable/ic_chevron_right" />
             </LinearLayout>
+
+            <!--Tra cứu phạt nguội-->
+            <com.n3t.mobile.ui.map.widgets.SearchFineWidget
+                android:id="@+id/searchFineWidget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@android:color/transparent" />
+
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 </LinearLayout>

@@ -24,6 +24,12 @@ class LoginWithPasswordActivity : AppCompatActivity() {
         binding = ActivityLoginWithPasswordBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Pre-fill email from AuthEntryActivity
+        val emailFromEntry = intent.getStringExtra("EMAIL") ?: ""
+        if (emailFromEntry.isNotEmpty()) {
+            binding.etEmail.setText(emailFromEntry)
+        }
+
         setupListeners()
         observeViewModel()
     }
@@ -36,7 +42,6 @@ class LoginWithPasswordActivity : AppCompatActivity() {
             var isValid = true
 
             if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                // Here we reuse txtError for both, or just show text
                 binding.txtError.text = "Email không hợp lệ"
                 binding.txtError.visibility = View.VISIBLE
                 isValid = false
@@ -71,9 +76,7 @@ class LoginWithPasswordActivity : AppCompatActivity() {
                         }
                         is LoginUIState.Success -> {
                             binding.btnLogin.isEnabled = true
-                            
-                            // Let's assume the session is handled inside AuthenRepository
-                            // Navigate to Dashboard
+
                             val intent = Intent(this@LoginWithPasswordActivity, DashboardActivity::class.java).apply {
                                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                             }

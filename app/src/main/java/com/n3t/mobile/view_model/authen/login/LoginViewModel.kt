@@ -2,8 +2,8 @@ package com.n3t.mobile.view_model.authen.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.n3t.mobile.data.datasources.local.AppStore
 import com.n3t.mobile.data.model.api_util.Either
-import com.n3t.mobile.data.model.api_util.Failure
 import com.n3t.mobile.data.model.authen.login.LoginWithPasswordRequest
 import com.n3t.mobile.data.repositories.AuthenRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +19,8 @@ sealed class LoginUIState {
 }
 
 class LoginViewModel(
-    private val authenRepository: AuthenRepository
+    private val authenRepository: AuthenRepository,
+    private val appStore: AppStore,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<LoginUIState>(LoginUIState.Idle)
@@ -34,10 +35,21 @@ class LoginViewModel(
                     _uiState.value = LoginUIState.Error("Lỗi kết nối. Vui lòng thử lại.")
                 }
                 is Either.Success -> {
-                    if (result.value?.success == true) {
+                    val response = result.value
+                    if (response?.success == true) {
+                        // Save tokens and user info to AppStore
+                        response.data?.let { loginData ->
+                            loginData.accessToken?.let { appStore.setAccessToken(it) }
+                            loginData.refreshToken?.let { appStore.setRefreshToken(it) }
+                            loginData.expireTime?.let { appStore.setExpireTime(it) }
+                            loginData.customerId?.let { appStore.setCustomerId(it) }
+                            loginData.displayName?.let { appStore.setDisplayName(it) }
+                        }
                         _uiState.value = LoginUIState.Success
                     } else {
-                        _uiState.value = LoginUIState.Error(result.value?.message ?: "Tài khoản hoặc mật khẩu không chính xác.")
+                        _uiState.value = LoginUIState.Error(
+                            response?.message ?: "Tài khoản hoặc mật khẩu không chính xác."
+                        )
                     }
                 }
             }

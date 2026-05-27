@@ -7,6 +7,7 @@ import com.n3t.mobile.data.model.api_util.Either
 import com.n3t.mobile.data.model.place_flow.CoordinateModel
 import com.n3t.mobile.data.model.place_flow.PlaceDetailUiModel
 import com.n3t.mobile.data.repositories.PlaceRepository
+import com.n3t.mobile.data.datasources.local.AppStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,6 +22,7 @@ data class DetailPlaceUiState(
 
 class DetailPlaceViewModel(
     private val placeRepository: PlaceRepository,
+    private val appStore: AppStore,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DetailPlaceUiState())
@@ -61,15 +63,17 @@ class DetailPlaceViewModel(
                         )
                         outputs.firstOrNull()?.toInt()
                     }
+                    val finalizedPlace = detail.copy(
+                        name = if (detail.name.isBlank()) fallbackTitle else detail.name,
+                        formattedAddress = if (detail.formattedAddress.isBlank()) fallbackSubtitle else detail.formattedAddress,
+                        distanceMeters = distanceMeters,
+                    )
+                    appStore.addRecentPlace(finalizedPlace)
                     _uiState.update {
                         it.copy(
                             isLoading = false,
                             errorMessage = null,
-                            placeDetail = detail.copy(
-                                name = if (detail.name.isBlank()) fallbackTitle else detail.name,
-                                formattedAddress = if (detail.formattedAddress.isBlank()) fallbackSubtitle else detail.formattedAddress,
-                                distanceMeters = distanceMeters,
-                            ),
+                            placeDetail = finalizedPlace,
                         )
                     }
                 }

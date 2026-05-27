@@ -49,8 +49,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/cancel"
-                android:textColor="#009688"
-                app:rippleColor="#F0FDFC" />
+                android:textColor="@color/primary"
+                app:rippleColor="?attr/colorControlHighlight" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnConfirm"

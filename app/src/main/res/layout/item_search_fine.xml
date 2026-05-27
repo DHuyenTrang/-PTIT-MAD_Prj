@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <androidx.appcompat.widget.LinearLayoutCompat
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:textAllCaps="true"
+            android:id="@+id/tvLicensePlate"
+            android:layout_width="237dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/bg_search_fine"
+            android:drawableStart="@drawable/ic_car"
+            android:drawablePadding="12dp"
+            android:padding="9dp"
+            android:text="30G-12345"
+            android:textAppearance="@style/Gofa.TextBase"
+            android:textColor="@color/onSurface" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSearchFine"
+            android:background="@drawable/bg_button"
+            android:gravity="center"
+            android:textColor="@color/onPrimary"
+            android:layout_gravity="center_vertical"
+            android:layout_width="100dp"
+            android:layout_height="40dp"
+            android:textSize="16sp"
+            android:textAppearance="@style/Gofa.TextBase.Bold"
+            android:layout_marginLeft="16dp"
+            android:text="@string/search_fine_button_title" />
+    </androidx.appcompat.widget.LinearLayoutCompat>

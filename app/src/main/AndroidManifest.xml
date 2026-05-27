@@ -27,6 +27,7 @@
         android:networkSecurityConfig="@xml/network_security_config">
         <activity
             android:name=".ui.splash_screen.SplashScreenActivity"
+            android:theme="@style/SplashTheme"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -48,6 +49,9 @@
         <activity android:name=".ui.routing.RoutingActivity" />
         <activity android:name=".ui.search.SearchActivity" />
         <activity android:name=".ui.save_place.SavePlaceActivity"/>
+        
+        <!-- Moving History -->
+        <activity android:name=".ui.moving_history.MoveHistoryActivity" />
 
         <!-- Setting Activities -->
         <activity android:name=".ui.setting.SettingActivity" />

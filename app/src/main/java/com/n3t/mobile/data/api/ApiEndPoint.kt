@@ -2,30 +2,37 @@ package com.n3t.mobile.data.api
 
 object ApiEndPoint {
     // ====== AUTH ======
-    const val LOGIN = "/auth/login"
-    const val VERIFY_OTP = "/auth/verify-otp-code"
-    const val RESEND_OTP = "/auth/resend-otp-code"
-    const val INFORMATION = "/auth/information"
-    const val REFRESH_TOKEN = "/auth/refresh-token-new"
-    const val REGISTER = "/auth/register"
-    const val PASSWORD_FORGOT = "/auth/forgot-password"
-    const val PASSWORD_UPDATE = "/auth/update-password"
-    const val CHECK_EMAIL_EXIST = "/auth/get-account-status"
-    const val LOGIN_WITH_PASSWORD = "/auth/login-with-password"
-    const val LOGOUT = "/auth/logout"
+    const val LOGIN = "/v5/auth/login"
+    const val VERIFY_OTP = "/v5/auth/verify-otp-code"
+    const val RESEND_OTP = "/v5/auth/resend-otp-code"
+    const val INFORMATION = "/v5/auth/information"
+    const val REFRESH_TOKEN = "/v5/auth/refresh-token-new"
+    const val REGISTER = "/v5/auth/register"
+    const val PASSWORD_FORGOT = "/v5/auth/forgot-password"
+    const val PASSWORD_UPDATE = "/v5/auth/update-password"
+    const val CHECK_EMAIL_EXIST = "/v5/auth/get-account-status"
+    const val LOGIN_WITH_PASSWORD = "/v5/auth/login-with-password"
+    const val LOGOUT = "/v5/auth/logout"
 
     // ====== PROFILE ======
-    const val USER_PROFILE_APP = "/api/user/profile-app"
+    const val USER_PROFILE_APP = "/v5/api/user/profile-app"
+    const val CHANGE_PASSWORD = "/v5/api/user/change-password"
+    const val DELETE_ACCOUNT = "/v5/api/user/account"
 
     // ====== LICENSE PLATE (Phạt nguội) ======
     const val LICENSE_PLATE_QUERY = "/api/license-plate/query"
-    const val GET_LICENSE_PLATES = "/api/car/listLicensePlate"
-    const val DELETE_LICENSE_PLATE = "/api/car/deleteLicensePlate"
-    const val CAR_ADD = "/api/car/add"
+    const val GET_LICENSE_PLATES = "/v5/api/car/listLicensePlate"
+    const val DELETE_LICENSE_PLATE = "/v5/api/car/deleteLicensePlate"
+    const val CAR_ADD = "/v5/api/car/add"
+
+    // ====== LOCATION ======
+    const val LOCATION_FAVORITE = "/v5/api/location/favorite"
+    const val LOCATION_HISTORY = "/v5/api/location/history"
+    const val LOCATION_RECENT = "/v5/api/location/recent"
 
     // ====== TRACKING / HISTORY ======
-    const val TRACKING_MOVEMENT = "/tracking/movement"
-    const val TRACKING_HISTORY = "/tracking/history"
+    const val TRACKING_MOVEMENT = "/v5/api/tracking/movement"
+    const val TRACKING_HISTORY = "/v5/api/tracking/history"
 
     // ====== REVERSE GEOCODING ======
     const val REVERSE_LOCATION = "/gateway/nominatim-v3/reverse"
@@ -46,4 +53,5 @@ object ApiEndPoint {
     const val GOONG_AUTOCOMPLETE = "v2/place/autocomplete"
     const val GOONG_DETAIL = "v2/place/detail"
     const val GOONG_DIRECTION = "v2/direction"
+    const val GOONG_GEOCODE_STREET = "v2/geocode/street"
 }

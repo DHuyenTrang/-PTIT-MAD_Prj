@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/surfaceContainer">
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/activity_padding_horizontal"
+        android:text="@string/search_fine"
+        android:textAllCaps="true"
+        android:textAppearance="@style/Gofa.TextXs.Bold"
+        android:textColor="@color/onSurfaceVariant"
+        app:layout_constraintBottom_toBottomOf="@+id/btnDone"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toLeftOf="@+id/btnDone"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDone"
+        style="@style/Gofa.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/done"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <androidx.core.widget.NestedScrollView
+        android:paddingBottom="60dp"
+        android:layout_marginTop="10dp"
+        android:id="@+id/scrAddLicensePlate"
+        app:layout_constraintTop_toBottomOf="@+id/btnDone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rycAddLicensePlate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_add_license_plate"
+                tools:itemCount="2"
+                />
+            <TableRow
+                android:paddingBottom="16dp"
+                android:paddingHorizontal="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/scrAddLicensePlate"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAddLicensePlate"
+                    android:background="@drawable/bg_button"
+                    android:textColor="@color/onPrimary"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/Gofa.TextBase.Bold"
+                    android:layout_height="40dp"
+                    android:textSize="16sp"
+                    android:text="@string/add_license_plate" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnClearLicensePlate"
+                    android:background="@drawable/bg_button_error"
+                    android:textColor="@color/onPrimary"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/Gofa.TextBase.Bold"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="12dp"
+                    android:textSize="16sp"
+                    android:text="@string/clear_license_plate" />
+            </TableRow>
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

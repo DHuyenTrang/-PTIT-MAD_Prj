@@ -32,9 +32,11 @@ android {
         val mapboxToken = localProperties.getProperty("MAPBOX_ACCESS_TOKEN", "")
         val googleMapsApiKey = localProperties.getProperty("GOOGLE_MAPS_API_KEY", "")
         val goongApiKey = localProperties.getProperty("GOONG_API_KEY", "")
+        val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY", "")
         buildConfigField("String", "MAPBOX_ACCESS_TOKEN", "\"$mapboxToken\"")
         buildConfigField("String", "GOOGLE_MAPS_API_KEY", "\"$googleMapsApiKey\"")
         buildConfigField("String", "GOONG_API_KEY", "\"$goongApiKey\"")
+        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
     }
 
     buildTypes {
@@ -95,4 +97,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation("com.airbnb.android:lottie:6.4.0")
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
 }

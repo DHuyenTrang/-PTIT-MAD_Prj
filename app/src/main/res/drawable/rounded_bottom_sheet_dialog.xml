@@ -3,6 +3,6 @@
     android:shape="rectangle">
     <corners android:topRightRadius="10dp"
         android:topLeftRadius="10dp"/>
-    
+    <solid android:color="@color/background" />
 
 </shape>

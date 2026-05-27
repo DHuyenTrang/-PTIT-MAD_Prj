@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.activity.OnBackPressedCallback
 import com.mapbox.geojson.Point
 import com.mapbox.maps.CameraOptions
 import com.mapbox.maps.plugin.annotation.annotations
@@ -55,6 +56,12 @@ class SearchPlaceInfoFragment : Fragment() {
         setupActions()
         bindViewModel()
         loadCurrentLocationAndDetail()
+
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                navigateToDashboard()
+            }
+        })
     }
 
     private fun setupMap() {
@@ -64,8 +71,8 @@ class SearchPlaceInfoFragment : Fragment() {
     }
 
     private fun setupActions() {
-        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
-        binding.btnClose.setOnClickListener { requireActivity().finish() }
+        binding.btnBack.setOnClickListener { navigateToDashboard() }
+        binding.btnClose.setOnClickListener { navigateToDashboard() }
         binding.btnViewRoute.setOnClickListener {
             val detail = viewModel.uiState.value.placeDetail ?: return@setOnClickListener
             val origin = currentLocation ?: return@setOnClickListener
@@ -79,6 +86,14 @@ class SearchPlaceInfoFragment : Fragment() {
                 )
             )
         }
+    }
+
+    private fun navigateToDashboard() {
+        val i = Intent(requireContext(), com.n3t.mobile.ui.dashboard.DashboardActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        }
+        startActivity(i)
+        requireActivity().finish()
     }
 
     private fun bindViewModel() {

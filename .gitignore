@@ -1,4 +1,5 @@
 *.iml
+*.log
 .gradle
 /local.properties
 /.idea/
@@ -8,3 +9,25 @@
 .externalNativeBuild
 .cxx
 local.properties
+/codex
+
+# Generated build and diagnostic outputs
+build_err.txt
+build_error*.log
+build_log*.txt
+compile*.log
+compile*.txt
+gradle_err.txt
+gradle_error.txt
+out.txt
+docker_build.txt
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Nested service build outputs
+traffic-be/target/
+traffic-be/build_err.txt
+traffic-be/build_log*.txt
+traffic-be/docker_build.txt

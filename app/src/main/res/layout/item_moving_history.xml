@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="295dp"
+    android:layout_marginEnd="8dp"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/bg_recyclerview"
+    android:orientation="vertical"
+    >
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/layoutHeader">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:paddingTop="12dp"
+            android:paddingHorizontal="12dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:id="@+id/llRecentMost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/tvMostRecent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/most_recent"
+                android:textColor="@color/onPrimary"
+                android:background="@drawable/bg_most_recent"
+                android:textAppearance="@style/Gofa.TextXxs.Bold"
+                android:textSize="10sp"/>
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="19:07,"
+                android:textAppearance="@style/Gofa.TextXxs.Bold"
+                app:layout_constraintEnd_toStartOf="@id/tvDate"
+                app:layout_constraintTop_toTopOf="parent"
+                android:fontFamily="@font/sf_pro_text"
+                android:layout_marginEnd="4dp"
+                android:textSize="12sp"
+                android:textColor="@color/onSurface"/>
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="08/10/2023"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:fontFamily="@font/sf_pro_text"
+                android:textSize="12sp"
+                android:textColor="@color/onSurfaceVariant"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <LinearLayout
+            android:paddingHorizontal="12dp"
+            android:orientation="horizontal"
+            android:id="@+id/trIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/llRecentMost"
+            app:layout_constraintStart_toStartOf="parent"
+            >
+            <LinearLayout
+                android:layout_marginTop="22dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_circle_primary"
+                    />
+                <ImageView
+                    android:layout_width="4dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_path"
+                    android:layout_gravity="center"
+                    android:layout_marginVertical="8dp"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_map_pin"/>
+
+            </LinearLayout>
+            <LinearLayout
+                android:layout_marginTop="12dp"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/tvMostRecent"
+                app:layout_constraintStart_toEndOf="@id/trIcon">
+                <TextView
+                    android:lineHeight="16sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="16dp"
+                    android:textAppearance="@style/Gofa.TextXs"
+                    android:textSize="12sp"
+                    android:textColor="@color/onSurfaceVariant"
+                    android:text="Äiá»ƒm Ä‘áº§u"/>
+                <TextView
+                    android:lineHeight="24sp"
+                    android:id="@+id/tvStartPlace"
+                    android:textSize="16sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:textAppearance="@style/Gofa.TextBase"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Cá»­a hÃ ng gas Petrolimex Äáº¡i Má»—"/>
+                <TextView
+                    android:lineHeight="16sp"
+                    android:layout_marginTop="16dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="16dp"
+                    android:textAppearance="@style/Gofa.TextXs"
+                    android:textSize="12sp"
+                    android:textColor="@color/onSurfaceVariant"
+                    android:text="Äiá»ƒm cuá»‘i"/>
+                <TextView
+                    android:lineHeight="24sp"
+                    android:id="@+id/tvEndPalce"
+                    android:textSize="16sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:textAppearance="@style/Gofa.TextBase"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Winmart Äáº¡i Má»—"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_marginVertical="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/outlineVariant"
+            app:layout_constraintTop_toBottomOf="@id/trIcon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:id="@+id/llDivider"
+            android:orientation="vertical" />
+        <TableRow
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="12dp"
+            app:layout_constraintTop_toBottomOf="@id/llDivider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:gravity="center"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tvDistace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:text="60 km"
+                    android:textColor="@color/onSurface"
+                    android:textAppearance="@style/Gofa.TextBase.Bold"
+                    android:textSize="16sp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="18dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/onSurfaceVariant"
+                    android:text="Äá»™ dÃ i"
+                    android:textAppearance="@style/Gofa.TextXs"
+                    android:lineHeight="16dp"/>
+
+            </LinearLayout>
+            <LinearLayout
+                android:gravity="center"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tvTimeCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:text="01:30"
+                    android:textColor="@color/onSurface"
+                    android:textAppearance="@style/Gofa.TextBase.Bold"
+                    android:textSize="16sp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="18dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/onSurfaceVariant"
+                    android:text="Thá»i gian"
+                    android:textAppearance="@style/Gofa.TextXs"
+                    android:lineHeight="16dp"/>
+
+            </LinearLayout>
+            <LinearLayout
+                android:gravity="center"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tvOverSpeed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:text="3 láº§n"
+                    android:textColor="@color/error"
+                    android:textAppearance="@style/Gofa.TextBase.Bold"
+                    android:textSize="16sp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="18dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/onSurfaceVariant"
+                    android:text="VÆ°á»£t tá»‘c"
+                    android:textAppearance="@style/Gofa.TextXs"
+                    android:lineHeight="16dp"/>
+
+            </LinearLayout>
+
+        </TableRow>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+</LinearLayout>

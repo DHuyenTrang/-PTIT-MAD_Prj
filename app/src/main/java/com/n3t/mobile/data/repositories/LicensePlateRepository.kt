@@ -1,4 +1,4 @@
-﻿package com.n3t.mobile.data.repositories
+package com.n3t.mobile.data.repositories
 
 import com.n3t.mobile.core.services.NetworkService
 import com.n3t.mobile.data.api.HandleApiResponse
@@ -50,7 +50,10 @@ class LicensePlateRepositoryImpl(
             try {
                 val response = remoteDataSource.getLicensePlates().execute()
                 if (response.isSuccessful) {
-                    response.body()?.let { return@withContext Either.success(it) }
+                    val body = response.body()
+                    if (body != null && body.success == true) {
+                        return@withContext Either.success(body.data ?: emptyList())
+                    }
                 }
                 val responseFail = response.toApiResponseFail()?.message
                 return@withContext Either.failure(

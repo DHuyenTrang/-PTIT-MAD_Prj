@@ -59,7 +59,7 @@
                 android:maxLines="1"
                 android:text="@string/route"
                 android:textAppearance="@style/Gofa.TextBase"
-                android:textColor="@color/mapTextColor"
+                android:textColor="@color/onSurface"
                 android:textFontWeight="600" />
 
             <ImageView

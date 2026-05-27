@@ -14,6 +14,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.n3t.mobile.databinding.FragmentSearchBinding
 import com.n3t.mobile.ui.search.adapter.SearchResultAdapter
+import com.n3t.mobile.ui.search.adapter.RecentSearchAdapter
 import com.n3t.mobile.utils.extensions.setSafeOnClickListener
 import com.n3t.mobile.utils.location.LocationPermissionHelper
 import com.n3t.mobile.utils.location.MyLocationManager
@@ -28,6 +29,7 @@ class SearchFragment : Fragment() {
 
     private val viewModel: SearchViewModel by viewModel()
     private lateinit var searchResultAdapter: SearchResultAdapter
+    private lateinit var recentSearchAdapter: RecentSearchAdapter
     private var currentLocation: CoordinateModel? = null
     private var locationManager: MyLocationManager? = null
     private var locationPermissionHelper: LocationPermissionHelper? = null
@@ -51,9 +53,14 @@ class SearchFragment : Fragment() {
 
     private fun setupViews() {
         searchResultAdapter = SearchResultAdapter { viewModel.onSuggestionSelected(it) }
+        recentSearchAdapter = RecentSearchAdapter { viewModel.onRecentSearchSelected(it) }
         binding.rvSearchResult.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = searchResultAdapter
+        }
+        binding.rvRecentPlace.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = recentSearchAdapter
         }
         binding.searchBar.setStartIconOnClickListener {
             requireActivity().finish()
@@ -72,6 +79,13 @@ class SearchFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.uiState.collect(::renderState)
+                }
+                launch {
+                    viewModel.recentSearches.collect { recents ->
+                        recentSearchAdapter.submitList(recents)
+                        binding.tvRecent.isVisible = recents.isNotEmpty()
+                        binding.rvRecentPlace.isVisible = recents.isNotEmpty()
+                    }
                 }
                 launch {
                     viewModel.openPlaceDetail.collect { event ->

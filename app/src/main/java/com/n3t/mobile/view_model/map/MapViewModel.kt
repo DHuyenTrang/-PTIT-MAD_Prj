@@ -10,6 +10,9 @@ import com.n3t.mobile.data.model.common.getStyleUrl
 import com.n3t.mobile.data.model.place.StationModel
 import com.n3t.mobile.data.model.place.StationProvider
 import com.n3t.mobile.data.repositories.StationRepository
+import com.n3t.mobile.data.repositories.TrackingRepository
+import com.n3t.mobile.data.datasources.local.AppStore
+import com.n3t.mobile.data.model.tracking.RequestTrackingMovementModelV2
 import com.n3t.mobile.utils.geohash.GeoHash
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,6 +24,8 @@ import kotlinx.coroutines.launch
  */
 class MapViewModel(
     private val stationRepository: StationRepository,
+    private val trackingRepository: TrackingRepository,
+    private val appStore: AppStore
 ) : ViewModel() {
 
     // --- Current user location ---
@@ -50,6 +55,9 @@ class MapViewModel(
     /** Tracks the geohash of the last loaded area to throttle API calls */
     private var centerMobileGeohash: String? = null
 
+    /** Tracks the location of the last tracking payload to throttle API calls */
+    private var lastLocationRequestTracking: Location? = null
+
     /**
      * Update current location and calculate speed.
      */
@@ -62,6 +70,7 @@ class MapViewModel(
             0
         }
         _speed.value = speedKmh
+        trackingMovement(location, speedKmh)
     }
 
     /**
@@ -157,5 +166,40 @@ class MapViewModel(
         _stations.value = emptyList()
         chosenStation = null
         centerMobileGeohash = null
+    }
+
+    private fun trackingMovement(location: Location, currentSpeed: Int) {
+        if (lastLocationRequestTracking != null) {
+            val distance = location.distanceTo(lastLocationRequestTracking!!)
+            if (distance < 20f) return
+        }
+
+        lastLocationRequestTracking = location
+        val timestamp = System.currentTimeMillis() / 1000
+
+        try {
+            val trackingInfo = RequestTrackingMovementModelV2(
+                lat = location.latitude,
+                lon = location.longitude,
+                speedMax = 50,
+                speedCurrent = currentSpeed,
+                bearing = location.bearing.toDouble(),
+                timestamp = timestamp,
+                trackingPermission = appStore.getTrackingHistoryState(),
+                osmId = null,
+                modelId = android.os.Build.ID,
+                modelName = android.os.Build.MODEL,
+                altitude = location.altitude.toFloat(),
+                os = "android",
+                osVersion = android.os.Build.VERSION.RELEASE,
+                appVersion = com.n3t.mobile.BuildConfig.VERSION_NAME,
+                protocol = 0,
+            )
+            viewModelScope.launch {
+                trackingRepository.trackingMovementV2(trackingInfo)
+            }
+        } catch (e: Exception) {
+            // ignore
+        }
     }
 }

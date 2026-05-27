@@ -23,25 +23,25 @@ class SplashScreenActivity : AppCompatActivity() {
         // Keep the splash screen visible until we've decided where to navigate
         splashScreen.setKeepOnScreenCondition { true }
 
-        navigateTo(DashboardActivity::class.java)
+//        navigateTo(DashboardActivity::class.java)
 
-//        lifecycleScope.launch {
-//            repeatOnLifecycle(Lifecycle.State.STARTED) {
-//                viewModel.splashState.collect { state ->
-//                    when (state) {
-//                        is SplashState.GoToDashboard -> {
-//                            navigateTo(DashboardActivity::class.java)
-//                        }
-//                        is SplashState.GoToLogin -> {
-//                            navigateTo(AuthEntryActivity::class.java)
-//                        }
-//                        SplashState.Initial -> {
-//                            // Do nothing, waiting...
-//                        }
-//                    }
-//                }
-//            }
-//        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.splashState.collect { state ->
+                    when (state) {
+                        is SplashState.GoToDashboard -> {
+                            navigateTo(DashboardActivity::class.java)
+                        }
+                        is SplashState.GoToLogin -> {
+                            navigateTo(AuthEntryActivity::class.java)
+                        }
+                        SplashState.Initial -> {
+                            // Do nothing, waiting...
+                        }
+                    }
+                }
+            }
+        }
 
         viewModel.checkUserProfile()
     }

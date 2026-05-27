@@ -1,82 +1,174 @@
 package com.n3t.mobile.ui.map.widget
 
+import android.app.Dialog
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DefaultItemAnimator
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.n3t.mobile.R
+import com.n3t.mobile.data.datasources.local.AppStore
 import com.n3t.mobile.data.model.common.MapStyleURL
+import com.n3t.mobile.data.model.common.ThemeMode
 import com.n3t.mobile.data.model.common.getTitleResource
+import com.n3t.mobile.data.model.map.MapType
 import com.n3t.mobile.databinding.BottomSheetChooseMapTypeBinding
 import com.n3t.mobile.ui.map.adapter.MapOption
 import com.n3t.mobile.ui.map.adapter.MapTypeAdapter
+import com.n3t.mobile.utils.extensions.getThemeColor
+import com.n3t.mobile.view_model.setting.AppSettingViewModel
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import kotlin.getValue
 
-/**
- * Bottom sheet fragment for choosing map type (Default / Satellite).
- */
-class ChooseMapTypeFragment : BottomSheetDialogFragment() {
-
+class ChooseMapTypeFragment: BottomSheetDialogFragment() {
+    private val appSettingViewModel by inject<AppSettingViewModel>()
+    private val appStore by inject<AppStore>()
     private var _binding: BottomSheetChooseMapTypeBinding? = null
     private val binding get() = _binding!!
 
-    /** Callback when a map style is selected. */
-    var onMapStyleSelected: ((MapStyleURL) -> Unit)? = null
+    private var mapTypeAdapter: MapTypeAdapter? = null
+    private var mapThemeAdapter: MapTypeAdapter? = null
 
-    private var currentStyle: MapStyleURL = MapStyleURL.DEFAULT
+    private var currentMapTypes = listOf<MapOption>()
+    private var currentMapThemes = listOf<MapOption>()
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         _binding = BottomSheetChooseMapTypeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        val dialog = super.onCreateDialog(savedInstanceState) as BottomSheetDialog
+        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        dialog.behavior.skipCollapsed = true
+        dialog.behavior.isDraggable = false
+        isCancelable = true
+        return dialog
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setUpUI()
+    }
 
+    private fun setUpUI() {
         binding.btnClose.setOnClickListener { dismiss() }
 
-        setupMapTypeList()
+        setUpMapTypes()
+        setUpMapTheme()
     }
 
-    private fun setupMapTypeList() {
-        val mapTypeAdapter = MapTypeAdapter { selectedOption ->
-            val style = when (selectedOption.title) {
-                getString(R.string.map_satellite) -> MapStyleURL.SATELLITE
-                else -> MapStyleURL.DEFAULT
-            }
-            currentStyle = style
-            onMapStyleSelected?.invoke(style)
-            updateMapTypeSelection()
-            dismiss()
-        }
-
-        binding.listMapType.adapter = mapTypeAdapter
-
-        val options = listOf(
+    private fun setUpMapTypes() {
+        currentMapTypes = listOf(
+//            MapOption(R.drawable.type_map4d, "4D", appStore.getMapType() == MapType.MAP_4D),
+            MapOption(R.drawable.type_map3d, "3D", appStore.getMapType() == MapType.MAP_3D),
             MapOption(
-                icon = R.drawable.type_map4d,
-                title = getString(MapStyleURL.DEFAULT.getTitleResource()),
-                isSelected = currentStyle == MapStyleURL.DEFAULT
-            ),
-            MapOption(
-                icon = R.drawable.type_map4d,
-                title = getString(MapStyleURL.SATELLITE.getTitleResource()),
-                isSelected = currentStyle == MapStyleURL.SATELLITE
-            ),
+                R.drawable.type_satellite, "Vệ tinh", appStore.getMapType() == MapType.SATELLITE
+            )
         )
-        mapTypeAdapter.submitList(options)
+        mapTypeAdapter = MapTypeAdapter { selected ->
+            val newList = currentMapTypes.map {
+                it.copy(isSelected = it.title == selected.title)
+            }
+            currentMapTypes = newList
+            mapTypeAdapter?.submitList(newList) // ListAdapter tự động cập nhật
+
+            when (selected.title) {
+                "3D" -> {
+                    if (appStore.getMapType() != MapType.MAP_3D) {
+                        appSettingViewModel.setMapStyleURL(MapStyleURL.DEFAULT)
+                        appSettingViewModel.updateMapType(MapType.MAP_3D)
+                    }
+                }
+
+                "Vệ tinh" -> {
+                    if (appStore.getMapType() != MapType.SATELLITE) {
+                        appSettingViewModel.setMapStyleURL(MapStyleURL.SATELLITE)
+                        appSettingViewModel.updateMapType(MapType.SATELLITE)
+                    }
+
+                }
+            }
+        }
+        binding.listMapType.apply {
+            adapter = mapTypeAdapter
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            (itemAnimator as? DefaultItemAnimator)?.supportsChangeAnimations = false
+        }
+        mapTypeAdapter?.submitList(currentMapTypes)
     }
 
-    private fun updateMapTypeSelection() {
-        // Refresh adapter with updated selection state
-        setupMapTypeList()
+    private fun setUpMapTheme() {
+        currentMapThemes = listOf(
+            MapOption(R.drawable.theme_light, "Sáng", appStore.getTheme() == ThemeMode.LIGHT),
+            MapOption(R.drawable.theme_dark, "Tối", appStore.getTheme() == ThemeMode.DARK),
+            MapOption(R.drawable.theme_system, "Hệ thống", appStore.getTheme() == ThemeMode.SYSTEM)
+        )
+        mapThemeAdapter = MapTypeAdapter {selected ->
+            val newList = currentMapThemes.map {
+                it.copy(isSelected = it.title == selected.title)
+            }
+            currentMapThemes = newList
+            mapThemeAdapter?.submitList(newList)
+            when (selected.title) {
+                "Sáng" -> appSettingViewModel.setThemeMode(ThemeMode.LIGHT)
+                "Tối" -> appSettingViewModel.setThemeMode(ThemeMode.DARK)
+                "Hệ thống" -> appSettingViewModel.setThemeMode(ThemeMode.SYSTEM)
+            }
+        }
+        binding.listMapTheme.apply {
+            adapter = mapThemeAdapter
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            (itemAnimator as? DefaultItemAnimator)?.supportsChangeAnimations = false
+        }
+        mapThemeAdapter?.submitList(currentMapThemes)
     }
 
     override fun onDestroyView() {
-        _binding = null
         super.onDestroyView()
+        _binding = null
+    }
+
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        setUpUI()
+        updateThemeColors()
+    }
+
+    private fun updateThemeColors() {
+        val context = requireContext()
+        val colorSurface = context.getThemeColor(com.google.android.material.R.attr.colorSurface)
+        val colorOnSurface =
+            context.getThemeColor(com.google.android.material.R.attr.colorOnSurface)
+        val colorOutline =
+            context.getThemeColor(com.google.android.material.R.attr.colorOutlineVariant)
+
+        binding.apply {
+            root.setBackgroundColor(colorSurface)
+
+            tvTitle1.setTextColor(colorOnSurface)
+            tvTitle2.setTextColor(colorOnSurface)
+
+            btnClose.iconTint = android.content.res.ColorStateList.valueOf(colorOnSurface)
+            btnClose.strokeColor = android.content.res.ColorStateList.valueOf(colorOutline)
+
+            divider1.setBackgroundColor(colorOutline)
+            divider2.setBackgroundColor(colorOutline)
+
+            (listMapType.adapter as? RecyclerView.Adapter)?.notifyDataSetChanged()
+            (listMapTheme.adapter as? RecyclerView.Adapter)?.notifyDataSetChanged()
+        }
     }
 }
