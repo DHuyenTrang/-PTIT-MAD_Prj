@@ -22,6 +22,10 @@ import com.n3t.mobile.utils.extensions.getBitmap
 import com.mapbox.maps.plugin.annotation.generated.PointAnnotationManager
 import com.mapbox.maps.plugin.annotation.generated.PointAnnotationOptions
 import com.mapbox.maps.plugin.annotation.generated.createPointAnnotationManager
+import com.mapbox.maps.plugin.attribution.attribution
+import com.mapbox.maps.plugin.compass.compass
+import com.mapbox.maps.plugin.logo.logo
+import com.mapbox.maps.plugin.scalebar.scalebar
 import com.n3t.mobile.R
 import com.n3t.mobile.data.model.common.MapStyleURL
 import com.n3t.mobile.data.model.common.getStyleUrl
@@ -95,6 +99,12 @@ class RoutingActivity : AppCompatActivity() {
     }
 
     private fun setupMap() {
+        binding.mapView.apply {
+            logo.enabled = false
+            attribution.enabled = false
+            compass.enabled = false
+            scalebar.enabled = false
+        }
         val styleUrl = appSettingViewModel.mapStyleURLStr.value ?: MapStyleURL.DEFAULT.getStyleUrl()
         binding.mapView.mapboxMap.loadStyle(styleUrl) { style ->
             val isDark = appSettingViewModel.isDarkMode.value ?: false

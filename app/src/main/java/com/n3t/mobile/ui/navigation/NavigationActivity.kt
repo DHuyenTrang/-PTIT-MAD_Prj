@@ -39,6 +39,11 @@ import com.mapbox.maps.plugin.gestures.OnScaleListener
 import com.mapbox.maps.plugin.gestures.OnShoveListener
 import com.mapbox.maps.plugin.gestures.gestures
 import com.mapbox.maps.plugin.locationcomponent.location
+import com.mapbox.maps.plugin.attribution.attribution
+import com.mapbox.maps.plugin.compass.compass
+import com.mapbox.maps.plugin.logo.logo
+import com.mapbox.maps.plugin.scalebar.scalebar
+import com.mapbox.maps.extension.style.expressions.dsl.generated.literal
 import com.mapbox.services.android.navigation.v5.location.engine.LocationEngine
 import com.mapbox.services.android.navigation.v5.location.engine.LocationEngineProvider
 import com.mapbox.services.android.navigation.v5.models.DirectionsRoute
@@ -172,6 +177,12 @@ class NavigationActivity : AppCompatActivity(),
     }
 
     private fun setupMap() {
+        binding.mapView.apply {
+            logo.enabled = false
+            attribution.enabled = false
+            compass.enabled = false
+            scalebar.enabled = false
+        }
         val styleUrl = appSettingViewModel.mapStyleURLStr.value ?: MapStyleURL.DEFAULT.getStyleUrl()
         binding.mapView.mapboxMap.loadStyle(styleUrl) { style ->
             val isDark = appSettingViewModel.isDarkMode.value ?: false
@@ -194,9 +205,9 @@ class NavigationActivity : AppCompatActivity(),
                 }
                 setLocationProvider(navigationLocationProvider)
                 locationPuck = LocationPuck2D(
-                    topImage = ImageHolder.from(R.drawable.ic_navigation_arrow),
-                    bearingImage = ImageHolder.from(R.drawable.ic_navigation_puck_background),
+                    bearingImage = ImageHolder.from(R.drawable.ic_navigation_arrow),
                     shadowImage = ImageHolder.from(R.drawable.ic_navigation_puck_background),
+                    scaleExpression = literal(1.4).toJson()
                 )
             }
             focusSelectedRoute()
@@ -633,6 +644,8 @@ class NavigationActivity : AppCompatActivity(),
                     isProcessingOffRoute = false
                     selectedRoute = route
                     activeDirectionsRoute = GoongRouteNavigationMapper.toDirectionsRoute(route.rawRoute!!)
+                    
+                    viewModel.updateRoute(route)
                     
                     drawLineUtils?.updateRoute(RouteFormatUtils.decodePolyline(route.encodedPolyline))
                     focusSelectedRoute()

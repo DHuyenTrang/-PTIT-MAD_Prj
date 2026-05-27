@@ -16,6 +16,7 @@ import com.mapbox.maps.extension.style.sources.addSource
 import com.mapbox.maps.extension.style.sources.generated.GeoJsonSource
 import com.mapbox.maps.extension.style.sources.generated.geoJsonSource
 import com.mapbox.maps.extension.style.sources.getSourceAs
+import com.mapbox.maps.extension.style.layers.getLayerAs
 
 class DrawLineUtils(private val mapboxMap: MapboxMap) {
     companion object {
@@ -69,6 +70,9 @@ class DrawLineUtils(private val mapboxMap: MapboxMap) {
                 })
             }
             style.addLayer(casingLayer)
+        } else {
+            val casingLayer = style.getLayerAs<com.mapbox.maps.extension.style.layers.generated.LineLayer>(LAYER_ROUTE_CASING_ID)
+            casingLayer?.lineColor(expressionCasingColor)
         }
 
         if (!style.styleLayerExists(LAYER_ROUTE_ID)) {
@@ -92,6 +96,9 @@ class DrawLineUtils(private val mapboxMap: MapboxMap) {
             } catch (e: Exception) {
                 style.addLayer(routeLayer)
             }
+        } else {
+            val routeLayer = style.getLayerAs<com.mapbox.maps.extension.style.layers.generated.LineLayer>(LAYER_ROUTE_ID)
+            routeLayer?.lineColor(expressionColor)
         }
     }
 

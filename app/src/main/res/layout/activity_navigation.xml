@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:mapbox="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -26,18 +25,10 @@
             android:id="@+id/mapView"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            app:layout_constraintBottom_toTopOf="@+id/bottomSheet"
+            app:layout_constraintBottom_toTopOf="@id/bottomSheet"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
-
-        <com.n3t.mobile.core.widgets.SafeAreaView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-        </com.n3t.mobile.core.widgets.SafeAreaView>
 
         <LinearLayout
             android:id="@+id/bottomSheet"
@@ -93,12 +84,12 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="-8dp"
-                    android:textAppearance="@style/Gofa.Text2XL.Bold"
                     android:maxLines="1"
                     android:text="Đường Dương Nguyên Trực"
+                    android:textAppearance="@style/Gofa.Text2XL.Bold"
                     android:textColor="@color/primary"
-                    app:autoSizeTextType="uniform"
                     app:autoSizeMinTextSize="20sp"
+                    app:autoSizeTextType="uniform"
                     app:layout_constraintLeft_toLeftOf="@+id/txtInstruction"
                     app:layout_constraintRight_toRightOf="@+id/txtInstruction"
                     app:layout_constraintTop_toBottomOf="@+id/txtInstruction" />
@@ -106,11 +97,11 @@
 
             <com.google.android.material.slider.Slider
                 android:id="@+id/slider"
-                android:layout_marginTop="-10dp"
                 style="@style/Gofa.NavigationSlider"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/activity_padding_vertical"
+                android:layout_marginTop="-10dp"
                 android:enabled="false"
                 android:value="0" />
 
@@ -131,37 +122,45 @@
                     app:iconTint="@color/white" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:gravity="center"
                     android:orientation="vertical">
 
                     <TextView
                         android:id="@+id/txtTime"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="-10dp"
-                        android:layout_marginBottom="-10dp"
                         android:maxLines="1"
                         android:text="09:00"
                         android:textAlignment="center"
                         android:textAppearance="@style/Gofa.Text3XL.Bold"
+                        android:includeFontPadding="false"
                         android:textColor="@color/primary" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
                         android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/txtDurationString"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="-12dp"
                             android:autoSizeTextType="uniform"
                             android:maxLines="1"
                             android:textAlignment="center"
+                            android:textAppearance="@style/Gofa.TextXL.Bold"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/onSurfaceVariant" />
+                            
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" • "
                             android:textAppearance="@style/Gofa.TextXL.Bold"
                             android:textColor="@color/onSurfaceVariant" />
 
@@ -169,12 +168,12 @@
                             android:id="@+id/txtDistanceString"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
                             android:autoSizeTextType="uniform"
                             android:maxLines="1"
                             android:text="1"
                             android:textAlignment="center"
                             android:textAppearance="@style/Gofa.TextXL.Bold"
+                            android:includeFontPadding="false"
                             android:textColor="@color/onSurfaceVariant" />
                     </LinearLayout>
 
@@ -211,6 +210,4 @@
             </androidx.appcompat.widget.LinearLayoutCompat>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    
 </androidx.constraintlayout.widget.ConstraintLayout>

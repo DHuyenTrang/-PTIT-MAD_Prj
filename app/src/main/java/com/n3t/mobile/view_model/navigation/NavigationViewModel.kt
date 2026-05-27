@@ -90,6 +90,24 @@ class NavigationViewModel(
         )
     }
 
+    fun updateRoute(newRoute: RouteOptionUiModel) {
+        val routePoints = newRoute.rawRoute?.overviewPolyline?.points
+            ?.let(RouteFormatUtils::decodePolyline)
+            .orEmpty()
+            .ifEmpty { RouteFormatUtils.decodePolyline(newRoute.encodedPolyline) }
+
+        _uiState.update { state ->
+            state.copy(
+                selectedRoute = newRoute,
+                routePoints = routePoints,
+                remainingPoints = routePoints,
+                isOffRoute = false,
+                durationText = newRoute.durationText,
+                distanceText = newRoute.distanceText
+            )
+        }
+    }
+
     fun updateLocation(location: Location, routeProgress: com.mapbox.services.android.navigation.v5.routeprogress.RouteProgress? = null) {
         val currentRoute = _uiState.value.selectedRoute ?: return
         val rawRoute = currentRoute.rawRoute
@@ -155,8 +173,13 @@ class NavigationViewModel(
             modifier.toInstructionLabel()
         }
 
-        val fullInstruction = if (nextRoadName.isNotEmpty()) {
-            "$distLabel$instructionLabel vào $nextRoadName"
+        val cleanNextRoadName = nextRoadName
+            .replace(Regex("(?i)^(?:rẽ|quẹo|chếch|đi thẳng|quay đầu|vào vòng xuyến|thoát khỏi vòng xuyến|đi dọc theo|đi tiếp).*?\\s(?:vào|trên)\\s+"), "")
+            .replace(Regex("(?i)^(?:rẽ|quẹo|chếch|vào vòng xuyến|thoát khỏi vòng xuyến|đi thẳng|quay đầu)(?:\\s+(?:phải|trái))?\\s+"), "")
+            .trim()
+
+        val fullInstruction = if (cleanNextRoadName.isNotEmpty()) {
+            "$distLabel$instructionLabel vào"
         } else {
             "$distLabel$instructionLabel"
         }
@@ -164,8 +187,9 @@ class NavigationViewModel(
         _uiState.update { state ->
             state.copy(
                 instructionText = fullInstruction,
-                roadName = nextRoadName.ifBlank { state.roadName },
+                roadName = cleanNextRoadName.ifBlank { state.roadName },
                 progressPercent = snapshot.progressPercent,
+
                 isOffRoute = snapshot.isOffRoute,
                 routePoints = snapshot.routePoints,
                 remainingPoints = snapshot.remainingPoints,
@@ -174,7 +198,7 @@ class NavigationViewModel(
                 durationText = formatDuration(snapshot.remainingDurationSeconds),
                 maneuverModifier = modifier,
                 maneuverIconRes = modifier.toDrawableRes(),
-                nextRoadName = nextRoadName,
+                nextRoadName = cleanNextRoadName,
             )
         }
     }
