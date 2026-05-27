@@ -14,21 +14,21 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlin.io.encoding.Base64
 
-/** Mo ta vai tro cua SettingUIState trong module hien tai. */
+/** Trang thai UI cho man hinh cai dat tai khoan. */
 sealed class SettingUIState {
-    /** Mo ta vai tro cua Idle trong module hien tai. */
+    /** Trang thai ban dau khi chua thuc hien thao tac cai dat. */
     object Idle : SettingUIState()
-    /** Mo ta vai tro cua Loading trong module hien tai. */
+    /** Dang thuc hien thao tac dang xuat hoac cap nhat ho so. */
     object Loading : SettingUIState()
-    /** Mo ta vai tro cua LogoutSuccess trong module hien tai. */
+    /** Dang xuat thanh cong, UI co the quay ve man hinh dang nhap. */
     object LogoutSuccess : SettingUIState()
-    /** Mo ta vai tro cua UpdateProfileSuccess trong module hien tai. */
+    /** Cap nhat ho so/anh dai dien thanh cong. */
     object UpdateProfileSuccess : SettingUIState()
-    /** Mo ta vai tro cua Error trong module hien tai. */
+    /** Loi thao tac cai dat can hien thi cho nguoi dung. */
     data class Error(val message: String) : SettingUIState()
 }
 
-/** Mo ta vai tro cua SettingViewModel trong module hien tai. */
+/** ViewModel quan ly cac thao tac tai khoan trong man hinh cai dat. */
 class SettingViewModel(
     private val authenRepository: AuthenRepository,
     private val userRepository: UserRepository
@@ -37,7 +37,7 @@ class SettingViewModel(
     private val _uiState = MutableStateFlow<SettingUIState>(SettingUIState.Idle)
     val uiState: StateFlow<SettingUIState> = _uiState.asStateFlow()
 
-    /** Xu ly nghiep vu cua ham logout. */
+    /** Goi API dang xuat va phat state thanh cong/that bai cho Activity/Fragment. */
     fun logout() {
         viewModelScope.launch {
             _uiState.value = SettingUIState.Loading
@@ -52,7 +52,7 @@ class SettingViewModel(
         }
     }
 
-    /** Xu ly nghiep vu cua ham updateProfileAvatar. */
+    /** Cap nhat thong tin ho so kem URI anh dai dien duoc chon tu thiet bi. */
     fun updateProfileAvatar(context: Context, uri: Uri, fullName: String?, phone: String?) {
         viewModelScope.launch {
             _uiState.value = SettingUIState.Loading
@@ -78,7 +78,7 @@ class SettingViewModel(
         }
     }
 
-    /** Xu ly nghiep vu cua ham resetState. */
+    /** Dua UI ve trang thai ban dau sau khi thong bao hoac dieu huong da duoc xu ly. */
     fun resetState() {
         _uiState.value = SettingUIState.Idle
     }

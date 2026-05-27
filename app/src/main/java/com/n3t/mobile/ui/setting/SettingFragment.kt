@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-/** Mo ta vai tro cua SettingFragment trong module hien tai. */
+/** Fragment hien thi thong tin nguoi dung va cac hanh dong cai dat tai khoan. */
 class SettingFragment : Fragment() {
 
     private var _binding: FragmentSettingBinding? = null
@@ -48,7 +48,7 @@ class SettingFragment : Fragment() {
             }
         }
 
-    /** Xu ly nghiep vu cua ham onCreateView. */
+    /** Inflate binding cua fragment cai dat. */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -58,7 +58,7 @@ class SettingFragment : Fragment() {
         return binding.root
     }
 
-    /** Xu ly nghiep vu cua ham onViewCreated. */
+    /** Nap du lieu user, gan su kien va bat dau quan sat state tu ViewModel. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         loadUserData()
@@ -66,7 +66,7 @@ class SettingFragment : Fragment() {
         observeViewModel()
     }
 
-    /** Xu ly nghiep vu cua ham loadUserData. */
+    /** Lay thong tin user da luu trong AppStore de hien thi tren man hinh cai dat. */
     private fun loadUserData() {
         val displayName = appStore.getDisplayName()
         val email = appStore.getPhoneNumber()
@@ -75,7 +75,7 @@ class SettingFragment : Fragment() {
 //        binding.etEmail.setText(email ?: "")
     }
 
-    /** Xu ly nghiep vu cua ham setupListeners. */
+    /** Gan su kien quay lai, doi anh dai dien, doi mat khau va dang xuat. */
     private fun setupListeners() {
         binding.btnBack.setOnClickListener {
             requireActivity().onBackPressedDispatcher.onBackPressed()
@@ -102,7 +102,7 @@ class SettingFragment : Fragment() {
         }
     }
 
-    /** Xu ly nghiep vu cua ham openImagePicker. */
+    /** Mo picker anh he thong de nguoi dung chon anh dai dien moi. */
     private fun openImagePicker() {
         val intent = Intent(Intent.ACTION_PICK).apply {
             type = "image/*"
@@ -110,7 +110,7 @@ class SettingFragment : Fragment() {
         imagePickerLauncher.launch(intent)
     }
 
-    /** Xu ly nghiep vu cua ham observeViewModel. */
+    /** Lang nghe state cai dat de cap nhat loading, clear session va hien thong bao. */
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -160,7 +160,7 @@ class SettingFragment : Fragment() {
         }
     }
 
-    /** Xu ly nghiep vu cua ham onDestroyView. */
+    /** Giai phong binding de tranh giu tham chieu View sau khi Fragment bi huy view. */
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

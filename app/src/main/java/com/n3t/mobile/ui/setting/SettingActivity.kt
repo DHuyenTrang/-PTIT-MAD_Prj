@@ -4,10 +4,10 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.n3t.mobile.R
 
-/** Mo ta vai tro cua SettingActivity trong module hien tai. */
+/** Activity chua SettingFragment cho cac thao tac cai dat tai khoan. */
 class SettingActivity : AppCompatActivity() {
 
-    /** Xu ly nghiep vu cua ham onCreate. */
+    /** Nap layout cai dat va gan SettingFragment khi Activity duoc tao moi. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_setting)

@@ -1,6 +1,6 @@
 package com.n3t.mobile.data.model.sound
 
-/** Mo ta vai tro cua SoundType trong module hien tai. */
+/** Nhom am thanh canh bao va dieu huong duoc dung trong phan cai dat am thanh. */
 enum class SoundType {
     OVER_SPEED_LIMIT,
     TRAFFIC_CAMERA,
