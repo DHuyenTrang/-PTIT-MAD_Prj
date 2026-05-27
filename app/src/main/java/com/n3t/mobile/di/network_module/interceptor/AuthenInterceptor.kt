@@ -97,7 +97,7 @@ class AuthenInterceptor(
             newHeaders.add("X-Id", userId.toString())
         }
 
-        val baseUrl = "http://192.168.2.15:8080/"
+        val baseUrl = "http://127.0.0.1:8080/"
         val newRequest = chain.request().newBuilder()
             .url(baseUrl + ApiEndPoint.REFRESH_TOKEN.substring(1))
             .post(requestBody)
