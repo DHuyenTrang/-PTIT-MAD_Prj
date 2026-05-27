@@ -10,19 +10,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/** Mo ta vai tro cua RegisterUIState trong module hien tai. */
+/** Trang thai UI cua man hinh dang ky tai khoan. */
 sealed class RegisterUIState {
-    /** Mo ta vai tro cua Idle trong module hien tai. */
+    /** Trang thai ban dau khi chua gui OTP dang ky. */
     object Idle : RegisterUIState()
-    /** Mo ta vai tro cua Loading trong module hien tai. */
+    /** Dang goi API gui OTP. */
     object Loading : RegisterUIState()
-    /** Mo ta vai tro cua Error trong module hien tai. */
+    /** Loi khi gui OTP that bai hoac backend tu choi request. */
     data class Error(val message: String) : RegisterUIState()
-    /** OTP sent successfully, navigate to VerifyOtpActivity */
+    /** Gui OTP thanh cong, Activity se chuyen sang man hinh xac thuc OTP. */
     data class OtpSent(val email: String) : RegisterUIState()
 }
 
-/** Mo ta vai tro cua RegisterViewModel trong module hien tai. */
+/** ViewModel gui OTP cho luong tao tai khoan moi. */
 class RegisterViewModel(
     private val authenRepository: AuthenRepository,
 ) : ViewModel() {
@@ -31,8 +31,8 @@ class RegisterViewModel(
     val uiState: StateFlow<RegisterUIState> = _uiState.asStateFlow()
 
     /**
-     * Sends OTP for registration flow.
-     * The email check was already done in AuthEntryViewModel, so here we just send OTP.
+     * Gui OTP cho luong dang ky.
+     * Email da duoc kiem tra o AuthEntryViewModel nen ham nay chi thuc hien gui OTP.
      */
     fun sendOtp(email: String) {
         viewModelScope.launch {
@@ -51,7 +51,7 @@ class RegisterViewModel(
         }
     }
 
-    /** Xu ly nghiep vu cua ham resetState. */
+    /** Dua UI ve trang thai ban dau sau khi Activity da xu ly ket qua. */
     fun resetState() {
         _uiState.value = RegisterUIState.Idle
     }

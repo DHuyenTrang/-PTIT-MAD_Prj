@@ -12,25 +12,25 @@ import com.google.gson.JsonElement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Mo ta vai tro cua UserRepository trong module hien tai. */
+/** Repository khai bao cac thao tac quan ly thong tin nguoi dung trong ung dung. */
 interface UserRepository {
-    /** Xu ly nghiep vu cua ham getUserProfile. */
+    /** Lay thong tin ho so cua nguoi dung dang dang nhap. */
     suspend fun getUserProfile(): Either<Failure, JsonElement?>
-    /** Xu ly nghiep vu cua ham updateUserProfile. */
+    /** Cap nhat thong tin ca nhan nhu ho ten, so dien thoai va anh dai dien. */
     suspend fun updateUserProfile(request: UpdateProfileRequest): Either<Failure, JsonElement?>
-    /** Xu ly nghiep vu cua ham changePassword. */
+    /** Doi mat khau cua nguoi dung bang mat khau cu va mat khau moi. */
     suspend fun changePassword(request: ChangePasswordRequest): Either<Failure, JsonElement?>
-    /** Xu ly nghiep vu cua ham deleteAccount. */
+    /** Xoa tai khoan nguoi dung hien tai tren he thong backend. */
     suspend fun deleteAccount(): Either<Failure, JsonElement?>
 }
 
-/** Mo ta vai tro cua UserRepositoryImpl trong module hien tai. */
+/** Cai dat UserRepository, gom lop bao loi mang/server cho cac API nguoi dung. */
 class UserRepositoryImpl(
     private val remoteDataSource: N3TApiService,
     private val networkService: NetworkService
 ) : UserRepository {
 
-    /** Xu ly nghiep vu cua ham getUserProfile. */
+    /** Goi API lay ho so nguoi dung sau khi xac nhan thiet bi co ket noi mang. */
     override suspend fun getUserProfile(): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -43,7 +43,7 @@ class UserRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham updateUserProfile. */
+    /** Goi API cap nhat ho so va tra ve body goc de UI xu ly theo response backend. */
     override suspend fun updateUserProfile(request: UpdateProfileRequest): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -56,7 +56,7 @@ class UserRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham changePassword. */
+    /** Goi API doi mat khau va chuyen loi ket noi/server thanh Failure thong nhat. */
     override suspend fun changePassword(request: ChangePasswordRequest): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -69,7 +69,7 @@ class UserRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham deleteAccount. */
+    /** Goi API xoa tai khoan cua user dang dang nhap. */
     override suspend fun deleteAccount(): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }

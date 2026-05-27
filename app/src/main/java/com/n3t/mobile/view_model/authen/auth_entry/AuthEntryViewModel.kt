@@ -10,13 +10,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/** Mo ta vai tro cua AuthEntryUIState trong module hien tai. */
+/** Trang thai UI cua man hinh nhap email ban dau trong luong xac thuc. */
 sealed class AuthEntryUIState {
-    /** Mo ta vai tro cua Idle trong module hien tai. */
+    /** Trang thai mac dinh khi chua co thao tac kiem tra tai khoan. */
     object Idle : AuthEntryUIState()
-    /** Mo ta vai tro cua Loading trong module hien tai. */
+    /** Dang goi API kiem tra email hoac gui OTP. */
     object Loading : AuthEntryUIState()
-    /** Mo ta vai tro cua Error trong module hien tai. */
+    /** Loi hien thi cho nguoi dung khi API that bai hoac response khong hop le. */
     data class Error(val message: String) : AuthEntryUIState()
 
     /** Account not registered → navigate to RegisterActivity to enter password + display_name */
@@ -29,7 +29,7 @@ sealed class AuthEntryUIState {
     data class NavigateToLoginOtp(val email: String) : AuthEntryUIState()
 }
 
-/** Mo ta vai tro cua AuthEntryViewModel trong module hien tai. */
+/** ViewModel dieu phoi luong vao app dua tren trang thai dang ky cua email. */
 class AuthEntryViewModel(
     private val authenRepository: AuthenRepository,
 ) : ViewModel() {
@@ -37,7 +37,7 @@ class AuthEntryViewModel(
     private val _uiState = MutableStateFlow<AuthEntryUIState>(AuthEntryUIState.Idle)
     val uiState: StateFlow<AuthEntryUIState> = _uiState.asStateFlow()
 
-    /** Xu ly nghiep vu cua ham checkAccountStatus. */
+    /** Kiem tra email va phat state dieu huong sang dang ky, dang nhap mat khau hoac OTP. */
     fun checkAccountStatus(email: String) {
         viewModelScope.launch {
             _uiState.value = AuthEntryUIState.Loading
@@ -95,7 +95,7 @@ class AuthEntryViewModel(
         }
     }
 
-    /** Xu ly nghiep vu cua ham resetState. */
+    /** Dua UI ve trang thai ban dau sau khi Activity da xu ly dieu huong/thong bao. */
     fun resetState() {
         _uiState.value = AuthEntryUIState.Idle
     }

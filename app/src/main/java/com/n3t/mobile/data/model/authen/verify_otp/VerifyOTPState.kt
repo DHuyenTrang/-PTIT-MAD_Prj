@@ -1,12 +1,12 @@
 package com.n3t.mobile.data.model.authen.verify_otp
 
-/** Mo ta vai tro cua VerifyOTPStatus trong module hien tai. */
+/** Trang thai dieu khien nut gui lai OTP va bo dem thoi gian. */
 enum class VerifyOTPStatus {
     RESEND,
     COUNT_DOWN,
 }
 
-/** Mo ta vai tro cua VerifyOTPState trong module hien tai. */
+/** State noi bo cho noi dung OTP va loi validate OTP. */
 data class VerifyOTPState(
     val otpCodeError: Int? = null,
     val otpCode: String = "",

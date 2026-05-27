@@ -17,37 +17,37 @@ import com.n3t.mobile.data.model.authen.verify_otp.VerifyOTPRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Mo ta vai tro cua AuthenRepository trong module hien tai. */
+/** Repository khai bao cac nghiep vu xac thuc tai khoan dung o tang ViewModel. */
 interface AuthenRepository {
-    /** Xu ly nghiep vu cua ham checkEmailExist. */
+    /** Kiem tra email da co tai khoan hay chua de quyet dinh luong dang ky/dang nhap. */
     suspend fun checkEmailExist(email: String): Either<Failure, GetAccountStatusResponse>
-    /** Xu ly nghiep vu cua ham loginWithPassword. */
+    /** Dang nhap bang email va mat khau, tra ve token neu thong tin hop le. */
     suspend fun loginWithPassword(data: LoginWithPasswordRequest): Either<Failure, LoginWithPasswordResponse?>
-    /** Xu ly nghiep vu cua ham resendOtp. */
+    /** Gui lai ma OTP cho email trong cac luong dang ky, dang nhap OTP hoac quen mat khau. */
     suspend fun resendOtp(data: ReSendOtpRequest): Either<Failure, ReSendOtpResponse?>
-    /** Xu ly nghiep vu cua ham verifyOTP. */
+    /** Xac thuc ma OTP cho tai khoan da ton tai va tra ve thong tin phien dang nhap. */
     suspend fun verifyOTP(data: VerifyOTPRequest): Either<Failure, VerifyOTPData?>
-    /** Xu ly nghiep vu cua ham register. */
+    /** Dang ky tai khoan moi sau khi nguoi dung nhap dung OTP. */
     suspend fun register(data: VerifyOTPRequest): Either<Failure, VerifyOTPData?>
-    /** Xu ly nghiep vu cua ham refreshToken. */
+    /** Lam moi access token bang refresh token khi phien dang nhap sap het han/da het han. */
     suspend fun refreshToken(data: RefreshTokenRequest): Either<Failure, RefreshTokenResponse?>
-    /** Xu ly nghiep vu cua ham forgotPassword. */
+    /** Khoi tao luong quen mat khau cho email cua nguoi dung. */
     suspend fun forgotPassword(data: PasswordForgotRequest): Either<Failure, PasswordForgotResponse?>
-    /** Xu ly nghiep vu cua ham updatePassword. */
+    /** Cap nhat mat khau bang mat khau cu hoac OTP tuy theo luong nghiep vu. */
     suspend fun updatePassword(data: PasswordUpdateRequest): Either<Failure, PasswordUpdateResponse?>
-    /** Xu ly nghiep vu cua ham logout. */
+    /** Dang xuat tai khoan hien tai tren backend. */
     suspend fun logout(): Either<Failure, LogoutResponse?>
-    /** Xu ly nghiep vu cua ham getUserProfile. */
+    /** Lay thong tin ho so nguoi dung dang dang nhap. */
     suspend fun getUserProfile(): Either<Failure, JsonElement>
 }
 
-/** Mo ta vai tro cua AuthenRepositoryImpl trong module hien tai. */
+/** Cai dat AuthenRepository, goi API tren Dispatchers.IO va chuan hoa loi thanh Either. */
 class AuthenRepositoryImpl(
     private val remoteDataSource: N3TApiService,
     private val networkService: NetworkService,
 ) : AuthenRepository {
 
-    /** Xu ly nghiep vu cua ham checkEmailExist. */
+    /** Goi API kiem tra trang thai tai khoan sau khi da kiem tra ket noi mang. */
     override suspend fun checkEmailExist(email: String): Either<Failure, GetAccountStatusResponse> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let {
@@ -73,7 +73,7 @@ class AuthenRepositoryImpl(
 
 
 
-    /** Xu ly nghiep vu cua ham loginWithPassword. */
+    /** Goi API dang nhap bang mat khau va tra ve response dang nhap neu backend thanh cong. */
     override suspend fun loginWithPassword(data: LoginWithPasswordRequest): Either<Failure, LoginWithPasswordResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let {
@@ -96,7 +96,7 @@ class AuthenRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham resendOtp. */
+    /** Goi API gui lai OTP, dung chung cho dang ky va dang nhap bang OTP. */
     override suspend fun resendOtp(data: ReSendOtpRequest): Either<Failure, ReSendOtpResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let {
@@ -116,7 +116,7 @@ class AuthenRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham verifyOTP. */
+    /** Goi API xac thuc OTP cho tai khoan da dang ky. */
     override suspend fun verifyOTP(data: VerifyOTPRequest): Either<Failure, VerifyOTPData?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -134,7 +134,7 @@ class AuthenRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham register. */
+    /** Goi API dang ky tai khoan va boc tach truong data tu ApiResponse cua backend. */
     override suspend fun register(data: VerifyOTPRequest): Either<Failure, VerifyOTPData?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -157,7 +157,7 @@ class AuthenRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham refreshToken. */
+    /** Goi API refresh token de cap nhat access token cho phien dang nhap. */
     override suspend fun refreshToken(data: RefreshTokenRequest): Either<Failure, RefreshTokenResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -175,7 +175,7 @@ class AuthenRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham forgotPassword. */
+    /** Goi API quen mat khau de backend bat dau quy trinh xac thuc qua email/OTP. */
     override suspend fun forgotPassword(data: PasswordForgotRequest): Either<Failure, PasswordForgotResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -193,7 +193,7 @@ class AuthenRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham updatePassword. */
+    /** Goi API cap nhat mat khau va tra ve trang thai thanh cong/that bai tu backend. */
     override suspend fun updatePassword(data: PasswordUpdateRequest): Either<Failure, PasswordUpdateResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -211,7 +211,7 @@ class AuthenRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham logout. */
+    /** Goi API dang xuat va giu loi o dang Failure de ViewModel hien thi thong bao phu hop. */
     override suspend fun logout(): Either<Failure, LogoutResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -229,7 +229,7 @@ class AuthenRepositoryImpl(
             }
         }
 
-    /** Xu ly nghiep vu cua ham getUserProfile. */
+    /** Goi API lay ho so nguoi dung, tra loi neu body rong duoc xem la loi response. */
     override suspend fun getUserProfile(): Either<Failure, JsonElement> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }

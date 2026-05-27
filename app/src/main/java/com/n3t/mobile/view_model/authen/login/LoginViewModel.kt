@@ -11,19 +11,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/** Mo ta vai tro cua LoginUIState trong module hien tai. */
+/** Trang thai UI cho man hinh dang nhap bang mat khau. */
 sealed class LoginUIState {
-    /** Mo ta vai tro cua Idle trong module hien tai. */
+    /** Trang thai mac dinh khi man hinh chua goi dang nhap. */
     object Idle : LoginUIState()
-    /** Mo ta vai tro cua Loading trong module hien tai. */
+    /** Dang goi API dang nhap, UI nen khoa nut de tranh gui lap. */
     object Loading : LoginUIState()
-    /** Mo ta vai tro cua Error trong module hien tai. */
+    /** Loi dang nhap hien thi cho nguoi dung. */
     data class Error(val message: String) : LoginUIState()
-    /** Mo ta vai tro cua Success trong module hien tai. */
+    /** Dang nhap thanh cong va token da duoc luu vao AppStore. */
     object Success : LoginUIState()
 }
 
-/** Mo ta vai tro cua LoginViewModel trong module hien tai. */
+/** ViewModel xu ly dang nhap bang mat khau va luu thong tin phien dang nhap. */
 class LoginViewModel(
     private val authenRepository: AuthenRepository,
     private val appStore: AppStore,
@@ -32,7 +32,7 @@ class LoginViewModel(
     private val _uiState = MutableStateFlow<LoginUIState>(LoginUIState.Idle)
     val uiState: StateFlow<LoginUIState> = _uiState.asStateFlow()
 
-    /** Xu ly nghiep vu cua ham loginWithPassword. */
+    /** Gui email/mat khau len repository, luu token va thong tin user neu backend chap nhan. */
     fun loginWithPassword(email: String, pass: String) {
         viewModelScope.launch {
             _uiState.value = LoginUIState.Loading
@@ -44,7 +44,7 @@ class LoginViewModel(
                 is Either.Success -> {
                     val response = result.value
                     if (response?.success == true) {
-                        // Save tokens and user info to AppStore
+                        // Luu token va thong tin user de interceptor su dung cho cac API tiep theo.
                         response.data?.let { loginData ->
                             loginData.accessToken?.let { appStore.setAccessToken(it) }
                             loginData.refreshToken?.let { appStore.setRefreshToken(it) }
