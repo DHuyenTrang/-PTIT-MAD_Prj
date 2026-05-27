@@ -5,14 +5,19 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 
+/** Mo ta vai tro cua NetworkService trong module hien tai. */
 interface NetworkService {
+    /** Xu ly nghiep vu cua ham isConnected. */
     fun isConnected(): Boolean
+    /** Xu ly nghiep vu cua ham netWorkInfoChanged. */
     fun netWorkInfoChanged(callback: (isConnected: Boolean) -> Unit)
 }
 
+/** Mo ta vai tro cua NetworkServiceImpl trong module hien tai. */
 class NetworkServiceImpl(context: Context) : NetworkService {
     private val _context = context
 
+    /** Xu ly nghiep vu cua ham isConnected. */
     override fun isConnected(): Boolean {
         val manager =
             _context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
@@ -27,16 +32,19 @@ class NetworkServiceImpl(context: Context) : NetworkService {
         }
     }
 
+    /** Xu ly nghiep vu cua ham netWorkInfoChanged. */
     override fun netWorkInfoChanged(callback: (isConnected: Boolean) -> Unit) {
         val connectivityManager =
             _context.getSystemService(ConnectivityManager::class.java)
 
         connectivityManager.registerDefaultNetworkCallback(object :
             ConnectivityManager.NetworkCallback() {
+            /** Xu ly nghiep vu cua ham onAvailable. */
             override fun onAvailable(network: Network) {
                 callback(true)
             }
 
+            /** Xu ly nghiep vu cua ham onLost. */
             override fun onLost(network: Network) {
                 callback(false)
             }

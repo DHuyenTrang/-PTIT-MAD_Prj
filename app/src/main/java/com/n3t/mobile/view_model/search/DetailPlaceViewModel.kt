@@ -14,12 +14,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/** Mo ta vai tro cua DetailPlaceUiState trong module hien tai. */
 data class DetailPlaceUiState(
     val isLoading: Boolean = false,
     val placeDetail: PlaceDetailUiModel? = null,
     val errorMessage: String? = null,
 )
 
+/** Mo ta vai tro cua DetailPlaceViewModel trong module hien tai. */
 class DetailPlaceViewModel(
     private val placeRepository: PlaceRepository,
     private val appStore: AppStore,
@@ -28,6 +30,7 @@ class DetailPlaceViewModel(
     private val _uiState = MutableStateFlow(DetailPlaceUiState())
     val uiState: StateFlow<DetailPlaceUiState> = _uiState.asStateFlow()
 
+    /** Xu ly nghiep vu cua ham loadPlaceDetail. */
     fun loadPlaceDetail(
         placeId: String,
         sessionToken: String?,

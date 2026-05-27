@@ -1,5 +1,6 @@
 package com.n3t.mobile.data.model.license_plate
 
+/** Mo ta vai tro cua TrafficNews trong module hien tai. */
 data class TrafficNews(
     val avatar: Int,
     val name: String,

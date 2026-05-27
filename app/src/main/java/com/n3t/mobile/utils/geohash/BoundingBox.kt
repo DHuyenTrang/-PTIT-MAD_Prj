@@ -4,6 +4,7 @@ import android.location.Location
 import android.os.Parcel
 import android.os.Parcelable
 
+/** Mo ta vai tro cua BoundingBox trong module hien tai. */
 open class BoundingBox(y1: Double, y2: Double, x1: Double, x2: Double) : Parcelable {
     var minLat: Double = 0.0
     var maxLat: Double = 0.0
@@ -54,14 +55,18 @@ open class BoundingBox(y1: Double, y2: Double, x1: Double, x2: Double) : Parcela
         maxLat = Math.max(y1, y2)
     }
 
+    /** Xu ly nghiep vu cua ham contains. */
     operator fun contains(point: Location) = point.latitude >= minLat && point.longitude >= minLon
             && point.latitude <= maxLat && point.longitude <= maxLon
 
+    /** Xu ly nghiep vu cua ham intersects. */
     fun intersects(other: BoundingBox) = !(other.minLon > maxLon || other.maxLon < minLon
             || other.minLat > maxLat || other.maxLat < minLat)
 
+    /** Xu ly nghiep vu cua ham toString. */
     override fun toString() = "{topLeft: $topLeft, topRight: $topRight, bottomLeft: $bottomLeft, bottomRight: $bottomRight}"
 
+    /** Xu ly nghiep vu cua ham equals. */
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
@@ -74,6 +79,7 @@ open class BoundingBox(y1: Double, y2: Double, x1: Double, x2: Double) : Parcela
         return maxLon == other.maxLon
     }
 
+    /** Xu ly nghiep vu cua ham hashCode. */
     override fun hashCode(): Int {
         var result = minLat.hashCode()
         result = 31 * result + maxLat.hashCode()
@@ -82,6 +88,7 @@ open class BoundingBox(y1: Double, y2: Double, x1: Double, x2: Double) : Parcela
         return result
     }
 
+    /** Xu ly nghiep vu cua ham writeToParcel. */
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeDouble(minLon)
         parcel.writeDouble(maxLon)
@@ -89,10 +96,14 @@ open class BoundingBox(y1: Double, y2: Double, x1: Double, x2: Double) : Parcela
         parcel.writeDouble(maxLat)
     }
 
+    /** Xu ly nghiep vu cua ham describeContents. */
     override fun describeContents() = 0
 
+    /** Mo ta vai tro cua CREATOR trong module hien tai. */
     companion object CREATOR : Parcelable.Creator<BoundingBox> {
+        /** Xu ly nghiep vu cua ham createFromParcel. */
         override fun createFromParcel(parcel: Parcel) = BoundingBox(parcel)
+        /** Xu ly nghiep vu cua ham newArray. */
         override fun newArray(size: Int): Array<BoundingBox?> = arrayOfNulls(size)
     }
 }

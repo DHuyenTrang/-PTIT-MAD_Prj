@@ -1,9 +1,10 @@
-﻿package com.n3t.mobile.utils.MapUltis
+package com.n3t.mobile.utils.MapUltis
 
 import com.mapbox.geojson.Point
 import com.mapbox.maps.CameraOptions
 import com.mapbox.maps.EdgeInsets
 
+/** Mo ta vai tro cua CameraProvider trong module hien tai. */
 data class CameraProvider(
     val center: Point? = null,                  // Ánh xạ đến target with Map4D
     val zoom: Double? = null,
@@ -31,6 +32,7 @@ data class CameraProvider(
     }
 
 
+    /** Mo ta vai tro cua Builder trong module hien tai. */
     class Builder {
         private var center: Point? = null               // Ánh xạ đến target with Map4D
         private var zoom: Double? = null

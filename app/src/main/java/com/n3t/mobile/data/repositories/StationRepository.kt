@@ -9,7 +9,9 @@ import com.n3t.mobile.data.model.place.StationModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Mo ta vai tro cua StationRepository trong module hien tai. */
 interface StationRepository {
+    /** Xu ly nghiep vu cua ham getStations. */
     suspend fun getStations(
         lat: Double,
         lon: Double,
@@ -17,11 +19,13 @@ interface StationRepository {
     ): Either<Failure, List<StationModel>>
 }
 
+/** Mo ta vai tro cua StationRepositoryImpl trong module hien tai. */
 class StationRepositoryImpl(
     private val remote: StationApiService,
     private val networkService: NetworkService,
 ) : StationRepository {
 
+    /** Xu ly nghiep vu cua ham getStations. */
     override suspend fun getStations(
         lat: Double,
         lon: Double,

@@ -16,10 +16,12 @@ import com.n3t.mobile.view_model.authen.auth_entry.AuthEntryViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+/** Mo ta vai tro cua AuthEntryActivity trong module hien tai. */
 class AuthEntryActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAuthEntryBinding
     private val viewModel: AuthEntryViewModel by viewModel()
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAuthEntryBinding.inflate(layoutInflater)
@@ -29,6 +31,7 @@ class AuthEntryActivity : AppCompatActivity() {
         observeViewModel()
     }
 
+    /** Xu ly nghiep vu cua ham setupListeners. */
     private fun setupListeners() {
         binding.btnContinue.setOnClickListener {
             val email = binding.etEmail.text.toString().trim()
@@ -44,6 +47,7 @@ class AuthEntryActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham observeViewModel. */
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

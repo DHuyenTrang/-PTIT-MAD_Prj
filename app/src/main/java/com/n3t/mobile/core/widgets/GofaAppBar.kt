@@ -11,6 +11,7 @@ import androidx.core.graphics.toColorInt
 import com.n3t.mobile.R
 import com.n3t.mobile.databinding.GofaAppBarBinding
 
+/** Mo ta vai tro cua GofaAppBar trong module hien tai. */
 class GofaAppBar(
     context: Context,
     attrs: AttributeSet? = null,
@@ -37,22 +38,26 @@ class GofaAppBar(
         }
     }
 
+    /** Xu ly nghiep vu cua ham setColorTheme. */
     fun setColorTheme() {
         val color = resources.getColor(R.color.onSurface)
         _binding?.tvTitle?.setTextColor(color)
         _binding?.btnBack?.iconTint = ColorStateList.valueOf(color)
     }
 
+    /** Xu ly nghiep vu cua ham setTextColorDefault. */
     fun setTextColorDefault() {
         val color = resources.getColor(R.color.neutral10)
         _binding?.tvTitle?.setTextColor(color)
         _binding?.btnBack?.iconTint = ColorStateList.valueOf(color)
     }
 
+    /** Xu ly nghiep vu cua ham setTitle. */
     fun setTitle(title: String) {
         _binding?.tvTitle?.text = title
     }
 
+    /** Xu ly nghiep vu cua ham setOnClickBackButton. */
     fun setOnClickBackButton(onClick: () -> Unit) {
         _binding?.btnBack?.setOnClickListener {
             onClick()

@@ -34,6 +34,7 @@ import com.n3t.mobile.view_model.search.DetailPlaceViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+/** Mo ta vai tro cua SearchPlaceInfoFragment trong module hien tai. */
 class SearchPlaceInfoFragment : Fragment() {
     private var _binding: FragmentSearchPlaceInfoBinding? = null
     private val binding get() = _binding!!
@@ -42,6 +43,7 @@ class SearchPlaceInfoFragment : Fragment() {
     private var pointAnnotationManager: PointAnnotationManager? = null
     private var currentLocation: CoordinateModel? = null
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -50,6 +52,7 @@ class SearchPlaceInfoFragment : Fragment() {
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupMap()
@@ -58,18 +61,21 @@ class SearchPlaceInfoFragment : Fragment() {
         loadCurrentLocationAndDetail()
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
+            /** Xu ly nghiep vu cua ham handleOnBackPressed. */
             override fun handleOnBackPressed() {
                 navigateToDashboard()
             }
         })
     }
 
+    /** Xu ly nghiep vu cua ham setupMap. */
     private fun setupMap() {
         binding.mapView.mapboxMap.loadStyle(MapStyleURL.DEFAULT.getStyleUrl()) {
             pointAnnotationManager = binding.mapView.annotations.createPointAnnotationManager()
         }
     }
 
+    /** Xu ly nghiep vu cua ham setupActions. */
     private fun setupActions() {
         binding.btnBack.setOnClickListener { navigateToDashboard() }
         binding.btnClose.setOnClickListener { navigateToDashboard() }
@@ -88,6 +94,7 @@ class SearchPlaceInfoFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham navigateToDashboard. */
     private fun navigateToDashboard() {
         val i = Intent(requireContext(), com.n3t.mobile.ui.dashboard.DashboardActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -96,6 +103,7 @@ class SearchPlaceInfoFragment : Fragment() {
         requireActivity().finish()
     }
 
+    /** Xu ly nghiep vu cua ham bindViewModel. */
     private fun bindViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -113,6 +121,7 @@ class SearchPlaceInfoFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham loadCurrentLocationAndDetail. */
     private fun loadCurrentLocationAndDetail() {
         val permissionHelper = LocationPermissionHelper(requireContext())
         if (permissionHelper.isLocationPermissionGranted()) {
@@ -125,6 +134,7 @@ class SearchPlaceInfoFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham requestDetail. */
     private fun requestDetail() {
         viewModel.loadPlaceDetail(
             placeId = args.placeId,
@@ -135,6 +145,7 @@ class SearchPlaceInfoFragment : Fragment() {
         )
     }
 
+    /** Xu ly nghiep vu cua ham renderMarker. */
     private fun renderMarker(latitude: Double, longitude: Double) {
         val manager = pointAnnotationManager ?: return
         manager.deleteAll()
@@ -153,6 +164,7 @@ class SearchPlaceInfoFragment : Fragment() {
         )
     }
 
+    /** Xu ly nghiep vu cua ham openGoogleMaps. */
     private fun openGoogleMaps(latitude: Double, longitude: Double, label: String) {
         val intent = Intent(
             Intent.ACTION_VIEW,
@@ -161,6 +173,7 @@ class SearchPlaceInfoFragment : Fragment() {
         startActivity(intent)
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         pointAnnotationManager = null
         _binding = null

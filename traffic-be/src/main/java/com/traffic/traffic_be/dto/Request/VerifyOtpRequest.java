@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
+/** Mo ta vai tro cua VerifyOtpRequest trong module hien tai. */
 public class VerifyOtpRequest {
     @NotBlank
     @Email

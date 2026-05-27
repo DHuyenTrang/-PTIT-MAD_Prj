@@ -28,6 +28,7 @@ import com.google.android.material.datepicker.MaterialDatePicker
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.android.inject
 
+/** Mo ta vai tro cua MovingHistoryFragment trong module hien tai. */
 class MovingHistoryFragment : Fragment() {
     private val movingHistoryViewModel by inject<MovingHistoryViewModel>()
     private val movingHistoryDetailViewModel: MovingHistoryDetailViewModel by inject()
@@ -36,6 +37,7 @@ class MovingHistoryFragment : Fragment() {
     private lateinit var adapterDayItems: DayItemAdapter
 
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -46,6 +48,7 @@ class MovingHistoryFragment : Fragment() {
         return _binding?.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -56,6 +59,7 @@ class MovingHistoryFragment : Fragment() {
         listenLiveData()
     }
 
+    /** Xu ly nghiep vu cua ham setupUI. */
     private fun setupUI() {
         val handler = Handler(Looper.getMainLooper())
         handler.postDelayed(Runnable {
@@ -68,6 +72,7 @@ class MovingHistoryFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham listenLiveData. */
     private fun listenLiveData() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -138,6 +143,7 @@ class MovingHistoryFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham listenAppEvent. */
     private fun listenAppEvent() {
         _binding?.let { binding ->
             binding.btnBack.setOnClickListener {

@@ -9,8 +9,10 @@ import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
 
+/** Mo ta vai tro cua GoongApiService trong module hien tai. */
 interface GoongApiService {
     @GET(ApiEndPoint.GOONG_AUTOCOMPLETE)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham autocomplete. */
     suspend fun autocomplete(
         @Query("api_key") apiKey: String,
         @Query("input") input: String,
@@ -22,6 +24,7 @@ interface GoongApiService {
     ): Response<GoongAutocompleteResponse>
 
     @GET(ApiEndPoint.GOONG_DETAIL)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getPlaceDetails. */
     suspend fun getPlaceDetails(
         @Query("api_key") apiKey: String,
         @Query("place_id") placeId: String,
@@ -29,6 +32,7 @@ interface GoongApiService {
     ): Response<GoongPlaceDetailsResponse>
 
     @GET(ApiEndPoint.GOONG_DIRECTION)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getDirections. */
     suspend fun getDirections(
         @Query("api_key") apiKey: String,
         @Query("origin") origin: String,
@@ -38,6 +42,7 @@ interface GoongApiService {
     ): Response<GoongDirectionsResponse>
 
     @GET(ApiEndPoint.GOONG_GEOCODE_STREET)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getGeocodeStreet. */
     suspend fun getGeocodeStreet(
         @Query("api_key") apiKey: String,
         @Query("latlng") latlng: String,

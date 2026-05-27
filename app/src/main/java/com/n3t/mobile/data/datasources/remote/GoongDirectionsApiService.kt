@@ -6,9 +6,11 @@ import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
 
+/** Mo ta vai tro cua GoongDirectionsApiService trong module hien tai. */
 interface GoongDirectionsApiService {
 
     @GET(ApiEndPoint.GOONG_DIRECTION)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getDirections. */
     suspend fun getDirections(
         @Query("api_key") apiKey: String,
         @Query("origin") origin: String,

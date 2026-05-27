@@ -19,6 +19,7 @@ class GoogleAndroidAppHeaderInterceptor(
     private val packageNameValue: String by lazy { context.packageName }
     private val certSha1Value: String? by lazy { readCertificateSha1() }
 
+    /** Xu ly nghiep vu cua ham intercept. */
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val certSha1 = certSha1Value
@@ -35,6 +36,7 @@ class GoogleAndroidAppHeaderInterceptor(
         return chain.proceed(nextRequest)
     }
 
+    /** Xu ly nghiep vu cua ham readCertificateSha1. */
     private fun readCertificateSha1(): String? {
         return try {
             val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -63,6 +65,7 @@ class GoogleAndroidAppHeaderInterceptor(
         }
     }
 
+    /** Xu ly nghiep vu cua ham sha1. */
     private fun sha1(input: ByteArray): String {
         val digest = MessageDigest.getInstance("SHA-1").digest(input)
         return digest.joinToString(separator = ":") { byte ->

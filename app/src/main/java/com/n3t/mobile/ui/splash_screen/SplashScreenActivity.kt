@@ -12,10 +12,12 @@ import com.n3t.mobile.ui.login.AuthEntryActivity
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+/** Mo ta vai tro cua SplashScreenActivity trong module hien tai. */
 class SplashScreenActivity : AppCompatActivity() {
 
     private val viewModel: SplashViewModel by viewModel()
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -46,6 +48,7 @@ class SplashScreenActivity : AppCompatActivity() {
         viewModel.checkUserProfile()
     }
 
+    /** Xu ly nghiep vu cua ham navigateTo. */
     private fun navigateTo(activityClass: Class<*>) {
         val intent = Intent(this, activityClass)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

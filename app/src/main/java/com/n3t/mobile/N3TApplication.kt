@@ -6,7 +6,9 @@ import com.mapbox.common.MapboxOptions
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
+/** Mo ta vai tro cua N3TApplication trong module hien tai. */
 class N3TApplication : Application() {
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate() {
         super.onCreate()
 

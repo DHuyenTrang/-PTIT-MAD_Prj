@@ -12,18 +12,25 @@ import com.google.gson.JsonElement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Mo ta vai tro cua UserRepository trong module hien tai. */
 interface UserRepository {
+    /** Xu ly nghiep vu cua ham getUserProfile. */
     suspend fun getUserProfile(): Either<Failure, JsonElement?>
+    /** Xu ly nghiep vu cua ham updateUserProfile. */
     suspend fun updateUserProfile(request: UpdateProfileRequest): Either<Failure, JsonElement?>
+    /** Xu ly nghiep vu cua ham changePassword. */
     suspend fun changePassword(request: ChangePasswordRequest): Either<Failure, JsonElement?>
+    /** Xu ly nghiep vu cua ham deleteAccount. */
     suspend fun deleteAccount(): Either<Failure, JsonElement?>
 }
 
+/** Mo ta vai tro cua UserRepositoryImpl trong module hien tai. */
 class UserRepositoryImpl(
     private val remoteDataSource: N3TApiService,
     private val networkService: NetworkService
 ) : UserRepository {
 
+    /** Xu ly nghiep vu cua ham getUserProfile. */
     override suspend fun getUserProfile(): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -36,6 +43,7 @@ class UserRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham updateUserProfile. */
     override suspend fun updateUserProfile(request: UpdateProfileRequest): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -48,6 +56,7 @@ class UserRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham changePassword. */
     override suspend fun changePassword(request: ChangePasswordRequest): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -60,6 +69,7 @@ class UserRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham deleteAccount. */
     override suspend fun deleteAccount(): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }

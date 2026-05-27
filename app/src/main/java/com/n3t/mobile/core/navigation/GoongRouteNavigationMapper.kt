@@ -10,8 +10,10 @@ import com.mapbox.services.android.navigation.v5.models.StepManeuver
 import com.n3t.mobile.data.model.goong.directions.GoongRoute
 import com.n3t.mobile.data.model.goong.directions.GoongStep
 
+/** Mo ta vai tro cua GoongRouteNavigationMapper trong module hien tai. */
 object GoongRouteNavigationMapper {
 
+    /** Xu ly nghiep vu cua ham toDirectionsRoute. */
     fun toDirectionsRoute(route: GoongRoute, routeIndex: Int = 0): DirectionsRoute {
         val legs = route.legs.orEmpty()
         val totalDistance = legs.sumOf { it.distance?.value ?: 0 }
@@ -39,6 +41,7 @@ object GoongRouteNavigationMapper {
             .build()
     }
 
+    /** Xu ly nghiep vu cua ham buildStep. */
     private fun buildStep(step: GoongStep, stepIndex: Int, stepCount: Int): LegStep {
         val geometry = step.polyline?.points.orEmpty()
         val points = com.n3t.mobile.utils.RouteFormatUtils.decodePolyline(geometry)
@@ -89,6 +92,7 @@ object GoongRouteNavigationMapper {
             .build()
     }
 
+    /** Xu ly nghiep vu cua ham bearingBetween. */
     private fun bearingBetween(start: Point, end: Point): Double {
         val startLat = Math.toRadians(start.latitude())
         val endLat = Math.toRadians(end.latitude())
@@ -99,6 +103,7 @@ object GoongRouteNavigationMapper {
         return (Math.toDegrees(kotlin.math.atan2(y, x)) + 360.0) % 360.0
     }
 
+    /** Xu ly nghiep vu cua ham detectModifier. */
     private fun detectModifier(instruction: String, maneuver: String?): String? {
         val normalized = instruction.lowercase() + " " + maneuver?.lowercase()
         return when {

@@ -8,12 +8,14 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
+/** Mo ta vai tro cua EmailService trong module hien tai. */
 public class EmailService {
 
     private final JavaMailSender mailSender;
 
     @Value("${spring.mail.username}")
     private String senderEmail;
+    /** Xu ly nghiep vu cua ham sendOtpEmail. */
     public void sendOtpEmail(String toEmail, String otp) {
         SimpleMailMessage message = new SimpleMailMessage();
 

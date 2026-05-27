@@ -20,12 +20,14 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+/** Mo ta vai tro cua LocationServiceImpl trong module hien tai. */
 public class LocationServiceImpl implements LocationService {
     private final UserRepository userRepository;
     private final FavoriteLocationRepository locationRepository;
     private final SearchHistoryRepository searchHistoryRepository;
 
     @Override
+    /** Xu ly nghiep vu cua ham addFavoriteLocation. */
     public void addFavoriteLocation(LocationRequest request) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)
@@ -48,6 +50,7 @@ public class LocationServiceImpl implements LocationService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham getMyFavoriteLocations. */
     public List<LocationResponse> getMyFavoriteLocations() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)
@@ -65,6 +68,7 @@ public class LocationServiceImpl implements LocationService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham saveSearchHistory. */
     public void saveSearchHistory(LocationRequest request) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)
@@ -82,6 +86,7 @@ public class LocationServiceImpl implements LocationService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham getRecentSearches. */
     public List<LocationResponse> getRecentSearches() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)

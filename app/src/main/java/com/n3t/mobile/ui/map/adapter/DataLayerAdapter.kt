@@ -8,9 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import com.n3t.mobile.databinding.ItemMapTypeBinding
 
+/** Mo ta vai tro cua DataLayerAdapter trong module hien tai. */
 class DataLayerAdapter(
     val onClick: (MapOption) -> Unit,
 ): ListAdapter<MapOption, DataLayerAdapter.DataLayerViewHolder>(MapOptionDiffCallback()) {
+    /** Xu ly nghiep vu cua ham onCreateViewHolder. */
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -19,6 +21,7 @@ class DataLayerAdapter(
         return DataLayerViewHolder(binding)
     }
 
+    /** Xu ly nghiep vu cua ham onBindViewHolder. */
     override fun onBindViewHolder(
         holder: DataLayerViewHolder,
         position: Int
@@ -35,6 +38,7 @@ class DataLayerAdapter(
             }
         }
 
+        /** Xu ly nghiep vu cua ham bind. */
         fun bind(item: MapOption) {
             if (item.isSelected) binding.viewSelected.visibility = View.VISIBLE
             else binding.viewSelected.visibility = View.GONE

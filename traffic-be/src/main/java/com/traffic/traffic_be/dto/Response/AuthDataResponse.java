@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data
 @Builder
+/** Mo ta vai tro cua AuthDataResponse trong module hien tai. */
 public class AuthDataResponse {
     @JsonProperty("access_token")
     private String accessToken;

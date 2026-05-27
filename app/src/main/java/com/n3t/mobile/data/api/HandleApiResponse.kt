@@ -8,7 +8,9 @@ import com.n3t.mobile.data.model.api_util.Failure
 import com.n3t.mobile.data.model.api_util.toApiResponseFail
 import retrofit2.Response
 
+/** Mo ta vai tro cua HandleApiResponse trong module hien tai. */
 object HandleApiResponse {
+    /** Xu ly nghiep vu cua ham whenInternetError. */
     fun whenInternetError(networkService: NetworkService): Either<Failure, Nothing>? {
         if (!networkService.isConnected()) {
             return Either.failure(
@@ -21,6 +23,7 @@ object HandleApiResponse {
         return null
     }
 
+    /** Xu ly nghiep vu cua ham processResponseData. */
     fun <R> processResponseData(response: Response<ApiResponse<R>>): Either<Failure, R> {
         if (response.isSuccessful) {
             val body = response.body()

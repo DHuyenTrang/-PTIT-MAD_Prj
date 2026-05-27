@@ -7,9 +7,11 @@ import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
 
+/** Mo ta vai tro cua GoongPlacesApiService trong module hien tai. */
 interface GoongPlacesApiService {
 
     @GET(ApiEndPoint.GOONG_AUTOCOMPLETE)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham autocomplete. */
     suspend fun autocomplete(
         @Query("api_key") apiKey: String,
         @Query("input") input: String,
@@ -21,6 +23,7 @@ interface GoongPlacesApiService {
     ): Response<GoongAutocompleteResponse>
 
     @GET(ApiEndPoint.GOONG_DETAIL)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getPlaceDetails. */
     suspend fun getPlaceDetails(
         @Query("api_key") apiKey: String,
         @Query("place_id") placeId: String,

@@ -16,11 +16,13 @@ import com.mapbox.maps.extension.style.sources.generated.geoJsonSource
 import com.n3t.mobile.data.model.place_flow.RouteOptionUiModel
 import kotlin.math.max
 
+/** Mo ta vai tro cua MapboxRouteLineRenderer trong module hien tai. */
 object MapboxRouteLineRenderer {
 
     private const val SOURCE_PREFIX = "google-route-source-"
     private const val LAYER_PREFIX = "google-route-layer-"
 
+    /** Xu ly nghiep vu cua ham renderRoutes. */
     fun renderRoutes(
         mapView: MapView,
         routes: List<RouteOptionUiModel>,
@@ -59,6 +61,7 @@ object MapboxRouteLineRenderer {
         moveCameraToRoute(mapView, selectedCoordinates)
     }
 
+    /** Xu ly nghiep vu cua ham clearRoutes. */
     fun clearRoutes(style: Style) {
         for (index in 0..6) {
             val layerId = "$LAYER_PREFIX$index"
@@ -72,6 +75,7 @@ object MapboxRouteLineRenderer {
         }
     }
 
+    /** Xu ly nghiep vu cua ham moveCameraToRoute. */
     fun moveCameraToRoute(
         mapView: MapView,
         coordinates: List<Point>,

@@ -13,6 +13,7 @@ import com.mapbox.maps.extension.style.sources.addSource
 import com.mapbox.maps.extension.style.sources.generated.geoJsonSource
 import com.mapbox.maps.plugin.annotation.generated.PolylineAnnotationManager
 
+/** Mo ta vai tro cua NavigationRouteLineRenderer trong module hien tai. */
 object NavigationRouteLineRenderer {
 
     private const val SOURCE_ID_REMAINING = "navigation-route-remaining-source"
@@ -20,6 +21,7 @@ object NavigationRouteLineRenderer {
     private const val SOURCE_ID_COMPLETED = "navigation-route-completed-source"
     private const val LAYER_ID_COMPLETED = "navigation-route-completed-layer"
 
+    /** Xu ly nghiep vu cua ham render. */
     fun render(
         mapView: MapView,
         polylineManager: PolylineAnnotationManager?,
@@ -72,11 +74,13 @@ object NavigationRouteLineRenderer {
         }
     }
 
+    /** Xu ly nghiep vu cua ham clear. */
     fun clear(mapView: MapView) {
         val style = mapView.mapboxMap.style ?: return
         clear(style)
     }
 
+    /** Xu ly nghiep vu cua ham clear. */
     private fun clear(style: com.mapbox.maps.Style) {
         if (style.styleLayerExists(LAYER_ID_REMAINING)) {
             style.removeStyleLayer(LAYER_ID_REMAINING)

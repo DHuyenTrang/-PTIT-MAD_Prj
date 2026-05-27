@@ -5,6 +5,7 @@ import com.traffic.traffic_be.dto.Response.LocationResponse;
 
 import java.util.List;
 
+/** Mo ta vai tro cua LocationService trong module hien tai. */
 public interface LocationService {
     void addFavoriteLocation(LocationRequest request);
     List<LocationResponse> getMyFavoriteLocations();

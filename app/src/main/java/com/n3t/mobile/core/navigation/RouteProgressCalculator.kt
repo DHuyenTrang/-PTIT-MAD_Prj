@@ -12,6 +12,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+/** Mo ta vai tro cua RouteProgressSnapshot trong module hien tai. */
 data class RouteProgressSnapshot(
     val routePoints: List<Point>,
     val remainingPoints: List<Point>,
@@ -29,10 +30,12 @@ data class RouteProgressSnapshot(
     val stepDistanceRemaining: Double = 0.0,
 )
 
+/** Mo ta vai tro cua RouteProgressCalculator trong module hien tai. */
 object RouteProgressCalculator {
 
     private const val OFF_ROUTE_DISTANCE_METERS = 75.0
 
+    /** Xu ly nghiep vu cua ham buildSnapshot. */
     fun buildSnapshot(route: GoongRoute, location: Location): RouteProgressSnapshot {
         val routePoints = route.overviewPolyline?.points
             ?.let(RouteFormatUtils::decodePolyline)
@@ -81,6 +84,7 @@ object RouteProgressCalculator {
         )
     }
 
+    /** Xu ly nghiep vu cua ham buildFallbackSnapshot. */
     private fun buildFallbackSnapshot(
         route: GoongRoute,
         routePoints: List<Point>,
@@ -100,6 +104,7 @@ object RouteProgressCalculator {
         )
     }
 
+    /** Mo ta vai tro cua ProjectionResult trong module hien tai. */
     private data class ProjectionResult(
         val projectedPoint: Point,
         val nearestDistanceMeters: Double,
@@ -109,6 +114,7 @@ object RouteProgressCalculator {
         val averageSpeedMetersPerSecond: Double,
     )
 
+    /** Mo ta vai tro cua StepCandidate trong module hien tai. */
     private data class StepCandidate(
         val index: Int,
         val instruction: String,
@@ -120,11 +126,13 @@ object RouteProgressCalculator {
         val stepDistanceRemaining: Double = 0.0,
     )
 
+    /** Mo ta vai tro cua LocationVector trong module hien tai. */
     private data class LocationVector(
         val x: Double,
         val y: Double,
     )
 
+    /** Xu ly nghiep vu cua ham projectLocation. */
     private fun projectLocation(routePoints: List<Point>, location: Location): ProjectionResult {
         val locationPoint = Point.fromLngLat(location.longitude, location.latitude)
         var bestDistance = Double.MAX_VALUE
@@ -170,6 +178,7 @@ object RouteProgressCalculator {
         )
     }
 
+    /** Xu ly nghiep vu cua ham findNearestStep. */
     private fun findNearestStep(route: GoongRoute, location: Location): StepCandidate? {
         val steps = route.legs?.flatMap { it.steps.orEmpty() }.orEmpty()
         if (steps.isEmpty()) return null
@@ -248,12 +257,14 @@ object RouteProgressCalculator {
         }
     }
 
+    /** Mo ta vai tro cua SegmentProjection trong module hien tai. */
     private data class SegmentProjection(
         val point: Point,
         val fraction: Double,
         val distanceMeters: Double,
     )
 
+    /** Xu ly nghiep vu cua ham projectOnSegment. */
     private fun projectOnSegment(point: Point, start: Point, end: Point): SegmentProjection {
         val referenceLatitude = (start.latitude() + end.latitude()) / 2.0
         val startVector = toVector(start, referenceLatitude)
@@ -279,6 +290,7 @@ object RouteProgressCalculator {
         )
     }
 
+    /** Xu ly nghiep vu cua ham distanceToPolyline. */
     private fun distanceToPolyline(point: Location, polyline: List<Point>): Double {
         var bestDistance = Double.MAX_VALUE
         val locationPoint = Point.fromLngLat(point.longitude, point.latitude)
@@ -289,6 +301,7 @@ object RouteProgressCalculator {
         return bestDistance
     }
 
+    /** Xu ly nghiep vu cua ham toVector. */
     private fun toVector(point: Point, referenceLatitude: Double): LocationVector {
         val radius = 6_371_000.0
         val x = Math.toRadians(point.longitude()) * cos(Math.toRadians(referenceLatitude)) * radius
@@ -296,6 +309,7 @@ object RouteProgressCalculator {
         return LocationVector(x, y)
     }
 
+    /** Xu ly nghiep vu cua ham fromVector. */
     private fun fromVector(x: Double, y: Double, referenceLatitude: Double): Point {
         val radius = 6_371_000.0
         val latitude = Math.toDegrees(y / radius)
@@ -303,6 +317,7 @@ object RouteProgressCalculator {
         return Point.fromLngLat(longitude, latitude)
     }
 
+    /** Xu ly nghiep vu cua ham haversineMeters. */
     private fun haversineMeters(start: Point, end: Point): Double {
         val radius = 6_371_000.0
         val lat1 = Math.toRadians(start.latitude())
@@ -314,6 +329,7 @@ object RouteProgressCalculator {
         return radius * c
     }
 
+    /** Xu ly nghiep vu cua ham parseDurationSeconds. */
     private fun parseDurationSeconds(value: String?): Int {
         if (value.isNullOrBlank()) return 0
         val digits = Regex("\\d+").find(value)?.value?.toLongOrNull() ?: return 0

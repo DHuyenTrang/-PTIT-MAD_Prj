@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+/** Mo ta vai tro cua SettingFragment trong module hien tai. */
 class SettingFragment : Fragment() {
 
     private var _binding: FragmentSettingBinding? = null
@@ -47,6 +48,7 @@ class SettingFragment : Fragment() {
             }
         }
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -56,6 +58,7 @@ class SettingFragment : Fragment() {
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         loadUserData()
@@ -63,6 +66,7 @@ class SettingFragment : Fragment() {
         observeViewModel()
     }
 
+    /** Xu ly nghiep vu cua ham loadUserData. */
     private fun loadUserData() {
         val displayName = appStore.getDisplayName()
         val email = appStore.getPhoneNumber()
@@ -71,6 +75,7 @@ class SettingFragment : Fragment() {
 //        binding.etEmail.setText(email ?: "")
     }
 
+    /** Xu ly nghiep vu cua ham setupListeners. */
     private fun setupListeners() {
         binding.btnBack.setOnClickListener {
             requireActivity().onBackPressedDispatcher.onBackPressed()
@@ -97,6 +102,7 @@ class SettingFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham openImagePicker. */
     private fun openImagePicker() {
         val intent = Intent(Intent.ACTION_PICK).apply {
             type = "image/*"
@@ -104,6 +110,7 @@ class SettingFragment : Fragment() {
         imagePickerLauncher.launch(intent)
     }
 
+    /** Xu ly nghiep vu cua ham observeViewModel. */
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -153,6 +160,7 @@ class SettingFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

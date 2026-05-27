@@ -18,12 +18,14 @@ import java.io.IOException;
 
 @Component
 @RequiredArgsConstructor
+/** Mo ta vai tro cua JwtAuthenticationFilter trong module hien tai. */
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtUtils jwtUtils;
     private final UserDetailsService userDetailsService;
 
     @Override
+    /** Xu ly nghiep vu cua ham doFilterInternal. */
     protected void doFilterInternal(
             HttpServletRequest request,
             HttpServletResponse response,

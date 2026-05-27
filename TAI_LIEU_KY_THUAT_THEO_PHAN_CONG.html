@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài liệu kỹ thuật theo phân công nhiệm vụ - N3T</title>
+  <style>
+    :root{--bg:#f6f7fb;--paper:#fff;--text:#1f2937;--muted:#5b6472;--border:#d7dce5;--accent:#0f766e;--accent2:#164e63;--soft:#eef6f6;--code:#0f172a}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65;font-size:16px}
+    .page{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+    main{background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:44px 52px;box-shadow:0 16px 40px rgba(15,23,42,.08)}
+    h1,h2,h3{color:#111827;line-height:1.28;margin:1.45em 0 .55em;letter-spacing:0}
+    h1{font-size:2.1rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+    h2{font-size:1.55rem;color:var(--accent2);border-bottom:1px solid var(--border);padding-bottom:.25rem}
+    h3{font-size:1.16rem;color:#0f3f46}
+    p{margin:.72rem 0}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .lead{font-size:1.03rem;color:#374151}
+    .toc{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin:22px 0}
+    .toc ol{margin:.25rem 0;padding-left:1.4rem}
+    .member{margin-top:34px;padding-top:8px}
+    .note{border-left:4px solid var(--accent);background:#f0fdfa;color:#374151;padding:12px 16px;border-radius:0 6px 6px 0}
+    ul,ol{padding-left:1.45rem}
+    li{margin:.25rem 0}
+    code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;background:#eef2f7;color:#9f1239;padding:.12rem .28rem;border-radius:4px;font-size:.92em}
+    pre{overflow-x:auto;background:var(--code);color:#e5e7eb;padding:16px 18px;border-radius:8px;border:1px solid #111827}
+    pre code{background:transparent;color:inherit;padding:0}
+    .table-wrap{overflow-x:auto;margin:16px 0 24px}
+    table{width:100%;border-collapse:collapse;min-width:760px;font-size:.94rem}
+    th,td{border:1px solid var(--border);padding:9px 11px;vertical-align:top}
+    th{background:var(--soft);color:#0f3f46;text-align:left;font-weight:700}
+    tr:nth-child(even) td{background:#fbfcfe}
+    .diagram{background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px;margin:14px 0 22px;overflow-x:auto}
+    .diagram pre{margin:0;background:#f8fafc;color:#0f172a;border-color:#d7dce5}
+    .class-diagram{display:flex;flex-direction:column;gap:12px;min-width:860px}
+    .class-row{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:12px;align-items:stretch}
+    .class-box{border:1px solid #9fb8c2;border-radius:8px;background:#fff;box-shadow:0 4px 12px rgba(15,23,42,.05);overflow:hidden}
+    .class-box strong{display:block;background:#eef6f6;color:#0f3f46;padding:8px 10px;border-bottom:1px solid #cfe1e5}
+    .class-box span{display:block;color:#64748b;font-size:.84rem;padding:6px 10px 0}
+    .class-box ul{margin:4px 0 10px;padding:0 12px 0 26px;font-size:.9rem}
+    .relations{border:1px dashed #b6c5d1;border-radius:8px;background:#f8fafc;padding:10px 14px;font-size:.94rem}
+    .relations code{color:#0f3f46}
+    .component-flow{display:flex;align-items:stretch;gap:8px;min-width:900px;margin:4px 0 18px}
+    .component-node{flex:1;border:1px solid #bfd0d7;border-radius:8px;background:#fff;padding:10px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+    .component-node strong{color:#0f3f46}
+    .component-node span{display:block;color:#64748b;font-size:.86rem;margin-top:4px}
+    .component-arrow{display:flex;align-items:center;color:#0f766e;font-weight:700;font-size:1.25rem}
+    .diagram-title{font-weight:700;color:#0f3f46;margin:0 0 8px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{border:1px solid var(--border);border-radius:8px;padding:14px;background:#fff}
+    .card h3{margin-top:0}
+    @media(max-width:760px){main{padding:28px 18px}.grid{grid-template-columns:1fr}h1{font-size:1.65rem}h2{font-size:1.3rem}table{min-width:680px}}
+    @media print{body{background:#fff;font-size:12pt}.page{max-width:none;padding:0}main{border:0;box-shadow:none;padding:0}.toc,.card,.diagram,table,pre{page-break-inside:avoid}a{color:inherit;text-decoration:none}}
+  </style>
+</head>
+<body>
+<div class="page">
+<main>
+  <h1>Tài liệu kỹ thuật theo phân công nhiệm vụ - N3T</h1>
+  <p class="lead">Tài liệu này được tổng hợp dựa trên <code>BAO_CAO_BTL_MAD_2026.html</code> và cấu trúc mã nguồn hiện có của project. Nội dung được chia theo bốn phần lớn tương ứng bốn thành viên, gồm mô tả chức năng, danh sách chức năng, kiến trúc chi tiết, mã nguồn đáp ứng chức năng và lưu ý cài đặt, triển khai.</p>
+
+  <section class="toc">
+    <strong>Mục lục</strong>
+    <ol>
+      <li><a href="#trang">Đặng Huyền Trang - Khởi tạo Android, AI và dẫn đường chi tiết</a></li>
+      <li><a href="#tan">Phan Thanh Tân - Quản lý địa điểm, biển số xe và tra cứu phạt nguội</a></li>
+      <li><a href="#phat">Lê Tuấn Phát - Backend, tìm kiếm, dẫn đường và lịch sử di chuyển</a></li>
+      <li><a href="#nhai">Phạm Thị Hương Nhài - Giao diện, người dùng, xác thực và cài đặt</a></li>
+      <li><a href="#common">Lưu ý triển khai chung</a></li>
+    </ol>
+  </section>
+
+  <section id="trang" class="member">
+    <h2>1. Đặng Huyền Trang - Khởi tạo Android, AI và dẫn đường chi tiết</h2>
+    <h3>1.1. Tài liệu kỹ thuật mô tả chức năng</h3>
+    <p>Phạm vi này tập trung vào nền tảng Android client, trợ lý giọng nói và chức năng dẫn đường thời gian thực. Ứng dụng Android là điểm vào chính của người dùng, chịu trách nhiệm hiển thị bản đồ, nhận vị trí, điều hướng giữa màn hình, gọi repository, quản lý trạng thái giao diện và tích hợp Mapbox, Google Fused Location Provider, Gemini AI.</p>
+    <p>Trợ lý giọng nói ghi âm bằng <code>SpeechRecognizerManager</code>, chuyển lời nói thành văn bản, gửi nội dung tới Gemini để phân loại ý định, ánh xạ kết quả thành <code>VoiceAssistantIntent</code>, sau đó phản hồi bằng <code>TextToSpeechManager</code> hoặc điều hướng tới chức năng tương ứng.</p>
+    <p>Dẫn đường chi tiết xử lý route đã chọn, hiển thị chỉ dẫn rẽ, tên đường, khoảng cách còn lại, thời gian còn lại, ETA, tiến trình và tuyến còn lại. Hệ thống dùng route từ Goong, chuyển đổi sang cấu trúc tương thích Mapbox Navigation và cập nhật UI theo vị trí thực tế.</p>
+
+    <h3>1.2. Danh sách chức năng được phân công</h3>
+    <ul>
+      <li>Khởi tạo ứng dụng Android và cấu hình <code>N3TApplication</code>.</li>
+      <li>Khởi tạo Koin để quản lý dependency cho ViewModel, Repository, API service và local storage.</li>
+      <li>Tích hợp Mapbox access token và cấu hình bản đồ.</li>
+      <li>Xây dựng trợ lý giọng nói: nhận dạng giọng nói, phân tích ý định, phản hồi bằng giọng nói.</li>
+      <li>Xây dựng luồng dẫn đường từng bước, route line, ETA, khoảng cách và thời gian còn lại.</li>
+      <li>Điều chỉnh camera, zoom, pitch, location puck và animation khi đang dẫn đường.</li>
+    </ul>
+
+    <h3>1.3. Các file liên quan đến phần cá nhân thực hiện</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nhóm file</th><th>File</th><th>Mô tả vai trò</th></tr></thead>
+      <tbody>
+        <tr><td>Khởi tạo ứng dụng</td><td><code>N3TApplication.kt</code></td><td>Khởi tạo Mapbox token và Koin khi ứng dụng bắt đầu chạy.</td></tr>
+        <tr><td>Dependency Injection</td><td><code>AppModule.kt</code>, <code>RepositoryModule.kt</code>, <code>ViewModelModule.kt</code></td><td>Khai báo module Koin cho repository, ViewModel, API service và local store.</td></tr>
+        <tr><td>Dẫn đường</td><td><code>NavigationActivity.kt</code></td><td>Màn hình dẫn đường chính; điều khiển Mapbox, route line, camera, vị trí và kết thúc phiên dẫn đường.</td></tr>
+        <tr><td>Dẫn đường</td><td><code>NavigationViewModel.kt</code></td><td>Quản lý trạng thái dẫn đường như chỉ dẫn rẽ, ETA, khoảng cách còn lại, off-route và route còn lại.</td></tr>
+        <tr><td>Dẫn đường</td><td><code>RouteProgressCalculator.kt</code></td><td>Tính tiến trình di chuyển trên tuyến, điểm gần nhất, đoạn còn lại và trạng thái lệch tuyến.</td></tr>
+        <tr><td>Dẫn đường</td><td><code>GoongRouteNavigationMapper.kt</code></td><td>Chuyển dữ liệu tuyến đường từ Goong sang dạng phù hợp với Mapbox Navigation.</td></tr>
+        <tr><td>Bản đồ/vị trí</td><td><code>LocationPuckManager.kt</code>, <code>NavigationLocationProvider.kt</code>, <code>GofaPuckAnimator.kt</code></td><td>Quản lý biểu tượng vị trí, nguồn vị trí cho Mapbox và animation puck.</td></tr>
+        <tr><td>Trợ lý giọng nói</td><td><code>VoiceAssistantViewModel.kt</code>, <code>VoiceAssistantIntent.kt</code></td><td>Điều phối lệnh giọng nói và định nghĩa các intent mà trợ lý có thể thực thi.</td></tr>
+        <tr><td>Trợ lý giọng nói</td><td><code>GeminiAiRepository.kt</code>, <code>GeminiAiRepositoryImpl.kt</code></td><td>Gọi Gemini, xử lý prompt/response và retry lỗi tạm thời.</td></tr>
+        <tr><td>Trợ lý giọng nói</td><td><code>SpeechRecognizerManager.kt</code>, <code>TextToSpeechManager.kt</code></td><td>Nghe giọng nói, chuyển thành văn bản và phát phản hồi bằng tiếng Việt.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>1.4. Kiến trúc chi tiết hệ thống</h3>
+    <div class="diagram">
+      <p class="diagram-title">Sơ đồ quan hệ giữa các component</p>
+      <div class="component-flow">
+        <div class="component-node"><strong>Android UI</strong><span>NavigationActivity, Voice overlay</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>ViewModel</strong><span>NavigationViewModel, VoiceAssistantViewModel</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>Logic/Repository</strong><span>RouteProgressCalculator, GeminiAiRepository</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>SDK/API ngoài</strong><span>Mapbox, Fused Location, Gemini</span></div>
+      </div>
+      <p class="diagram-title">Danh sách class/component chính</p>
+      <div class="class-diagram">
+        <div class="class-row">
+          <div class="class-box"><strong>NavigationActivity</strong><span>&lt;&lt;Activity&gt;&gt;</span><ul><li>Quản lý MapView</li><li>Nhận cập nhật vị trí</li><li>Điều khiển route line</li></ul></div>
+          <div class="class-box"><strong>NavigationViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Giữ NavigationUiState</li><li>Cập nhật chỉ dẫn</li><li>Tính ETA/khoảng cách</li></ul></div>
+          <div class="class-box"><strong>RouteProgressCalculator</strong><span>&lt;&lt;Utility&gt;&gt;</span><ul><li>Tính tiến trình route</li><li>Phát hiện off-route</li><li>Tạo remainingPoints</li></ul></div>
+          <div class="class-box"><strong>GoongRouteNavigationMapper</strong><span>&lt;&lt;Mapper&gt;&gt;</span><ul><li>Nhận route Goong</li><li>Tạo DirectionsRoute</li><li>Chuẩn hóa geometry</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>VoiceAssistantViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Điều phối lệnh giọng nói</li><li>Ánh xạ intent</li><li>Phát sự kiện UI</li></ul></div>
+          <div class="class-box"><strong>SpeechRecognizerManager</strong><span>&lt;&lt;Android Service Wrapper&gt;&gt;</span><ul><li>Nghe micro</li><li>Trả transcript</li><li>Xử lý lỗi quyền</li></ul></div>
+          <div class="class-box"><strong>GeminiAiRepositoryImpl</strong><span>&lt;&lt;Repository&gt;&gt;</span><ul><li>Gửi prompt</li><li>Nhận intent dạng text</li><li>Retry lỗi tạm thời</li></ul></div>
+          <div class="class-box"><strong>TextToSpeechManager</strong><span>&lt;&lt;Android Service Wrapper&gt;&gt;</span><ul><li>Khởi tạo TTS</li><li>Phát phản hồi</li><li>Giải phóng tài nguyên</li></ul></div>
+        </div>
+        <div class="relations">
+          Quan hệ chính: <code>NavigationActivity --&gt; NavigationViewModel</code>, <code>NavigationViewModel --&gt; RouteProgressCalculator</code>, <code>NavigationActivity --&gt; GoongRouteNavigationMapper</code>, <code>VoiceAssistantViewModel --&gt; SpeechRecognizerManager</code>, <code>VoiceAssistantViewModel --&gt; GeminiAiRepositoryImpl</code>, <code>VoiceAssistantViewModel --&gt; TextToSpeechManager</code>.
+        </div>
+      </div>
+    </div>
+
+    <h3>1.5. Code đáp ứng chức năng</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nhóm</th><th>Lớp/Hàm/API/Bảng</th><th>Giải thích</th></tr></thead>
+      <tbody>
+        <tr><td>Khởi tạo Android</td><td><code>N3TApplication.kt</code></td><td>Lớp Application; khởi tạo Mapbox access token và Koin module.</td></tr>
+        <tr><td>Dependency Injection</td><td><code>AppModule.kt</code>, <code>RepositoryModule.kt</code>, <code>ViewModelModule.kt</code></td><td>Khai báo dependency cho repository, ViewModel, service và local store.</td></tr>
+        <tr><td>Dẫn đường UI</td><td><code>NavigationActivity.kt</code></td><td>Quản lý MapView, MapboxNavigation, route line, camera và sự kiện kết thúc dẫn đường.</td></tr>
+        <tr><td>Trạng thái dẫn đường</td><td><code>NavigationViewModel.kt</code></td><td>Giữ trạng thái chỉ dẫn, khoảng cách, thời gian, ETA, off-route và tuyến còn lại.</td></tr>
+        <tr><td>Tính tiến trình</td><td><code>RouteProgressCalculator.kt</code></td><td>Tính snapshot tiến trình dựa trên route và vị trí hiện tại.</td></tr>
+        <tr><td>Chuyển đổi route</td><td><code>GoongRouteNavigationMapper.kt</code></td><td>Chuyển route từ Goong sang <code>DirectionsRoute</code> cho Mapbox Navigation.</td></tr>
+        <tr><td>Vẽ tuyến</td><td><code>NavigationRouteLineRenderer.kt</code>, <code>MapboxRouteLineRenderer.kt</code>, <code>DrawLineUtils.kt</code></td><td>Vẽ tuyến đường, tuyến còn lại và các đoạn route trên Mapbox style.</td></tr>
+        <tr><td>Location puck</td><td><code>LocationPuckManager.kt</code>, <code>NavigationLocationProvider.kt</code>, <code>GofaPuckAnimator.kt</code></td><td>Quản lý biểu tượng vị trí, animation và cập nhật vị trí trên bản đồ.</td></tr>
+        <tr><td>AI</td><td><code>GeminiAiRepositoryImpl.kt</code>, <code>VoiceAssistantIntent.kt</code></td><td>Phân tích lệnh tự nhiên và ánh xạ thành intent thao tác.</td></tr>
+        <tr><td>Giọng nói</td><td><code>SpeechRecognizerManager.kt</code>, <code>TextToSpeechManager.kt</code></td><td>Nhận dạng giọng nói và phát phản hồi tiếng Việt.</td></tr>
+        <tr><td>API ngoài</td><td>Mapbox, Google Fused Location Provider, Gemini AI</td><td>Hiển thị bản đồ, lấy vị trí và phân tích ngôn ngữ tự nhiên.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>1.6. Hướng dẫn và lưu ý cài đặt, triển khai</h3>
+    <ul>
+      <li>Cài Android Studio, JDK tương thích Gradle project và Android SDK.</li>
+      <li>Tạo <code>local.properties</code> và cấu hình <code>MAPBOX_ACCESS_TOKEN</code>, <code>MAPBOX_DOWNLOADS_TOKEN</code>, <code>GOOGLE_MAPS_API_KEY</code>, <code>GOONG_API_KEY</code>, <code>GEMINI_API_KEY</code>.</li>
+      <li>Không commit khóa thật lên repository công khai.</li>
+      <li>Chạy <code>.\gradlew.bat :app:compileDebugKotlin --console plain</code> và <code>.\gradlew.bat :app:assembleDebug</code>.</li>
+      <li>Kiểm thử trên thiết bị thật để đánh giá GPS, micro, Mapbox và tiêu thụ pin.</li>
+    </ul>
+  </section>
+
+  <section id="tan" class="member">
+    <h2>2. Phan Thanh Tân - Quản lý địa điểm, biển số xe và tra cứu phạt nguội</h2>
+    <h3>2.1. Tài liệu kỹ thuật mô tả chức năng</h3>
+    <p>Phần này tập trung vào nhóm chức năng cá nhân hóa dữ liệu địa điểm và phương tiện. Người dùng có thể lưu địa điểm yêu thích, xem danh sách địa điểm đã lưu, lưu lịch sử tìm kiếm, quản lý biển số xe và tra cứu thông tin phạt nguội theo biển số.</p>
+    <p>Với địa điểm, Android app gửi tên địa điểm, địa chỉ, vĩ độ, kinh độ và loại địa điểm tới backend. Backend lưu theo user hiện tại và trả danh sách cho màn hình địa điểm đã lưu hoặc lịch sử tìm kiếm. Với biển số, backend quản lý biển số theo tài khoản, còn Android điều phối thêm, lấy, xóa và tra cứu phạt nguội.</p>
+
+    <h3>2.2. Danh sách chức năng được phân công</h3>
+    <ul>
+      <li>Lưu địa điểm yêu thích, xem danh sách địa điểm đã lưu.</li>
+      <li>Lưu và xem lịch sử tìm kiếm.</li>
+      <li>Lưu địa điểm từ luồng tìm kiếm hoặc vị trí được chọn.</li>
+      <li>Thêm, lấy danh sách và xóa biển số xe.</li>
+      <li>Tra cứu phạt nguội theo biển số.</li>
+    </ul>
+
+    <h3>2.3. Các file liên quan đến phần cá nhân thực hiện</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nhóm file</th><th>File</th><th>Mô tả vai trò</th></tr></thead>
+      <tbody>
+        <tr><td>UI địa điểm</td><td><code>SavePlaceActivity.kt</code>, <code>SavedLocationFragment.kt</code></td><td>Chứa luồng quản lý và hiển thị danh sách địa điểm đã lưu.</td></tr>
+        <tr><td>UI địa điểm</td><td><code>SearchToSavedLocationFragment.kt</code>, <code>BottomSheetSaveLocation.kt</code></td><td>Tìm kiếm/chọn địa điểm và lưu nhanh vào danh sách cá nhân.</td></tr>
+        <tr><td>UI địa điểm</td><td><code>SavedLocationAdapter.kt</code></td><td>Adapter hiển thị danh sách địa điểm đã lưu.</td></tr>
+        <tr><td>ViewModel/Repository địa điểm</td><td><code>SavePlaceViewModel.kt</code>, <code>LocationRepository.kt</code></td><td>Điều phối và gọi API thêm/lấy địa điểm yêu thích, lịch sử tìm kiếm.</td></tr>
+        <tr><td>Model địa điểm</td><td><code>LocationRequest.kt</code>, <code>LocationResponse.kt</code></td><td>Request/response cho dữ liệu địa điểm lưu trữ trên backend.</td></tr>
+        <tr><td>UI biển số</td><td><code>SearchFineWidget.kt</code>, <code>LicensePlateAdapter.kt</code></td><td>Nhập biển số, hiển thị danh sách biển số và kết quả phạt nguội.</td></tr>
+        <tr><td>ViewModel/Repository biển số</td><td><code>LicensePlateViewModel.kt</code>, <code>LicensePlateRepository.kt</code></td><td>Điều phối thêm/xóa/lấy biển số và tra cứu phạt nguội.</td></tr>
+        <tr><td>Model biển số</td><td><code>CarModels.kt</code></td><td>Chứa request/response/model liên quan biển số và phạt nguội.</td></tr>
+        <tr><td>Backend địa điểm</td><td><code>LocationController.java</code>, <code>LocationServiceImpl.java</code></td><td>API và nghiệp vụ lưu/lấy địa điểm yêu thích, lịch sử tìm kiếm.</td></tr>
+        <tr><td>Backend biển số</td><td><code>CarController.java</code>, <code>CarServiceImpl.java</code></td><td>API và nghiệp vụ thêm/lấy/xóa biển số theo user.</td></tr>
+        <tr><td>Entity/CSDL</td><td><code>FavoriteLocation.java</code>, <code>SearchHistory.java</code>, <code>UserLicensePlate.java</code></td><td>Ánh xạ các bảng <code>favorite_location</code>, <code>search_history</code>, <code>user_license_plate</code>.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>2.4. Kiến trúc chi tiết hệ thống</h3>
+    <div class="diagram">
+      <p class="diagram-title">Sơ đồ quan hệ giữa các component</p>
+      <div class="component-flow">
+        <div class="component-node"><strong>Android UI</strong><span>SavedLocationFragment, SearchFineWidget</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>ViewModel</strong><span>SavePlaceViewModel, LicensePlateViewModel</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>Repository/API</strong><span>LocationRepository, LicensePlateRepository, N3TApiService</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>Backend/CSDL</strong><span>LocationController, CarController, MySQL</span></div>
+      </div>
+      <p class="diagram-title">Danh sách class/component chính</p>
+      <div class="class-diagram">
+        <div class="class-row">
+          <div class="class-box"><strong>SavedLocationFragment</strong><span>&lt;&lt;Fragment&gt;&gt;</span><ul><li>Hiển thị địa điểm đã lưu</li><li>Gửi sự kiện chọn/xóa</li></ul></div>
+          <div class="class-box"><strong>SavePlaceViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Lấy favorite locations</li><li>Lưu địa điểm</li><li>Lưu lịch sử tìm kiếm</li></ul></div>
+          <div class="class-box"><strong>LocationRepository</strong><span>&lt;&lt;Repository&gt;&gt;</span><ul><li>Gọi API địa điểm</li><li>Chuẩn hóa response</li></ul></div>
+          <div class="class-box"><strong>LocationController</strong><span>&lt;&lt;REST Controller&gt;&gt;</span><ul><li>Favorite location API</li><li>Recent search API</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>SearchFineWidget</strong><span>&lt;&lt;Widget&gt;&gt;</span><ul><li>Nhập biển số</li><li>Hiển thị kết quả phạt nguội</li></ul></div>
+          <div class="class-box"><strong>LicensePlateViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Thêm/xóa biển số</li><li>Tra cứu phạt nguội</li></ul></div>
+          <div class="class-box"><strong>LicensePlateRepository</strong><span>&lt;&lt;Repository&gt;&gt;</span><ul><li>Gọi API biển số</li><li>Gọi API tra cứu ngoài</li></ul></div>
+          <div class="class-box"><strong>CarController</strong><span>&lt;&lt;REST Controller&gt;&gt;</span><ul><li>Thêm biển số</li><li>Lấy danh sách</li><li>Xóa biển số</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>LocationServiceImpl</strong><span>&lt;&lt;Service&gt;&gt;</span><ul><li>Xử lý địa điểm theo user</li><li>Lưu favorite/recent</li></ul></div>
+          <div class="class-box"><strong>CarServiceImpl</strong><span>&lt;&lt;Service&gt;&gt;</span><ul><li>Kiểm tra user</li><li>Quản lý biển số</li></ul></div>
+          <div class="class-box"><strong>FavoriteLocation</strong><span>&lt;&lt;Entity&gt;&gt;</span><ul><li>favorite_location</li><li>Liên kết User</li></ul></div>
+          <div class="class-box"><strong>UserLicensePlate</strong><span>&lt;&lt;Entity&gt;&gt;</span><ul><li>user_license_plate</li><li>Biển số theo User</li></ul></div>
+        </div>
+        <div class="relations">
+          Quan hệ chính: <code>SavedLocationFragment --&gt; SavePlaceViewModel --&gt; LocationRepository --&gt; N3TApiService --&gt; LocationController --&gt; LocationServiceImpl --&gt; FavoriteLocationRepository</code>; <code>SearchFineWidget --&gt; LicensePlateViewModel --&gt; LicensePlateRepository --&gt; CarController --&gt; CarServiceImpl --&gt; UserLicensePlateRepository</code>.
+        </div>
+      </div>
+    </div>
+
+    <h3>2.5. Code đáp ứng chức năng</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nhóm</th><th>Lớp/Hàm/API/Bảng</th><th>Giải thích</th></tr></thead>
+      <tbody>
+        <tr><td>UI địa điểm</td><td><code>SavedLocationFragment.kt</code>, <code>SavePlaceActivity.kt</code>, <code>BottomSheetSaveLocation.kt</code></td><td>Hiển thị, chọn và lưu địa điểm.</td></tr>
+        <tr><td>ViewModel</td><td><code>SavePlaceViewModel.kt</code></td><td>Gọi repository để lấy, thêm địa điểm yêu thích và lưu lịch sử tìm kiếm.</td></tr>
+        <tr><td>Repository</td><td><code>LocationRepository.kt</code></td><td>Bọc lời gọi API liên quan tới favorite/recent location.</td></tr>
+        <tr><td>API Android</td><td><code>addFavoriteLocation</code>, <code>getFavoriteLocations</code>, <code>saveSearchHistory</code>, <code>getRecentLocations</code></td><td>Gọi các endpoint <code>/v5/api/location/*</code>.</td></tr>
+        <tr><td>Backend</td><td><code>LocationController.java</code>, <code>LocationServiceImpl.java</code></td><td>Xử lý lưu/lấy địa điểm yêu thích và lịch sử tìm kiếm.</td></tr>
+        <tr><td>Bảng CSDL</td><td><code>favorite_location</code>, <code>search_history</code></td><td>Lưu địa điểm yêu thích và lịch sử tìm kiếm.</td></tr>
+        <tr><td>UI biển số</td><td><code>SearchFineWidget.kt</code>, <code>LicensePlateAdapter.kt</code></td><td>Nhập biển số, hiển thị danh sách và kết quả tra cứu.</td></tr>
+        <tr><td>ViewModel biển số</td><td><code>LicensePlateViewModel.kt</code></td><td>Điều phối thêm, xóa, lấy danh sách và tra cứu phạt nguội.</td></tr>
+        <tr><td>Repository biển số</td><td><code>LicensePlateRepository.kt</code></td><td>Gọi API backend và API tra cứu phạt nguội.</td></tr>
+        <tr><td>API Android</td><td><code>addLicensePlate</code>, <code>getLicensePlates</code>, <code>deleteLicensePlate</code>, <code>licensePlateQuery</code></td><td>Gọi endpoint biển số và tra cứu phạt nguội.</td></tr>
+        <tr><td>Backend</td><td><code>CarController.java</code>, <code>CarServiceImpl.java</code></td><td>Cung cấp API thêm, lấy danh sách và xóa biển số.</td></tr>
+        <tr><td>Bảng CSDL</td><td><code>user_license_plate</code></td><td>Lưu biển số xe theo tài khoản người dùng.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>2.6. Hướng dẫn và lưu ý cài đặt, triển khai</h3>
+    <ul>
+      <li>Backend phải chạy và Android app phải trỏ đúng <code>BASE_URL</code>.</li>
+      <li>Các API địa điểm và biển số yêu cầu token, cần đăng nhập trước khi kiểm thử.</li>
+      <li>Cần MySQL và cấu hình JPA để tạo/cập nhật bảng.</li>
+      <li>API tra cứu phạt nguội cần xử lý trường hợp timeout, không có dữ liệu hoặc service ngoài lỗi.</li>
+      <li>Dữ liệu biển số xe là dữ liệu cá nhân, không log công khai trong production.</li>
+    </ul>
+  </section>
+
+  <section id="phat" class="member">
+    <h2>3. Lê Tuấn Phát - Backend, tìm kiếm, dẫn đường và lịch sử di chuyển</h2>
+    <h3>3.1. Tài liệu kỹ thuật mô tả chức năng</h3>
+    <p>Phần này bao gồm backend Spring Boot và các luồng tìm kiếm, định tuyến, tracking lịch sử di chuyển. Backend cung cấp REST API cho xác thực, người dùng, địa điểm, biển số, tracking và dữ liệu trạm; dữ liệu lâu dài được lưu trong MySQL và API được mô tả bằng Swagger/OpenAPI.</p>
+    <p>Tìm kiếm và định tuyến dùng Goong API. Người dùng nhập từ khóa, app gọi autocomplete, hiển thị gợi ý, lấy chi tiết địa điểm và tính tuyến đường. Lịch sử di chuyển ghi nhận tọa độ, tốc độ, bearing, timestamp rồi lưu vào bảng <code>moving_history</code>.</p>
+
+    <h3>3.2. Danh sách chức năng được phân công</h3>
+    <ul>
+      <li>Khởi tạo backend Spring Boot, cấu hình MySQL, Redis, Swagger, Spring Security và JWT.</li>
+      <li>Xây dựng API tracking lịch sử di chuyển.</li>
+      <li>Xây dựng luồng tìm kiếm địa điểm, lấy chi tiết địa điểm và tính tuyến đường bằng Goong.</li>
+      <li>Xây dựng màn hình danh sách và chi tiết lịch sử di chuyển.</li>
+    </ul>
+
+    <h3>3.3. Các file liên quan đến phần cá nhân thực hiện</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nhóm file</th><th>File</th><th>Mô tả vai trò</th></tr></thead>
+      <tbody>
+        <tr><td>Backend entry/config</td><td><code>TrafficBeApplication.java</code>, <code>application.yaml</code></td><td>Khởi động backend và cấu hình datasource, JPA, Redis, Swagger, JWT, mail.</td></tr>
+        <tr><td>Backend security/docs</td><td><code>SecurityConfig.java</code>, <code>OpenAPIConfig.java</code></td><td>Cấu hình bảo mật JWT, quyền truy cập API và tài liệu Swagger.</td></tr>
+        <tr><td>Backend tracking</td><td><code>TrackingController.java</code>, <code>TrackingService.java</code>, <code>TrackingServiceImpl.java</code></td><td>Cung cấp API và nghiệp vụ lưu/lấy lịch sử di chuyển.</td></tr>
+        <tr><td>Repository/Entity tracking</td><td><code>MovingHistoryRepository.java</code>, <code>MovingHistory.java</code></td><td>Truy vấn và ánh xạ bảng <code>moving_history</code>.</td></tr>
+        <tr><td>DTO tracking</td><td><code>RequestTrackingMovementModel.java</code>, <code>TrackingHistoryInformation.java</code></td><td>Request gửi điểm di chuyển và response trả lịch sử.</td></tr>
+        <tr><td>UI tìm kiếm</td><td><code>SearchActivity.kt</code>, <code>SearchFragment.kt</code></td><td>Màn hình nhập từ khóa và hiển thị gợi ý địa điểm.</td></tr>
+        <tr><td>ViewModel/Repository tìm kiếm</td><td><code>SearchViewModel.kt</code>, <code>DetailPlaceViewModel.kt</code>, <code>PlaceRepository.kt</code></td><td>Quản lý tìm kiếm, lấy chi tiết địa điểm và gọi Goong API.</td></tr>
+        <tr><td>UI/ViewModel định tuyến</td><td><code>RoutingActivity.kt</code>, <code>RoutingViewModel.kt</code>, <code>RoutingRepository.kt</code></td><td>Chọn điểm đi/đến, tính tuyến và hiển thị route preview.</td></tr>
+        <tr><td>API ngoài</td><td><code>GoongApiService.kt</code>, <code>GoongDirectionsApiService.kt</code></td><td>Định nghĩa API autocomplete, detail, direction và geocode street.</td></tr>
+        <tr><td>UI lịch sử</td><td><code>MoveHistoryActivity.kt</code>, <code>MovingHistoryFragment.kt</code>, <code>MoveHistoryDetailFragment.kt</code></td><td>Hiển thị danh sách và chi tiết hành trình đã ghi nhận.</td></tr>
+        <tr><td>ViewModel/Repository lịch sử</td><td><code>MovingHistoryViewModel.kt</code>, <code>MovingHistoryDetailViewModel.kt</code>, <code>TrackingRepository.kt</code></td><td>Lấy lịch sử, nhóm dữ liệu, phát lại hành trình và gọi backend tracking.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>3.4. Kiến trúc chi tiết hệ thống</h3>
+    <div class="diagram">
+      <p class="diagram-title">Sơ đồ quan hệ giữa các component</p>
+      <div class="component-flow">
+        <div class="component-node"><strong>Android UI</strong><span>Search, Routing, Moving history</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>ViewModel</strong><span>SearchViewModel, RoutingViewModel, MovingHistoryViewModel</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>Repository/API</strong><span>PlaceRepository, RoutingRepository, TrackingRepository</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>Dịch vụ dữ liệu</strong><span>Goong API, TrackingController, MySQL</span></div>
+      </div>
+      <p class="diagram-title">Danh sách class/component chính</p>
+      <div class="class-diagram">
+        <div class="class-row">
+          <div class="class-box"><strong>SearchFragment</strong><span>&lt;&lt;Fragment&gt;&gt;</span><ul><li>Nhập từ khóa</li><li>Hiển thị gợi ý</li></ul></div>
+          <div class="class-box"><strong>SearchViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Debounce tìm kiếm</li><li>Quản lý danh sách gợi ý</li></ul></div>
+          <div class="class-box"><strong>PlaceRepository</strong><span>&lt;&lt;Repository&gt;&gt;</span><ul><li>Autocomplete</li><li>Place detail</li></ul></div>
+          <div class="class-box"><strong>GoongApiService</strong><span>&lt;&lt;External API&gt;&gt;</span><ul><li>v2/place/autocomplete</li><li>v2/place/detail</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>RoutingActivity</strong><span>&lt;&lt;Activity&gt;&gt;</span><ul><li>Chọn origin/destination</li><li>Hiển thị route preview</li></ul></div>
+          <div class="class-box"><strong>RoutingViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Gửi yêu cầu route</li><li>Quản lý route options</li></ul></div>
+          <div class="class-box"><strong>RoutingRepository</strong><span>&lt;&lt;Repository&gt;&gt;</span><ul><li>Gọi directions</li><li>Map sang RouteOptionUiModel</li></ul></div>
+          <div class="class-box"><strong>GoongDirectionsApiService</strong><span>&lt;&lt;External API&gt;&gt;</span><ul><li>v2/direction</li><li>Alternatives route</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>MovingHistoryFragment</strong><span>&lt;&lt;Fragment&gt;&gt;</span><ul><li>Danh sách lịch sử</li><li>Lọc theo thời gian</li></ul></div>
+          <div class="class-box"><strong>MovingHistoryViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Lấy lịch sử</li><li>Nhóm dữ liệu hành trình</li></ul></div>
+          <div class="class-box"><strong>TrackingRepository</strong><span>&lt;&lt;Repository&gt;&gt;</span><ul><li>Gửi movement</li><li>Lấy history</li></ul></div>
+          <div class="class-box"><strong>TrackingController</strong><span>&lt;&lt;REST Controller&gt;&gt;</span><ul><li>POST movement</li><li>GET history</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>TrackingServiceImpl</strong><span>&lt;&lt;Service&gt;&gt;</span><ul><li>Lưu điểm di chuyển</li><li>Truy vấn theo thời gian</li></ul></div>
+          <div class="class-box"><strong>MovingHistoryRepository</strong><span>&lt;&lt;JPA Repository&gt;&gt;</span><ul><li>Query moving_history</li><li>Lọc theo User</li></ul></div>
+          <div class="class-box"><strong>MovingHistory</strong><span>&lt;&lt;Entity&gt;&gt;</span><ul><li>moving_history</li><li>lat/lng/speed/bearing</li></ul></div>
+          <div class="class-box"><strong>SecurityConfig</strong><span>&lt;&lt;Config&gt;&gt;</span><ul><li>JWT filter</li><li>Bảo vệ API tracking</li></ul></div>
+        </div>
+        <div class="relations">
+          Quan hệ chính: <code>SearchViewModel --&gt; PlaceRepository --&gt; GoongApiService</code>; <code>RoutingViewModel --&gt; RoutingRepository --&gt; GoongDirectionsApiService</code>; <code>MovingHistoryViewModel --&gt; TrackingRepository --&gt; TrackingController --&gt; TrackingServiceImpl --&gt; MovingHistoryRepository --&gt; MovingHistory</code>.
+        </div>
+      </div>
+    </div>
+
+    <h3>3.5. Code đáp ứng chức năng</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nhóm</th><th>Lớp/Hàm/API/Bảng</th><th>Giải thích</th></tr></thead>
+      <tbody>
+        <tr><td>Backend entry</td><td><code>TrafficBeApplication.java</code></td><td>Điểm khởi động Spring Boot backend.</td></tr>
+        <tr><td>Bảo mật</td><td><code>SecurityConfig.java</code>, <code>JwtAuthenticationFilter.java</code>, <code>JwtUtils.java</code></td><td>Cấu hình JWT, filter xác thực request và sinh/kiểm tra token.</td></tr>
+        <tr><td>API docs</td><td><code>OpenAPIConfig.java</code></td><td>Cấu hình Swagger/OpenAPI.</td></tr>
+        <tr><td>Tracking backend</td><td><code>TrackingController.java</code>, <code>TrackingServiceImpl.java</code>, <code>MovingHistoryRepository.java</code></td><td>Lưu vị trí di chuyển và truy vấn lịch sử.</td></tr>
+        <tr><td>Bảng CSDL</td><td><code>moving_history</code></td><td>Lưu tọa độ, thời gian, tốc độ, hướng di chuyển và dữ liệu hành trình.</td></tr>
+        <tr><td>UI tìm kiếm</td><td><code>SearchActivity.kt</code>, <code>SearchFragment.kt</code>, <code>SearchResultAdapter.kt</code></td><td>Nhập từ khóa, hiển thị gợi ý và chọn địa điểm.</td></tr>
+        <tr><td>ViewModel tìm kiếm</td><td><code>SearchViewModel.kt</code>, <code>DetailPlaceViewModel.kt</code></td><td>Quản lý trạng thái tìm kiếm và chi tiết địa điểm.</td></tr>
+        <tr><td>Repository tìm kiếm</td><td><code>PlaceRepository.kt</code></td><td>Gọi Goong autocomplete/detail và ánh xạ dữ liệu.</td></tr>
+        <tr><td>API ngoài</td><td><code>GoongApiService.autocomplete</code>, <code>getPlaceDetails</code></td><td>Gọi <code>v2/place/autocomplete</code> và <code>v2/place/detail</code>.</td></tr>
+        <tr><td>Định tuyến</td><td><code>RoutingActivity.kt</code>, <code>RoutingViewModel.kt</code>, <code>RoutingRepository.kt</code></td><td>Tính tuyến và hiển thị route preview.</td></tr>
+        <tr><td>API ngoài</td><td><code>GoongApiService.getDirections</code>, <code>GoongDirectionsApiService.getDirections</code></td><td>Gọi <code>v2/direction</code> để tính tuyến đường.</td></tr>
+        <tr><td>Lịch sử</td><td><code>MoveHistoryActivity.kt</code>, <code>MovingHistoryViewModel.kt</code>, <code>MovingHistoryDetailViewModel.kt</code></td><td>Hiển thị danh sách và chi tiết hành trình.</td></tr>
+        <tr><td>API Android</td><td><code>trackingMovement</code>, <code>trackingHistory</code></td><td>Gửi điểm di chuyển và lấy lịch sử theo thời gian.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>3.6. Hướng dẫn và lưu ý cài đặt, triển khai</h3>
+    <ul>
+      <li>Cài JDK 17 trở lên, Maven và MySQL.</li>
+      <li>Cấu hình biến môi trường: <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_NAME</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>, <code>JWT_SECRET</code>, <code>MAIL_USERNAME</code>, <code>MAIL_PASSWORD</code>.</li>
+      <li>Chạy backend bằng <code>mvn spring-boot:run</code> trong thư mục <code>traffic-be</code>.</li>
+      <li>Swagger UI mặc định ở <code>/swagger-ui.html</code>.</li>
+      <li>Khi triển khai thật, cần HTTPS, cấu hình CORS chặt chẽ và không log dữ liệu nhạy cảm.</li>
+    </ul>
+  </section>
+
+  <section id="nhai" class="member">
+    <h2>4. Phạm Thị Hương Nhài - Giao diện, người dùng, xác thực và cài đặt</h2>
+    <h3>4.1. Tài liệu kỹ thuật mô tả chức năng</h3>
+    <p>Phần này tập trung vào trải nghiệm giao diện, luồng xác thực, quản lý người dùng và cài đặt ứng dụng. Giao diện Android dùng XML layout và ViewBinding. Các luồng xác thực gồm kiểm tra email, đăng ký, đăng nhập bằng mật khẩu, xác thực OTP, gửi lại OTP, quên mật khẩu, cập nhật mật khẩu, refresh token và đăng xuất.</p>
+    <p>Token xác thực được lưu trong <code>AppStore</code>, sau đó <code>AuthenInterceptor</code> gắn token vào request cần xác thực. Cài đặt ứng dụng cho phép thay đổi theme, kiểu bản đồ, hồ sơ cá nhân, mật khẩu và các tùy chọn khác.</p>
+
+    <h3>4.2. Danh sách chức năng được phân công</h3>
+    <ul>
+      <li>Thiết kế Figma cho các màn hình Android.</li>
+      <li>Xây dựng màn hình đăng nhập, đăng ký, xác thực OTP và quên mật khẩu.</li>
+      <li>Xây dựng luồng kiểm tra trạng thái tài khoản, lưu và dùng token xác thực.</li>
+      <li>Xây dựng chức năng lấy/cập nhật thông tin người dùng, đổi mật khẩu và khóa tài khoản.</li>
+      <li>Xây dựng màn hình cài đặt theme, kiểu bản đồ và tùy chọn cá nhân.</li>
+    </ul>
+
+    <h3>4.3. Các file liên quan đến phần cá nhân thực hiện</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nhóm file</th><th>File</th><th>Mô tả vai trò</th></tr></thead>
+      <tbody>
+        <tr><td>UI xác thực</td><td><code>AuthEntryActivity.kt</code>, <code>LoginWithPasswordActivity.kt</code>, <code>RegisterActivity.kt</code>, <code>VerifyOtpActivity.kt</code></td><td>Màn hình nhập email, đăng nhập, đăng ký và xác thực OTP.</td></tr>
+        <tr><td>ViewModel xác thực</td><td><code>AuthEntryViewModel.kt</code>, <code>LoginViewModel.kt</code>, <code>RegisterViewModel.kt</code>, <code>VerifyOtpViewModel.kt</code>, <code>ForgotPasswordViewModel.kt</code></td><td>Quản lý form, loading, lỗi, gọi repository và phát sự kiện điều hướng.</td></tr>
+        <tr><td>Repository/Model xác thực</td><td><code>AuthenRepository.kt</code>, <code>AuthModels.kt</code>, <code>VerifyOTPModels.kt</code></td><td>Gọi API auth và chứa request/response cho đăng nhập, trạng thái tài khoản, OTP.</td></tr>
+        <tr><td>Token/local</td><td><code>AppStore.kt</code>, <code>PrefKeys.kt</code>, <code>AuthenInterceptor.kt</code></td><td>Lưu token/cấu hình local và gắn Bearer token vào request.</td></tr>
+        <tr><td>UI cài đặt</td><td><code>SettingActivity.kt</code>, <code>SettingFragment.kt</code>, <code>ChangePasswordActivity.kt</code></td><td>Hiển thị hồ sơ, theme, map style, đổi mật khẩu và tùy chọn tài khoản.</td></tr>
+        <tr><td>ViewModel cài đặt</td><td><code>SettingViewModel.kt</code>, <code>AppSettingViewModel.kt</code></td><td>Lấy/cập nhật hồ sơ, logout, quản lý theme, kiểu bản đồ và cấu hình ứng dụng.</td></tr>
+        <tr><td>Repository user</td><td><code>UserRepository.kt</code></td><td>Gọi API hồ sơ, cập nhật hồ sơ, đổi mật khẩu và khóa tài khoản.</td></tr>
+        <tr><td>Backend auth/user</td><td><code>AuthController.java</code>, <code>UserController.java</code></td><td>Cung cấp API xác thực, OTP, refresh token, hồ sơ và đổi mật khẩu.</td></tr>
+        <tr><td>Backend service</td><td><code>AuthServiceImpl.java</code>, <code>UserServiceImpl.java</code>, <code>OtpServiceImpl.java</code>, <code>RefreshTokenServiceImpl.java</code></td><td>Xử lý nghiệp vụ xác thực, người dùng, OTP và refresh token.</td></tr>
+        <tr><td>Entity/CSDL</td><td><code>User.java</code>, <code>OtpToken.java</code>, <code>RefreshToken.java</code>, <code>PasswordResetToken.java</code></td><td>Ánh xạ bảng tài khoản, OTP, refresh token và reset password.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>4.4. Kiến trúc chi tiết hệ thống</h3>
+    <div class="diagram">
+      <p class="diagram-title">Sơ đồ quan hệ giữa các component</p>
+      <div class="component-flow">
+        <div class="component-node"><strong>Android UI</strong><span>Auth screens, SettingFragment</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>ViewModel</strong><span>Login, Register, VerifyOtp, Setting</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>Repository/API</strong><span>AuthenRepository, UserRepository, N3TApiService</span></div>
+        <div class="component-arrow">→</div>
+        <div class="component-node"><strong>Backend/CSDL</strong><span>AuthController, UserController, User/Token tables</span></div>
+      </div>
+      <p class="diagram-title">Danh sách class/component chính</p>
+      <div class="class-diagram">
+        <div class="class-row">
+          <div class="class-box"><strong>AuthEntryActivity</strong><span>&lt;&lt;Activity&gt;&gt;</span><ul><li>Nhập email</li><li>Kiểm tra trạng thái tài khoản</li></ul></div>
+          <div class="class-box"><strong>LoginViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Đăng nhập mật khẩu</li><li>Phát trạng thái lỗi/loading</li></ul></div>
+          <div class="class-box"><strong>RegisterViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Đăng ký</li><li>Gửi OTP</li></ul></div>
+          <div class="class-box"><strong>VerifyOtpViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Xác thực OTP</li><li>Lưu token sau xác thực</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>SettingFragment</strong><span>&lt;&lt;Fragment&gt;&gt;</span><ul><li>Hiển thị hồ sơ</li><li>Đổi theme/map style</li></ul></div>
+          <div class="class-box"><strong>SettingViewModel</strong><span>&lt;&lt;ViewModel&gt;&gt;</span><ul><li>Lấy/cập nhật profile</li><li>Đăng xuất</li></ul></div>
+          <div class="class-box"><strong>AuthenRepository</strong><span>&lt;&lt;Repository&gt;&gt;</span><ul><li>Auth API</li><li>Refresh token</li></ul></div>
+          <div class="class-box"><strong>UserRepository</strong><span>&lt;&lt;Repository&gt;&gt;</span><ul><li>Profile API</li><li>Đổi mật khẩu</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>N3TApiService</strong><span>&lt;&lt;Retrofit API&gt;&gt;</span><ul><li>/v5/auth/*</li><li>/v5/api/user/*</li></ul></div>
+          <div class="class-box"><strong>AuthController</strong><span>&lt;&lt;REST Controller&gt;&gt;</span><ul><li>Login/Register/OTP</li><li>Refresh/Logout</li></ul></div>
+          <div class="class-box"><strong>UserController</strong><span>&lt;&lt;REST Controller&gt;&gt;</span><ul><li>Profile</li><li>Change password</li><li>Delete account</li></ul></div>
+          <div class="class-box"><strong>AuthenInterceptor</strong><span>&lt;&lt;OkHttp Interceptor&gt;&gt;</span><ul><li>Đọc token</li><li>Gắn Bearer header</li></ul></div>
+        </div>
+        <div class="class-row">
+          <div class="class-box"><strong>AuthServiceImpl</strong><span>&lt;&lt;Service&gt;&gt;</span><ul><li>Kiểm tra tài khoản</li><li>Sinh access token</li></ul></div>
+          <div class="class-box"><strong>OtpServiceImpl</strong><span>&lt;&lt;Service&gt;&gt;</span><ul><li>Tạo OTP</li><li>Xác thực OTP</li></ul></div>
+          <div class="class-box"><strong>RefreshTokenServiceImpl</strong><span>&lt;&lt;Service&gt;&gt;</span><ul><li>Tạo refresh token</li><li>Thu hồi token</li></ul></div>
+          <div class="class-box"><strong>User</strong><span>&lt;&lt;Entity&gt;&gt;</span><ul><li>user</li><li>Email/password/profile</li></ul></div>
+        </div>
+        <div class="relations">
+          Quan hệ chính: <code>Auth UI --&gt; Auth ViewModel --&gt; AuthenRepository --&gt; N3TApiService --&gt; AuthController --&gt; AuthServiceImpl</code>; <code>SettingFragment --&gt; SettingViewModel --&gt; UserRepository --&gt; UserController --&gt; UserServiceImpl</code>; <code>AppStore --&gt; AuthenInterceptor --&gt; N3TApiService</code>.
+        </div>
+      </div>
+    </div>
+
+    <h3>4.5. Code đáp ứng chức năng</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nhóm</th><th>Lớp/Hàm/API/Bảng</th><th>Giải thích</th></tr></thead>
+      <tbody>
+        <tr><td>UI xác thực</td><td><code>AuthEntryActivity.kt</code>, <code>LoginWithPasswordActivity.kt</code>, <code>RegisterActivity.kt</code>, <code>VerifyOtpActivity.kt</code></td><td>Màn hình nhập email, đăng nhập, đăng ký và xác thực OTP.</td></tr>
+        <tr><td>ViewModel xác thực</td><td><code>AuthEntryViewModel.kt</code>, <code>LoginViewModel.kt</code>, <code>RegisterViewModel.kt</code>, <code>VerifyOtpViewModel.kt</code>, <code>ForgotPasswordViewModel.kt</code></td><td>Quản lý form, loading, lỗi và gọi repository.</td></tr>
+        <tr><td>Repository xác thực</td><td><code>AuthenRepository.kt</code></td><td>Bọc API auth: kiểm tra email, đăng nhập, OTP, refresh token, logout.</td></tr>
+        <tr><td>API Android</td><td><code>checkEmailExist</code>, <code>loginWithPassword</code>, <code>verifyOTP</code>, <code>register</code>, <code>refreshToken</code>, <code>logout</code></td><td>Gọi các endpoint <code>/v5/auth/*</code>.</td></tr>
+        <tr><td>Backend auth</td><td><code>AuthController.java</code>, <code>AuthServiceImpl.java</code>, <code>OtpServiceImpl.java</code>, <code>RefreshTokenServiceImpl.java</code></td><td>Xử lý đăng nhập, OTP, JWT, refresh token và logout.</td></tr>
+        <tr><td>UI cài đặt</td><td><code>SettingActivity.kt</code>, <code>SettingFragment.kt</code>, <code>ChangePasswordActivity.kt</code></td><td>Màn hình cài đặt, đổi mật khẩu và chỉnh thông tin người dùng.</td></tr>
+        <tr><td>ViewModel cài đặt</td><td><code>SettingViewModel.kt</code>, <code>AppSettingViewModel.kt</code></td><td>Quản lý thông tin user, theme và map style.</td></tr>
+        <tr><td>Repository người dùng</td><td><code>UserRepository.kt</code></td><td>Gọi API hồ sơ, cập nhật hồ sơ, đổi mật khẩu và khóa tài khoản.</td></tr>
+        <tr><td>API Android</td><td><code>getUserProfile</code>, <code>updateUserProfile</code>, <code>changePassword</code>, <code>deleteAccount</code></td><td>Gọi các endpoint <code>/v5/api/user/*</code>.</td></tr>
+        <tr><td>Backend user</td><td><code>UserController.java</code>, <code>UserServiceImpl.java</code></td><td>Cung cấp và xử lý API hồ sơ người dùng.</td></tr>
+        <tr><td>Local storage</td><td><code>AppStore.kt</code>, <code>PrefKeys.kt</code>, <code>AuthenInterceptor.kt</code></td><td>Lưu token, cấu hình app và gắn Bearer token vào request.</td></tr>
+        <tr><td>Bảng CSDL</td><td><code>user</code>, <code>otp_token</code>, <code>refresh_token</code>, <code>password_reset_token</code></td><td>Lưu tài khoản, OTP, refresh token và dữ liệu đặt lại mật khẩu.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>4.6. Hướng dẫn và lưu ý cài đặt, triển khai</h3>
+    <ul>
+      <li>Backend phải hoạt động trước khi kiểm thử luồng đăng nhập, đăng ký, hồ sơ và cài đặt.</li>
+      <li>Cần cấu hình SMTP hợp lệ để gửi OTP qua email.</li>
+      <li>Không log mật khẩu, OTP, access token, refresh token trong production.</li>
+      <li>Kiểm thử các trường hợp email chưa tồn tại, OTP sai/hết hạn, mật khẩu sai, refresh token hết hạn và mất mạng.</li>
+      <li>Cài đặt theme/map style cần được lưu và áp dụng lại sau khi mở app.</li>
+    </ul>
+  </section>
+
+  <section id="common" class="member">
+    <h2>5. Lưu ý triển khai chung</h2>
+    <div class="grid">
+      <div class="card"><h3>Android</h3><p>Build bằng Gradle, cấu hình khóa trong <code>local.properties</code>, kiểm thử trên thiết bị thật để đánh giá GPS, micro, bản đồ và pin.</p></div>
+      <div class="card"><h3>Backend</h3><p>Chạy Spring Boot với MySQL, cấu hình database, mail, JWT bằng biến môi trường; bật Swagger để kiểm thử API.</p></div>
+      <div class="card"><h3>Bảo mật</h3><p>Không commit khóa API, mật khẩu, token hoặc secret thật; không log dữ liệu nhạy cảm trong production.</p></div>
+      <div class="card"><h3>Kiểm thử</h3><p>Cần kiểm thử mất mạng, GPS yếu, quyền bị từ chối, API lỗi, dữ liệu rỗng và các luồng đăng nhập, tìm kiếm, dẫn đường.</p></div>
+    </div>
+    <p class="note">Khi triển khai production, nên dùng HTTPS, cấu hình CORS chặt chẽ, tách biến môi trường theo từng môi trường và bổ sung unit test cho ViewModel, Repository, Service backend và các hàm tính toán route/tracking.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

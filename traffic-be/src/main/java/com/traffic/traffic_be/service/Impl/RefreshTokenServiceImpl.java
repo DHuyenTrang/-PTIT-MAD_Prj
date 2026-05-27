@@ -16,6 +16,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+/** Mo ta vai tro cua RefreshTokenServiceImpl trong module hien tai. */
 public class RefreshTokenServiceImpl implements RefreshTokenService {
 
     private final RefreshTokenRepository refreshTokenRepository;
@@ -26,6 +27,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham createRefreshToken. */
     public String createRefreshToken(String email) {
         String token = UUID.randomUUID().toString();
         RefreshToken refreshToken = RefreshToken.builder()
@@ -39,6 +41,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham refreshAccessToken. */
     public RefreshTokenResponse refreshAccessToken(String refreshToken) {
         RefreshToken stored = refreshTokenRepository.findByTokenAndRevokedFalse(refreshToken)
                 .orElseThrow(() -> new RuntimeException("Refresh token không hợp lệ hoặc đã hết hạn!"));
@@ -66,6 +69,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham revokeAllTokensByEmail. */
     public void revokeAllTokensByEmail(String email) {
         refreshTokenRepository.revokeAllByEmail(email);
     }

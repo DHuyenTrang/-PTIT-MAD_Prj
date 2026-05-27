@@ -1,5 +1,6 @@
 package com.n3t.mobile.data.model.license_plate
 
+/** Mo ta vai tro cua MovingHistory trong module hien tai. */
 data class MovingHistory(
     val time: String,
     val date: String,

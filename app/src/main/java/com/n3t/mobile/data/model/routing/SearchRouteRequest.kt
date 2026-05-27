@@ -2,6 +2,7 @@ package com.n3t.mobile.data.model.routing
 
 import com.google.gson.annotations.SerializedName
 
+/** Mo ta vai tro cua SearchRouteRequest trong module hien tai. */
 data class SearchRouteRequest(
     @SerializedName("avoid_motorway") val avoidMotorway: Boolean,
     @SerializedName("avoid_tolls") val avoidTolls: Boolean,

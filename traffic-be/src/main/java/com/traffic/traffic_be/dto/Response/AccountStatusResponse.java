@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data
 @Builder
+/** Mo ta vai tro cua AccountStatusResponse trong module hien tai. */
 public class AccountStatusResponse {
     @JsonProperty("has_password")
     private boolean hasPassword;

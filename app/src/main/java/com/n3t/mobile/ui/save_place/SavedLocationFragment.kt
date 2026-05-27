@@ -23,6 +23,7 @@ import com.n3t.mobile.view_model.save_place.SavePlaceViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
+/** Mo ta vai tro cua SavedLocationFragment trong module hien tai. */
 class SavedLocationFragment : Fragment() {
 
     private var _binding: FragmentSavedLocationBinding? = null
@@ -33,6 +34,7 @@ class SavedLocationFragment : Fragment() {
 
     private var isEditMode = false
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -41,12 +43,14 @@ class SavedLocationFragment : Fragment() {
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupViews()
         observeViewModel()
     }
 
+    /** Xu ly nghiep vu cua ham setupViews. */
     private fun setupViews() {
         adapter = SavedLocationAdapter(
             onItemClick = { handleItemClick(it) }
@@ -79,6 +83,7 @@ class SavedLocationFragment : Fragment() {
         initStaticItems()
     }
 
+    /** Xu ly nghiep vu cua ham initStaticItems. */
     private fun initStaticItems() {
         binding.tbEditHome.setOnClickListener {
             handleItemClick(viewModel.uiState.value.homePlace)
@@ -95,6 +100,7 @@ class SavedLocationFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham toggleEditMode. */
     private fun toggleEditMode(enable: Boolean) {
         isEditMode = enable
         binding.ivEdit.isVisible = !enable
@@ -102,6 +108,7 @@ class SavedLocationFragment : Fragment() {
         adapter.isEditMode = enable
     }
 
+    /** Xu ly nghiep vu cua ham handleItemClick. */
     private fun handleItemClick(place: PlaceDetailUiModel?, category: String? = null) {
         if (isEditMode) {
             if (place != null) {
@@ -118,6 +125,7 @@ class SavedLocationFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham navigateToRouting. */
     private fun navigateToRouting(destination: PlaceDetailUiModel) {
         val permissionHelper = LocationPermissionHelper(requireContext())
         if (permissionHelper.isLocationPermissionGranted()) {
@@ -142,6 +150,7 @@ class SavedLocationFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham showEditBottomSheet. */
     private fun showEditBottomSheet(place: PlaceDetailUiModel) {
         val bottomSheet = SavedLocationEditBottomSheet(
             place = place,
@@ -156,6 +165,7 @@ class SavedLocationFragment : Fragment() {
         bottomSheet.show(childFragmentManager, SavedLocationEditBottomSheet.TAG)
     }
 
+    /** Xu ly nghiep vu cua ham observeViewModel. */
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -168,23 +178,27 @@ class SavedLocationFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham renderHome. */
     private fun renderHome(place: PlaceDetailUiModel?) {
         binding.tvHomeName.text = place?.formattedAddress ?: getString(R.string.set_up_place)
         val colorObj = if (place != null) R.color.onSurfaceVariant else R.color.primary
         binding.tvHomeName.setTextColor(resources.getColor(colorObj, requireContext().theme))
     }
 
+    /** Xu ly nghiep vu cua ham renderOffice. */
     private fun renderOffice(place: PlaceDetailUiModel?) {
         binding.tvWorkPlaceName.text = place?.formattedAddress ?: getString(R.string.set_up_place)
         val colorObj = if (place != null) R.color.onSurfaceVariant else R.color.primary
         binding.tvWorkPlaceName.setTextColor(resources.getColor(colorObj, requireContext().theme))
     }
 
+    /** Xu ly nghiep vu cua ham renderFavorites. */
     private fun renderFavorites(places: List<PlaceDetailUiModel>) {
         adapter.submitList(places)
         binding.rycSaveLocation.isVisible = places.isNotEmpty()
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

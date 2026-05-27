@@ -20,11 +20,13 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 
+/** Mo ta vai tro cua TrackingRepositoryImpl trong module hien tai. */
 class TrackingRepositoryImpl(
     private val remoteDataSource: N3TApiService,
     private val goongApiService: GoongApiService,
     private val networkService: NetworkService,
 ) : TrackingRepository {
+    /** Xu ly nghiep vu cua ham trackingMovement. */
     override suspend fun trackingMovement(body: RequestTrackingMovementModel): Either<Failure, JsonElement?> = withContext(
         Dispatchers.IO) {
         HandleApiResponse.whenInternetError(networkService)?.let {
@@ -56,6 +58,7 @@ class TrackingRepositoryImpl(
         }
     }
 
+    /** Xu ly nghiep vu cua ham trackingMovementV2. */
     override suspend fun trackingMovementV2(body: RequestTrackingMovementModelV2): Either<Failure, JsonElement?> = withContext(
         Dispatchers.IO) {
         HandleApiResponse.whenInternetError(networkService)?.let {
@@ -87,6 +90,7 @@ class TrackingRepositoryImpl(
         }
     }
 
+    /** Xu ly nghiep vu cua ham trackingHistory. */
     override suspend fun trackingHistory(
         beginTime: Long,
         endTime: Long,
@@ -120,6 +124,7 @@ class TrackingRepositoryImpl(
         }
     }
 
+    /** Xu ly nghiep vu cua ham trackingReverseMultipleLocation. */
     override suspend fun trackingReverseMultipleLocation(points: List<Map<String, Double>>): Either<Failure, List<TrackingHistoryLocationName>> = withContext(
         Dispatchers.IO) {
         HandleApiResponse.whenInternetError(networkService)?.let {

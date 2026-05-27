@@ -12,7 +12,9 @@ import com.n3t.mobile.utils.RouteFormatUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Mo ta vai tro cua RoutingRepository trong module hien tai. */
 interface RoutingRepository {
+    /** Xu ly nghiep vu cua ham computeRoutes. */
     suspend fun computeRoutes(
         origin: CoordinateModel,
         destination: CoordinateModel,
@@ -21,11 +23,13 @@ interface RoutingRepository {
     ): Either<Failure, List<RouteOptionUiModel>>
 }
 
+/** Mo ta vai tro cua RoutingRepositoryImpl trong module hien tai. */
 class RoutingRepositoryImpl(
     private val goongApiService: GoongApiService,
     private val networkService: NetworkService,
 ) : RoutingRepository {
 
+    /** Xu ly nghiep vu cua ham computeRoutes. */
     override suspend fun computeRoutes(
         origin: CoordinateModel,
         destination: CoordinateModel,

@@ -4,6 +4,7 @@ import android.graphics.Rect
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 
+/** Mo ta vai tro cua GofaRVHorizontalItemDecoration trong module hien tai. */
 class GofaRVHorizontalItemDecoration(
     private val space: Int = 0,
     private val margin: Int = 0,
@@ -12,6 +13,7 @@ class GofaRVHorizontalItemDecoration(
     private val ignoreMarginStart: Boolean = false,
     private val ignoreMarginEnd: Boolean = false,
 ) : RecyclerView.ItemDecoration() {
+    /** Xu ly nghiep vu cua ham getItemOffsets. */
     override fun getItemOffsets(
         outRect: Rect,
         view: View,

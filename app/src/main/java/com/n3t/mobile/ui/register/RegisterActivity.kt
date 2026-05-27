@@ -14,12 +14,14 @@ import com.n3t.mobile.view_model.authen.register.RegisterViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+/** Mo ta vai tro cua RegisterActivity trong module hien tai. */
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
     private val viewModel: RegisterViewModel by viewModel()
 
     private var email: String = ""
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
@@ -36,6 +38,7 @@ class RegisterActivity : AppCompatActivity() {
         observeViewModel()
     }
 
+    /** Xu ly nghiep vu cua ham setupListeners. */
     private fun setupListeners() {
         binding.btnRegister.setOnClickListener {
             val password = binding.etCurrentPassword.text.toString().trim()
@@ -65,6 +68,7 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham observeViewModel. */
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

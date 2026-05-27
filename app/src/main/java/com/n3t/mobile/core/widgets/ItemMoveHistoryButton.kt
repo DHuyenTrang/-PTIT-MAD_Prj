@@ -8,6 +8,7 @@ import androidx.core.content.res.ResourcesCompat
 import com.n3t.mobile.R
 import com.n3t.mobile.databinding.ItemMoveHistoryButtonBinding
 
+/** Mo ta vai tro cua ItemMoveHistoryButton trong module hien tai. */
 class ItemMoveHistoryButton(
     context : Context,
     attrs : AttributeSet? = null,
@@ -30,6 +31,7 @@ class ItemMoveHistoryButton(
         }
     }
 
+    /** Xu ly nghiep vu cua ham setupUI. */
     private fun setupUI(title: String) {
         when (itemType) {
             0 -> {
@@ -66,6 +68,7 @@ class ItemMoveHistoryButton(
         }
     }
 
+    /** Xu ly nghiep vu cua ham setTitle. */
     fun setTitle(title: String) {
         setupUI(title)
     }

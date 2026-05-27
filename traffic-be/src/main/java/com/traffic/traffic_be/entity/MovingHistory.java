@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+/** Mo ta vai tro cua MovingHistory trong module hien tai. */
 public class MovingHistory {
 
     @Id

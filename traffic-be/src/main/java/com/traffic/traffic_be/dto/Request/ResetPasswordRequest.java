@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
+/** Mo ta vai tro cua ResetPasswordRequest trong module hien tai. */
 public class ResetPasswordRequest {
 
     @NotBlank(message = "Email không được để trống")

@@ -4,11 +4,13 @@ import android.app.Activity
 import android.app.AlertDialog
 import com.n3t.mobile.R
 
+/** Mo ta vai tro cua GofaLoadingDialog trong module hien tai. */
 class GofaLoadingDialog(
     private val activity: Activity
 ) {
     private var dialog: AlertDialog? = null
 
+    /** Xu ly nghiep vu cua ham show. */
     fun show() {
         val builder = AlertDialog.Builder(activity, R.style.Gofa_Dialog)
 
@@ -22,6 +24,7 @@ class GofaLoadingDialog(
         dialog?.show()
     }
 
+    /** Xu ly nghiep vu cua ham hide. */
     fun hide() {
         dialog?.dismiss()
     }

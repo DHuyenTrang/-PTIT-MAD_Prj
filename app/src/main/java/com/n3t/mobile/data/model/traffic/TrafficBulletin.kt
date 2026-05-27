@@ -2,6 +2,7 @@ package com.n3t.mobile.data.model.traffic
 
 import com.google.gson.annotations.SerializedName
 
+/** Mo ta vai tro cua TrafficBulletin trong module hien tai. */
 data class TrafficBulletin(
     @SerializedName("id") val id: Int?,
     @SerializedName("lat") val lat: Double?,

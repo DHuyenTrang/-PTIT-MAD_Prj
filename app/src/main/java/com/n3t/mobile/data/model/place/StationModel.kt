@@ -2,6 +2,7 @@ package com.n3t.mobile.data.model.place
 
 import com.n3t.mobile.data.model.bot.OpenAIMessage
 import com.google.gson.annotations.SerializedName
+/** Mo ta vai tro cua StationModel trong module hien tai. */
 data class StationModel (
     @SerializedName("id") val id : Int?,
     @SerializedName("display_name") val displayName : String?,
@@ -15,6 +16,7 @@ data class StationModel (
     @SerializedName("extend_data") val extendData: ExtendData?
 
 )
+/** Mo ta vai tro cua ExtendData trong module hien tai. */
 data class ExtendData(
     @SerializedName("others")
     val others: List<List<String>>,
@@ -22,12 +24,14 @@ data class ExtendData(
     val capacityType: Int?
 )
 
+/** Mo ta vai tro cua StationProvider trong module hien tai. */
 enum class StationProvider(val rawValue: String) {
     CHARGE("charge_station"),
     FUEL("fuel_station"),
     NONE("");
 
-    // Hàm tr? v? raw string
+    // Hï¿½m tr? v? raw string
+    /** Xu ly nghiep vu cua ham getProvider. */
     fun getProvider(): String {
         return rawValue
     }

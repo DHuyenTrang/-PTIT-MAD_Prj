@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment
 import com.n3t.mobile.R
 import com.n3t.mobile.ui.dashboard.DashboardActivity
 
+/** Mo ta vai tro cua LocationPermissionFragment trong module hien tai. */
 class LocationPermissionFragment : Fragment() {
 
     private val requestPermissionLauncher =
@@ -28,6 +29,7 @@ class LocationPermissionFragment : Fragment() {
             }
         }
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -35,6 +37,7 @@ class LocationPermissionFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_location_permission, container, false)
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         
@@ -43,6 +46,7 @@ class LocationPermissionFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham checkAndRequestPermissions. */
     private fun checkAndRequestPermissions() {
         val fineLocationPermission = ContextCompat.checkSelfPermission(
             requireContext(), Manifest.permission.ACCESS_FINE_LOCATION

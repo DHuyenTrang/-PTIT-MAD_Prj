@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+/** Mo ta vai tro cua TrackingHistoryInformation trong module hien tai. */
 public class TrackingHistoryInformation {
     private Double lat;
     private Double lon;

@@ -13,12 +13,14 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
+/** Mo ta vai tro cua UserServiceImpl trong module hien tai. */
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder; // Thêm cái này để xử lý mật khẩu
 
     @Override
+    /** Xu ly nghiep vu cua ham getMyProfile. */
     public UserResponse getMyProfile() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)
@@ -34,6 +36,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham updateMyProfile. */
     public UserResponse updateMyProfile(UpdateProfileRequest request) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
 
@@ -50,6 +53,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham changePassword. */
     public void changePassword(ChangePasswordRequest request) {
         // 1. Lấy thông tin user hiện tại
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -67,6 +71,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham deleteMyAccount. */
     public void deleteMyAccount() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)

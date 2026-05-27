@@ -18,6 +18,7 @@ import com.mapbox.maps.extension.style.sources.generated.geoJsonSource
 import com.mapbox.maps.extension.style.sources.getSourceAs
 import com.mapbox.maps.extension.style.layers.getLayerAs
 
+/** Mo ta vai tro cua DrawLineUtils trong module hien tai. */
 class DrawLineUtils(private val mapboxMap: MapboxMap) {
     companion object {
         const val SOURCE_ROUTE_ID = "source-route"
@@ -30,6 +31,7 @@ class DrawLineUtils(private val mapboxMap: MapboxMap) {
         private val borderAlternativeRouteColor = Color.parseColor("#5C5F5F")
     }
 
+    /** Xu ly nghiep vu cua ham ensureLayersExist. */
     private fun ensureLayersExist() {
         val style = mapboxMap.style ?: return
 
@@ -102,11 +104,13 @@ class DrawLineUtils(private val mapboxMap: MapboxMap) {
         }
     }
 
+    /** Mo ta vai tro cua RouteLineData trong module hien tai. */
     data class RouteLineData(
         val points: List<Point>,
         val isAlternative: Boolean
     )
 
+    /** Xu ly nghiep vu cua ham updateRoutes. */
     fun updateRoutes(routes: List<RouteLineData>) {
         val style = mapboxMap.style ?: return
         ensureLayersExist()
@@ -122,10 +126,12 @@ class DrawLineUtils(private val mapboxMap: MapboxMap) {
         }
     }
 
+    /** Xu ly nghiep vu cua ham updateRoute. */
     fun updateRoute(points: List<Point>, isAlternative: Boolean = false) {
         updateRoutes(listOf(RouteLineData(points, isAlternative)))
     }
 
+    /** Xu ly nghiep vu cua ham clearRoutes. */
     fun clearRoutes() {
         val style = mapboxMap.style ?: return
         val source = style.getSourceAs<GeoJsonSource>(SOURCE_ROUTE_ID)

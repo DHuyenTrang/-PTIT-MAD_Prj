@@ -15,6 +15,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
+/** Mo ta vai tro cua MovingHistoryDetailViewModel trong module hien tai. */
 class MovingHistoryDetailViewModel : ViewModel() {
     private val playerTimer = Handler(Looper.getMainLooper())
     private var playerTask: Runnable? = null
@@ -33,6 +34,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
 
     private var speed = MutableStateFlow(1)
     val speedValue: StateFlow<Int> = speed.asStateFlow()
+    /** Xu ly nghiep vu cua ham setSpeed. */
     fun setSpeed(speed: Int) {
         this.speed.value = speed
     }
@@ -67,6 +69,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
     private var _overSpeed = MutableStateFlow(0)
     val overSpeed: StateFlow<Int> = _overSpeed.asStateFlow()
 
+    /** Xu ly nghiep vu cua ham setHistoryInformation. */
     fun setHistoryInformation(tripInformation: ArrayList<TrackingHistoryInformation>) {
         try {
             Log.d("MovingHistory", "setHistoryInformation requested with size: ${tripInformation.size}")
@@ -105,6 +108,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham togglePlay. */
     fun togglePlay(playing: Boolean? = null) {
         val waypoint = _waypoint.value ?: return
         val destination = _destination.value ?: return
@@ -132,12 +136,14 @@ class MovingHistoryDetailViewModel : ViewModel() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham stopTimer. */
     fun stopTimer() {
         playerTask?.let {
             playerTimer.removeCallbacks(it)
         }
     }
 
+    /** Xu ly nghiep vu cua ham resetProgress. */
     private fun resetProgress(waypoint: TrackingHistoryInformation) {
         _currentTimePlay = waypoint.timestamp
         _progressValue.value = 0f
@@ -148,6 +154,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onProgressChanged. */
     fun onProgressChanged(progress: Float) {
         val waypoint = _waypoint.value ?: return
         val destination = _destination.value ?: return
@@ -173,12 +180,14 @@ class MovingHistoryDetailViewModel : ViewModel() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham startTimer. */
     private fun startTimer(
         waypoint: TrackingHistoryInformation,
         destination: TrackingHistoryInformation,
         tripInformation: ArrayList<TrackingHistoryInformation>
     ) {
         playerTask = object : Runnable {
+            /** Xu ly nghiep vu cua ham run. */
             override fun run() {
                 val time = (_currentTimePlay ?: waypoint.timestamp)
 
@@ -217,6 +226,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         playerTimer.postDelayed(playerTask!!, 0)
     }
 
+    /** Xu ly nghiep vu cua ham getTrackingHistoryFromTime. */
     private fun getTrackingHistoryFromTime(
         currentTime: Long,
         tripInformation: ArrayList<TrackingHistoryInformation>
@@ -233,6 +243,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         return trackingHistories
     }
 
+    /** Xu ly nghiep vu cua ham getTrackingHistoryStep. */
     private fun getTrackingHistoryStep(
         currentTime: Long,
         tripInformation: ArrayList<TrackingHistoryInformation>
@@ -258,6 +269,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham getTimeString. */
     private fun getTimeString(
         waypoint: TrackingHistoryInformation,
         destination: TrackingHistoryInformation
@@ -268,6 +280,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         return "$startTime - $endTime"
     }
 
+    /** Xu ly nghiep vu cua ham getDuration. */
     private fun getDuration(
         waypoint: TrackingHistoryInformation,
         destination: TrackingHistoryInformation
@@ -282,6 +295,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham getDistance. */
     private fun getDistance(tripInformation: ArrayList<TrackingHistoryInformation>): String {
         var distance = 0.0
         for (i in 1 until tripInformation.size) {
@@ -295,6 +309,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham getSpeedAverage. */
     private fun getSpeedAverage(tripInformation: ArrayList<TrackingHistoryInformation>): Int {
         var totalSpeed = 0.0
         tripInformation.forEach {
@@ -309,6 +324,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham getNumberOverSpeedLimit. */
     private fun getNumberOverSpeedLimit(tripInformation: ArrayList<TrackingHistoryInformation>): Int {
         var count = 0
         var countOverSpeed = 0

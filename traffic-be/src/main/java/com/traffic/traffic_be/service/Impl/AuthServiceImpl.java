@@ -17,6 +17,7 @@ import java.time.ZoneOffset;
 
 @Service
 @RequiredArgsConstructor
+/** Mo ta vai tro cua AuthServiceImpl trong module hien tai. */
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
@@ -26,6 +27,7 @@ public class AuthServiceImpl implements AuthService {
     private final RefreshTokenService refreshTokenService;
 
     @Override
+    /** Xu ly nghiep vu cua ham sendLoginOtp. */
     public void sendLoginOtp(String email) {
         userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Email không tồn tại trong hệ thống!"));
@@ -33,6 +35,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham loginWithPassword. */
     public AuthDataResponse loginWithPassword(LoginWithPasswordRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("Sai email hoặc mật khẩu!"));
@@ -49,6 +52,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham verifyOtp. */
     public AuthDataResponse verifyOtp(VerifyOtpRequest request) {
         String email = request.getEmail();
         String otp = request.getOtpCode();
@@ -88,6 +92,7 @@ public class AuthServiceImpl implements AuthService {
         }
     }
 
+    /** Xu ly nghiep vu cua ham determinePurposeForExistingUser. */
     private OtpPurpose determinePurposeForExistingUser(String email, String otp) {
         for (OtpPurpose p : OtpPurpose.values()) {
             if (otpService.verifyOtp(email, otp, p)) return p;
@@ -96,6 +101,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham sendOrResendOtp. */
     public void sendOrResendOtp(String email) {
         boolean exists = userRepository.existsByEmail(email);
         OtpPurpose purpose = exists ? OtpPurpose.LOGIN : OtpPurpose.REGISTER;
@@ -103,6 +109,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham forgotPassword. */
     public void forgotPassword(String email) {
         userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Email không tồn tại trong hệ thống!"));
@@ -111,6 +118,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham updatePassword. */
     public void updatePassword(UpdatePasswordRequest request, String currentUserEmail) {
         if (request.getOtpCode() != null && request.getEmail() != null) {
             String email = request.getEmail();
@@ -137,6 +145,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham getAccountStatus. */
     public AccountStatusResponse getAccountStatus(String email) {
         return userRepository.findByEmail(email)
                 .map(user -> AccountStatusResponse.builder()
@@ -150,6 +159,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham getInformation. */
     public UserResponse getInformation() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)
@@ -165,10 +175,12 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham logout. */
     public void logout(String email) {
         refreshTokenService.revokeAllTokensByEmail(email);
     }
 
+    /** Xu ly nghiep vu cua ham buildAuthData. */
     private AuthDataResponse buildAuthData(User user) {
         String accessToken = jwtUtils.generateToken(user.getEmail());
         String refreshToken = refreshTokenService.createRefreshToken(user.getEmail());

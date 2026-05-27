@@ -12,6 +12,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
+/** Xu ly nghiep vu cua ham providesN3TApiService. */
 fun providesN3TApiService(
     factory: Gson,
     client: OkHttpClient,
@@ -24,6 +25,7 @@ fun providesN3TApiService(
         .create(N3TApiService::class.java)
 }
 
+/** Xu ly nghiep vu cua ham providesBuildApiServiceHttpClient. */
 fun providesBuildApiServiceHttpClient(
     authenInterceptor: AuthenInterceptor,
     loggerInterceptor: LoggerInterceptor,
@@ -38,6 +40,7 @@ fun providesBuildApiServiceHttpClient(
     return builder.build()
 }
 
+/** Xu ly nghiep vu cua ham providesBuildGoogleHttpClient. */
 fun providesBuildGoogleHttpClient(
     googleAndroidAppHeaderInterceptor: GoogleAndroidAppHeaderInterceptor,
     loggerInterceptor: LoggerInterceptor,
@@ -52,6 +55,7 @@ fun providesBuildGoogleHttpClient(
         .build()
 }
 
+/** Xu ly nghiep vu cua ham providesGoongRetrofit. */
 fun providesGoongRetrofit(
     factory: Gson,
     client: OkHttpClient,
@@ -63,10 +67,12 @@ fun providesGoongRetrofit(
         .build()
 }
 
+/** Xu ly nghiep vu cua ham providesGoongApiService. */
 fun providesGoongApiService(retrofit: Retrofit): GoongApiService {
     return retrofit.create(GoongApiService::class.java)
 }
 
+/** Xu ly nghiep vu cua ham providesStationApiService. */
 fun providesStationApiService(
     factory: Gson,
     client: OkHttpClient,

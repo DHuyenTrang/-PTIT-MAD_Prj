@@ -1,5 +1,6 @@
 package com.n3t.mobile.data.model.api_util
 
+/** Mo ta vai tro cua Failure trong module hien tai. */
 data class Failure(
     val errorType: ErrorType? = null,
     // error message

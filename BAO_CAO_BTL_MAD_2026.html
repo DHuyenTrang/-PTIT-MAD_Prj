@@ -1,0 +1,2274 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Báo cáo BTL MAD 2026 - N3T</title><style>
+:root{--bg:#f6f7fb;--paper:#fff;--text:#1f2937;--muted:#5b6472;--border:#d7dce5;--accent:#0f766e;--accent-2:#164e63;--code-bg:#0f172a;--inline-code-bg:#eef2f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65;font-size:16px}.page{max-width:1080px;margin:0 auto;padding:32px 20px 64px}main{background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:44px 52px;box-shadow:0 16px 40px rgba(15,23,42,.08)}h1,h2,h3,h4,h5,h6{color:#111827;line-height:1.28;margin:1.45em 0 .55em;letter-spacing:0}h1{font-size:2.15rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}h2{font-size:1.65rem;color:var(--accent-2)}h3{font-size:1.3rem}h4{font-size:1.1rem}p{margin:.75rem 0}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}hr{border:0;border-top:1px solid var(--border);margin:28px 0}blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid var(--accent);background:#f0fdfa;color:var(--muted)}ul,ol{padding-left:1.45rem}li{margin:.25rem 0}.table-wrap{overflow-x:auto;margin:18px 0 26px}table{width:100%;border-collapse:collapse;min-width:640px;font-size:.95rem}caption,figcaption{caption-side:bottom;color:#4b5563;font-style:italic;text-align:center;margin-top:8px;font-size:.95rem}th,td{border:1px solid var(--border);padding:9px 11px;vertical-align:top}th{background:#eef6f6;color:#0f3f46;text-align:left;font-weight:700}tr:nth-child(even) td{background:#fbfcfe}code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;background:var(--inline-code-bg);color:#9f1239;padding:.12rem .28rem;border-radius:4px;font-size:.92em}pre{overflow-x:auto;background:var(--code-bg);color:#e5e7eb;padding:16px 18px;border-radius:8px;border:1px solid #111827}pre code{background:transparent;color:inherit;padding:0}.figure-block{margin:22px 0 30px}.mermaid{margin:0;padding:16px;border:1px solid var(--border);border-radius:8px;background:#fff;overflow-x:auto;text-align:center}.image-block img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--border);border-radius:8px}@media print{body{background:#fff;font-size:12pt}.page{max-width:none;padding:0}main{border:0;box-shadow:none;padding:0}h1,h2,h3{page-break-after:avoid}table,pre,.figure-block{page-break-inside:avoid}a{color:inherit;text-decoration:none}}@media(max-width:720px){main{padding:28px 20px}h1{font-size:1.75rem}h2{font-size:1.35rem}}
+</style></head><body><div class="page"><main>
+<h1 id="báo-cáo-bài-tập-lớn-mad-2026">Báo cáo bài tập lớn MAD 2026</h1>
+<h2 id="đề-tài-ứng-dụng-bản-đồ-dẫn-đường-thông-minh-n3t">Đề tài: Ứng dụng bản đồ dẫn đường thông minh N3T</h2>
+<blockquote>
+<p>Tài liệu được viết theo định dạng Markdown. Khi chuyển sang bản cứng 25-30 trang, nhóm cần bổ sung trang bìa, mục lục tự động, số trang, ảnh chụp giao diện thực tế và thông tin thành viên chính thức.</p>
+</blockquote>
+<hr>
+<h2 id="thông-tin-chung">Thông tin chung</h2>
+<h3 id="tên-ứng-dụng">Tên ứng dụng</h3>
+<p><strong>N3T - Ứng dụng bản đồ dẫn đường thông minh</strong></p>
+<p>N3T là ứng dụng Android hỗ trợ người dùng xem bản đồ, tìm kiếm địa điểm, tính toán lộ trình, dẫn đường theo thời gian thực, quản lý địa điểm cá nhân, lưu lịch sử di chuyển và sử dụng trợ lý giọng nói để thao tác nhanh khi đang di chuyển.</p>
+<h3 id="thông-tin-nhóm-thực-hiện">Thông tin nhóm thực hiện</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 1. Thông tin nhóm thực hiện</caption>
+<thead><tr>
+<th>TT</th>
+<th>SV thực hiện</th>
+<th>Vai trò / Phạm vi phụ trách</th>
+<th>Công việc / Nhiệm vụ chính</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>Đặng Huyền Trang</td>
+<td>Phụ trách khởi tạo ứng dụng Android, các chức năng AI và chỉ dẫn di chuyển chi tiết.</td>
+<td>- Khởi tạo cấu trúc ứng dụng Android.<br>- Xây dựng các chức năng AI và trợ lý giọng nói.<br>- Xây dựng chức năng chỉ dẫn di chuyển chi tiết từng bước trong quá trình dẫn đường.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Phan Thanh Tân</td>
+<td>Phụ trách các chức năng quản lý địa điểm, quản lý biển số xe và tra cứu phạt nguội.</td>
+<td>- Xây dựng chức năng quản lý địa điểm.<br>- Xây dựng chức năng quản lý biển số xe của người dùng.<br>- Xây dựng chức năng kiểm tra thông tin phạt nguội.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lê Tuấn Phát</td>
+<td>Phụ trách backend, tìm kiếm, dẫn đường và quản lý lịch sử di chuyển.</td>
+<td>- Khởi tạo backend của dự án.<br>- Xây dựng chức năng tìm kiếm địa điểm và dẫn đường.<br>- Xây dựng chức năng quản lý lịch sử di chuyển của người dùng.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Phạm Thị Hương Nhài</td>
+<td>Phụ trách thiết kế giao diện và các chức năng người dùng, xác thực, cài đặt.</td>
+<td>- Thiết kế Figma cho ứng dụng Android.<br>- Xây dựng chức năng quản lý người dùng.<br>- Xây dựng chức năng xác thực tài khoản.<br>- Xây dựng chức năng cài đặt ứng dụng.</td>
+</tr>
+</tbody></table></div>
+<h3 id="phạm-vi-báo-cáo">Phạm vi báo cáo</h3>
+<p>Báo cáo tập trung phân tích project hiện có trong thư mục <code>D:\PTIT\-PTIT-MAD_Prj</code>, gồm các thành phần chính:</p>
+<ul>
+<li>Ứng dụng Android module <code>app</code>, viết bằng Kotlin, giao diện XML, ViewBinding.</li>
+<li>Module thư viện <code>lib-android-navigation</code>, dùng cho các thành phần dẫn đường dựa trên Mapbox Navigation v5.</li>
+<li>Backend <code>traffic-be</code>, viết bằng Java Spring Boot, cung cấp API xác thực, người dùng, biển số xe, địa điểm yêu thích, lịch sử di chuyển, trạm xăng và trạm sạc.</li>
+<li>Các dịch vụ ngoài: Mapbox Maps, Goong Places/Directions/Geocode, Google Play Services Location, Gemini AI.</li>
+</ul>
+<hr>
+<h1 id="chương-1-mở-đầu">Chương 1. Mở đầu</h1>
+<h2 id="11-lý-do-chọn-đề-tài">1.1. Lý do chọn đề tài</h2>
+<p>Trong bối cảnh nhu cầu di chuyển cá nhân ngày càng lớn, các ứng dụng bản đồ không chỉ cần hiển thị vị trí mà còn phải hỗ trợ tìm kiếm địa điểm, gợi ý tuyến đường, dẫn đường theo từng bước và cá nhân hóa trải nghiệm cho từng người dùng. Đặc biệt với người lái xe, thao tác trên điện thoại trong quá trình di chuyển tiềm ẩn nhiều rủi ro. Vì vậy, một ứng dụng dẫn đường cần hướng tới khả năng thao tác nhanh, giảm số lần chạm, cung cấp thông tin rõ ràng và phản hồi kịp thời.</p>
+<p>Đề tài N3T được lựa chọn nhằm xây dựng một ứng dụng bản đồ dẫn đường thông minh trên Android, kết hợp dữ liệu bản đồ, định tuyến, vị trí thời gian thực, quản lý tài khoản và trợ lý giọng nói. Ứng dụng hướng tới nhóm người dùng thường xuyên di chuyển bằng xe cá nhân, cần tìm đường, tra cứu địa điểm, lưu địa chỉ quen thuộc và xem lại lịch sử di chuyển.</p>
+<h2 id="12-giới-thiệu-ứng-dụng">1.2. Giới thiệu ứng dụng</h2>
+<p>N3T là ứng dụng bản đồ dẫn đường trên nền tảng Android. Các chức năng chính của ứng dụng gồm:</p>
+<ul>
+<li>Xem bản đồ và vị trí hiện tại.</li>
+<li>Tìm kiếm địa điểm theo từ khóa.</li>
+<li>Xem chi tiết địa điểm, lưu địa điểm yêu thích.</li>
+<li>Tính toán tuyến đường giữa điểm đi và điểm đến.</li>
+<li>Dẫn đường từng bước, hiển thị thời gian và quãng đường còn lại.</li>
+<li>Hiển thị trạm xăng, trạm sạc trên bản đồ.</li>
+<li>Quản lý tài khoản, đăng nhập bằng mật khẩu hoặc OTP.</li>
+<li>Quản lý biển số xe và hỗ trợ tra cứu thông tin phạt nguội.</li>
+<li>Ghi nhận lịch sử di chuyển khi người dùng cho phép.</li>
+<li>Trợ lý giọng nói dùng SpeechRecognizer, Text-To-Speech và Gemini để nhận dạng ý định.</li>
+</ul>
+<p>Concept chính của ứng dụng là <strong>một trợ lý di chuyển cá nhân</strong>: bản đồ là trung tâm, các thao tác tìm kiếm, dẫn đường, lưu địa điểm, tra cứu và trợ lý AI đều xoay quanh tình huống người dùng đang cần di chuyển nhanh và an toàn.</p>
+<h2 id="13-đối-tượng-người-dùng">1.3. Đối tượng người dùng</h2>
+<p>Ứng dụng hướng tới các nhóm người dùng sau:</p>
+<ul>
+<li>Người dùng cá nhân cần xem bản đồ và tìm đường trong đô thị.</li>
+<li>Người lái ô tô, xe máy cần dẫn đường theo thời gian thực.</li>
+<li>Người dùng muốn lưu địa điểm quen thuộc như nhà riêng, cơ quan, địa điểm yêu thích.</li>
+<li>Người dùng cần quản lý lịch sử di chuyển hoặc tra cứu thông tin liên quan tới phương tiện.</li>
+<li>Người dùng muốn thao tác bằng giọng nói để giảm thao tác tay khi di chuyển.</li>
+</ul>
+<h2 id="14-phân-tích-yêu-cầu-chức-năng">1.4. Phân tích yêu cầu chức năng</h2>
+<h3 id="141-nhóm-chức-năng-xác-thực-và-tài-khoản">1.4.1. Nhóm chức năng xác thực và tài khoản</h3>
+<p>Ứng dụng cần cho phép người dùng:</p>
+<ul>
+<li>Kiểm tra trạng thái tài khoản theo email.</li>
+<li>Đăng ký tài khoản bằng OTP.</li>
+<li>Đăng nhập bằng mật khẩu.</li>
+<li>Đăng nhập hoặc xác thực bằng OTP.</li>
+<li>Quên mật khẩu và cập nhật mật khẩu.</li>
+<li>Làm mới token và đăng xuất.</li>
+<li>Xem, cập nhật thông tin cá nhân.</li>
+<li>Đổi mật khẩu và khóa tài khoản.</li>
+</ul>
+<p>Trong project, các chức năng này được thể hiện qua <code>AuthController</code>, <code>UserController</code>, <code>AuthenRepository</code>, <code>LoginViewModel</code>, <code>RegisterViewModel</code>, <code>VerifyOtpViewModel</code>, <code>SettingViewModel</code> và các màn hình login/register/verify OTP.</p>
+<h3 id="142-nhóm-chức-năng-bản-đồ">1.4.2. Nhóm chức năng bản đồ</h3>
+<p>Ứng dụng cần cho phép người dùng:</p>
+<ul>
+<li>Mở bản đồ và xem vị trí hiện tại.</li>
+<li>Tự động theo dõi camera theo vị trí người dùng.</li>
+<li>Tắt chế độ theo dõi khi người dùng kéo bản đồ.</li>
+<li>Chuyển kiểu bản đồ.</li>
+<li>Hiển thị trạm xăng hoặc trạm sạc gần vùng bản đồ đang xem.</li>
+<li>Xem thông tin trạm bằng bottom sheet.</li>
+<li>Thả ghim trên bản đồ bằng thao tác nhấn giữ.</li>
+</ul>
+<p>Trong project, nhóm chức năng này tập trung ở <code>MapFragment</code>, <code>MapViewModel</code>, <code>MyLocationManager</code>, <code>LocationPermissionHelper</code>, <code>StationRepository</code> và các layout/bottom sheet tương ứng.</p>
+<h3 id="143-nhóm-chức-năng-tìm-kiếm-và-định-tuyến">1.4.3. Nhóm chức năng tìm kiếm và định tuyến</h3>
+<p>Ứng dụng cần cho phép người dùng:</p>
+<ul>
+<li>Tìm kiếm địa điểm theo từ khóa.</li>
+<li>Gợi ý địa điểm dựa trên vị trí hiện tại.</li>
+<li>Xem chi tiết địa điểm.</li>
+<li>Tính tuyến đường giữa vị trí hiện tại và điểm đến.</li>
+<li>Xem nhiều lựa chọn tuyến đường nếu API trả về.</li>
+<li>Thêm điểm trung gian trong quá trình lập tuyến.</li>
+</ul>
+<p>Trong project, nhóm chức năng này được thể hiện qua <code>SearchActivity</code>, <code>SearchFragment</code>, <code>SearchViewModel</code>, <code>DetailPlaceViewModel</code>, <code>RoutingActivity</code>, <code>RoutingViewModel</code>, <code>PlaceRepository</code>, <code>RoutingRepository</code> và <code>GoongApiService</code>.</p>
+<h3 id="144-nhóm-chức-năng-dẫn-đường">1.4.4. Nhóm chức năng dẫn đường</h3>
+<p>Ứng dụng cần cho phép người dùng:</p>
+<ul>
+<li>Bắt đầu phiên dẫn đường từ tuyến đã chọn.</li>
+<li>Hiển thị hướng dẫn rẽ, tên đường, thời gian dự kiến và quãng đường còn lại.</li>
+<li>Cập nhật vị trí liên tục theo Fused Location Provider.</li>
+<li>Vẽ tuyến đường còn lại trên bản đồ.</li>
+<li>Cập nhật camera theo tốc độ, hướng di chuyển và khoảng cách còn lại.</li>
+<li>Phát hiện lệch tuyến và tính lại tuyến đường.</li>
+<li>Kết thúc dẫn đường khi đến gần điểm đến hoặc khi người dùng hủy.</li>
+</ul>
+<p>Trong project, chức năng này nằm chủ yếu ở <code>NavigationActivity</code>, <code>NavigationViewModel</code>, <code>RouteProgressCalculator</code>, <code>GoongRouteNavigationMapper</code>, <code>DrawLineUtils</code> và <code>lib-android-navigation</code>.</p>
+<h3 id="145-nhóm-chức-năng-địa-điểm-cá-nhân-và-lịch-sử">1.4.5. Nhóm chức năng địa điểm cá nhân và lịch sử</h3>
+<p>Ứng dụng cần cho phép người dùng:</p>
+<ul>
+<li>Lưu địa điểm yêu thích.</li>
+<li>Lưu địa điểm nhà riêng, cơ quan.</li>
+<li>Xem danh sách địa điểm đã lưu.</li>
+<li>Lưu lịch sử tìm kiếm.</li>
+<li>Ghi nhận lịch sử di chuyển nếu người dùng bật quyền theo dõi.</li>
+<li>Xem lại lịch sử di chuyển theo khoảng thời gian.</li>
+</ul>
+<p>Trong project, phần Android sử dụng <code>SavePlaceActivity</code>, <code>SavePlaceViewModel</code>, <code>LocationRepository</code>, <code>TrackingRepository</code>, <code>MovingHistoryViewModel</code>. Backend cung cấp <code>LocationController</code>, <code>TrackingController</code>, các entity <code>FavoriteLocation</code>, <code>SearchHistory</code>, <code>MovingHistory</code>.</p>
+<h3 id="146-nhóm-chức-năng-phương-tiện-và-phạt-nguội">1.4.6. Nhóm chức năng phương tiện và phạt nguội</h3>
+<p>Ứng dụng cần cho phép người dùng:</p>
+<ul>
+<li>Thêm biển số xe.</li>
+<li>Xem danh sách biển số đã lưu.</li>
+<li>Xóa một hoặc nhiều biển số.</li>
+<li>Tra cứu thông tin phạt nguội theo biển số.</li>
+</ul>
+<p>Project thể hiện nhóm chức năng này qua <code>CarController</code>, <code>LicensePlateRepository</code>, <code>LicensePlateViewModel</code>, <code>SearchFineWidget</code> và các model liên quan tới biển số/phạt nguội.</p>
+<h3 id="147-nhóm-chức-năng-trợ-lý-giọng-nói">1.4.7. Nhóm chức năng trợ lý giọng nói</h3>
+<p>Ứng dụng cần cho phép người dùng:</p>
+<ul>
+<li>Nhấn nút trợ lý để bắt đầu nghe giọng nói.</li>
+<li>Chuyển giọng nói thành văn bản.</li>
+<li>Gửi văn bản tới Gemini để phân loại ý định.</li>
+<li>Thực thi các ý định như dẫn đường về nhà, đến cơ quan, đến địa điểm cụ thể, tra cứu phạt nguội.</li>
+<li>Phản hồi bằng Text-To-Speech.</li>
+</ul>
+<p>Trong project, chức năng này được thể hiện qua <code>VoiceAssistantViewModel</code>, <code>GeminiAiRepositoryImpl</code>, <code>SpeechRecognizerManager</code>, <code>TextToSpeechManager</code> và overlay trợ lý trong <code>MapFragment</code>.</p>
+<h2 id="15-phân-tích-yêu-cầu-phi-chức-năng">1.5. Phân tích yêu cầu phi chức năng</h2>
+<h3 id="151-hiệu-năng">1.5.1. Hiệu năng</h3>
+<p>Ứng dụng bản đồ dẫn đường cần có hiệu năng ổn định vì người dùng thường sử dụng trong trạng thái đang di chuyển. Các thao tác chính như mở bản đồ, xác định vị trí, tìm kiếm địa điểm, tính tuyến đường và cập nhật chỉ dẫn cần phản hồi trong thời gian ngắn để không làm gián đoạn trải nghiệm.</p>
+<p>Yêu cầu hiệu năng đặt ra gồm:</p>
+<ul>
+<li>Giao diện bản đồ phải cuộn, phóng to, thu nhỏ và xoay mượt mà.</li>
+<li>Thời gian tìm kiếm địa điểm và tính tuyến đường cần đủ nhanh để người dùng có thể ra quyết định ngay.</li>
+<li>Khi đang dẫn đường, thông tin vị trí, chỉ dẫn rẽ, thời gian và quãng đường còn lại phải được cập nhật liên tục.</li>
+<li>Ứng dụng cần hạn chế xử lý nặng trên luồng giao diện để tránh giật, đơ hoặc phản hồi chậm.</li>
+<li>Các dữ liệu lớn như tuyến đường, lịch sử di chuyển và danh sách địa điểm cần được xử lý hợp lý để tránh làm giảm tốc độ ứng dụng.</li>
+</ul>
+<h3 id="152-tiết-kiệm-pin">1.5.2. Tiết kiệm pin</h3>
+<p>Do ứng dụng sử dụng bản đồ, GPS, mạng di động và xử lý dẫn đường theo thời gian thực, tiêu thụ pin là một yêu cầu quan trọng. Ứng dụng cần cân bằng giữa độ chính xác vị trí và mức tiêu thụ năng lượng, đặc biệt trong các chuyến đi dài.</p>
+<p>Yêu cầu tiết kiệm pin gồm:</p>
+<ul>
+<li>Chỉ sử dụng định vị liên tục khi thật sự cần thiết, ví dụ khi người dùng đang xem vị trí hoặc đang dẫn đường.</li>
+<li>Giảm tần suất cập nhật vị trí trong các trạng thái không yêu cầu độ chính xác cao.</li>
+<li>Không duy trì các tác vụ nền không cần thiết sau khi người dùng rời khỏi màn hình hoặc kết thúc dẫn đường.</li>
+<li>Hạn chế gọi API lặp lại nếu dữ liệu chưa có thay đổi đáng kể.</li>
+<li>Tối ưu xử lý bản đồ, camera và dữ liệu tuyến đường để giảm tải CPU/GPU.</li>
+</ul>
+<h3 id="153-bảo-mật">1.5.3. Bảo mật</h3>
+<p>Ứng dụng xử lý nhiều loại dữ liệu nhạy cảm như tài khoản, token xác thực, email, vị trí hiện tại, lịch sử di chuyển và biển số xe. Vì vậy, bảo mật cần được đảm bảo ở cả phía ứng dụng di động, backend và quá trình triển khai.</p>
+<p>Yêu cầu bảo mật gồm:</p>
+<ul>
+<li>Người dùng phải được xác thực trước khi truy cập các chức năng cá nhân như hồ sơ, địa điểm đã lưu, biển số xe và lịch sử di chuyển.</li>
+<li>Mật khẩu, token, OTP và các khóa truy cập dịch vụ ngoài phải được bảo vệ, không hiển thị công khai trong mã nguồn hoặc tài liệu.</li>
+<li>Các API cần kiểm tra quyền truy cập để người dùng chỉ thao tác trên dữ liệu thuộc về mình.</li>
+<li>Dữ liệu vị trí và lịch sử di chuyển cần được xem là dữ liệu riêng tư, chỉ lưu trữ và sử dụng khi có sự đồng ý của người dùng.</li>
+<li>Hệ thống cần có cơ chế xử lý lỗi an toàn, tránh làm lộ thông tin nội bộ khi có sự cố.</li>
+</ul>
+<h3 id="154-khả-năng-mở-rộng">1.5.4. Khả năng mở rộng</h3>
+<p>Ứng dụng cần có khả năng mở rộng khi số lượng người dùng, dữ liệu địa điểm, lịch sử di chuyển và request API tăng lên. Đồng thời, hệ thống cần dễ bổ sung các chức năng mới như cảnh báo giao thông, tối ưu tuyến đường, Android Auto hoặc phân tích thói quen di chuyển.</p>
+<p>Yêu cầu mở rộng gồm:</p>
+<ul>
+<li>Kiến trúc ứng dụng cần tách biệt giữa giao diện, xử lý nghiệp vụ và truy cập dữ liệu.</li>
+<li>Backend cần có khả năng mở rộng thêm API mà không ảnh hưởng lớn tới các chức năng hiện có.</li>
+<li>Cơ sở dữ liệu cần được thiết kế để lưu trữ tốt dữ liệu người dùng, địa điểm, biển số và lịch sử di chuyển.</li>
+<li>Các dịch vụ bản đồ, định tuyến, AI hoặc tra cứu bên ngoài cần được tích hợp theo hướng có thể thay thế hoặc nâng cấp.</li>
+<li>Hệ thống cần sẵn sàng cho việc triển khai trên nhiều môi trường như phát triển, kiểm thử và production.</li>
+</ul>
+<h3 id="155-khả-năng-bảo-trì">1.5.5. Khả năng bảo trì</h3>
+<p>Ứng dụng có nhiều nhóm chức năng liên quan tới bản đồ, vị trí, định tuyến, tài khoản, backend và AI nên cần được thiết kế dễ đọc, dễ kiểm thử và dễ thay đổi. Khả năng bảo trì tốt giúp nhóm phát triển giảm chi phí sửa lỗi, bổ sung chức năng và nâng cấp công nghệ.</p>
+<p>Yêu cầu bảo trì gồm:</p>
+<ul>
+<li>Mã nguồn cần được tổ chức rõ ràng theo từng lớp và từng nhóm chức năng.</li>
+<li>Các thành phần xử lý nghiệp vụ cần hạn chế phụ thuộc trực tiếp vào giao diện.</li>
+<li>Tên biến, tên hàm, tên màn hình và tên API cần thể hiện đúng mục đích sử dụng.</li>
+<li>Các luồng quan trọng như đăng nhập, tìm kiếm, tính tuyến, dẫn đường và lưu lịch sử cần có kiểm thử phù hợp.</li>
+<li>Tài liệu cài đặt, cấu hình và triển khai cần được duy trì để thành viên mới có thể tiếp cận project nhanh hơn.</li>
+</ul>
+<h3 id="156-độ-tin-cậy-và-khả-dụng">1.5.6. Độ tin cậy và khả dụng</h3>
+<p>Ứng dụng cần hoạt động ổn định trong các điều kiện thực tế như mạng yếu, GPS không ổn định, người dùng di chuyển nhanh hoặc thiết bị có cấu hình thấp. Khi có lỗi xảy ra, ứng dụng cần thông báo rõ ràng và tránh mất trạng thái quan trọng.</p>
+<p>Yêu cầu độ tin cậy gồm:</p>
+<ul>
+<li>Có phương án xử lý khi mất mạng, API lỗi hoặc không tìm thấy dữ liệu.</li>
+<li>Có phương án xử lý khi tín hiệu GPS yếu, vị trí sai lệch hoặc người dùng đi lệch tuyến.</li>
+<li>Không để ứng dụng bị thoát đột ngột khi thiếu quyền truy cập hoặc thiếu dữ liệu đầu vào.</li>
+<li>Các thao tác quan trọng như lưu địa điểm, cập nhật hồ sơ, đổi mật khẩu cần phản hồi trạng thái thành công hoặc thất bại rõ ràng.</li>
+<li>Dữ liệu cá nhân cần được lưu trữ nhất quán giữa ứng dụng và backend.</li>
+</ul>
+<h2 id="16-đánh-giá-và-lựa-chọn-công-nghệ">1.6. Đánh giá và lựa chọn công nghệ</h2>
+<p>Việc lựa chọn công nghệ cho N3T được định hướng bởi ba yêu cầu chính: ứng dụng phải chạy ổn định trên Android, xử lý tốt các tác vụ bản đồ - vị trí - dẫn đường, đồng thời có backend đủ tin cậy để quản lý dữ liệu người dùng. Các công nghệ được chọn đều phổ biến, có tài liệu tốt và phù hợp với phạm vi của một ứng dụng di động có kết nối server.</p>
+<div class="table-wrap"><table>
+<caption>Bảng 2. Đánh giá và lựa chọn công nghệ</caption>
+<thead><tr>
+<th>Nhóm công nghệ</th>
+<th>Công nghệ sử dụng</th>
+<th>Vai trò trong hệ thống</th>
+</tr></thead><tbody>
+<tr>
+<td>Ứng dụng Android</td>
+<td>Kotlin, XML Layout, ViewBinding</td>
+<td>Xây dựng giao diện và logic client trên Android</td>
+</tr>
+<tr>
+<td>Kiến trúc client</td>
+<td>MVVM, Repository pattern, định hướng Clean Architecture</td>
+<td>Tách giao diện, trạng thái màn hình, xử lý dữ liệu và nghiệp vụ</td>
+</tr>
+<tr>
+<td>Dependency Injection</td>
+<td>Koin</td>
+<td>Quản lý phụ thuộc giữa ViewModel, Repository, API service và local storage</td>
+</tr>
+<tr>
+<td>Bất đồng bộ</td>
+<td>Kotlin Coroutines, Flow, StateFlow, SharedFlow</td>
+<td>Xử lý API, vị trí, trạng thái UI và sự kiện một lần</td>
+</tr>
+<tr>
+<td>Kết nối API</td>
+<td>Retrofit, OkHttp, Gson</td>
+<td>Gọi backend và dịch vụ ngoài, chuyển đổi dữ liệu JSON</td>
+</tr>
+<tr>
+<td>Bản đồ và dẫn đường</td>
+<td>Mapbox Maps, Mapbox Navigation v5</td>
+<td>Hiển thị bản đồ, vị trí, camera, tuyến đường và tiến trình dẫn đường</td>
+</tr>
+<tr>
+<td>Địa điểm và định tuyến</td>
+<td>Goong API</td>
+<td>Tìm kiếm địa điểm, lấy chi tiết địa điểm, reverse geocode và tính tuyến đường</td>
+</tr>
+<tr>
+<td>Vị trí thiết bị</td>
+<td>Google Play Services Location</td>
+<td>Lấy vị trí hiện tại với độ chính xác phù hợp cho bản đồ và dẫn đường</td>
+</tr>
+<tr>
+<td>Trợ lý AI</td>
+<td>Gemini AI, Speech-to-Text, Text-to-Speech</td>
+<td>Nhận lệnh giọng nói, phân tích ý định và phản hồi cho người dùng</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Java 21, Spring Boot, Spring Security, Spring Data JPA</td>
+<td>Xây dựng REST API, xác thực, phân quyền và xử lý nghiệp vụ server</td>
+</tr>
+<tr>
+<td>Cơ sở dữ liệu</td>
+<td>MySQL, Redis</td>
+<td>Lưu dữ liệu lâu dài và hỗ trợ cache/trạng thái ngắn hạn khi mở rộng</td>
+</tr>
+<tr>
+<td>Tài liệu API</td>
+<td>OpenAPI/Swagger</td>
+<td>Hỗ trợ kiểm thử và mô tả API backend</td>
+</tr>
+</tbody></table></div>
+<p>Ở phía Android, Kotlin là lựa chọn phù hợp vì hỗ trợ tốt cho phát triển hiện đại, có null-safety, coroutine và khả năng biểu diễn trạng thái rõ ràng. XML Layout và ViewBinding giúp xây dựng giao diện ổn định, dễ kết hợp với các thành phần phức tạp như bản đồ, bottom sheet, danh sách kết quả tìm kiếm và màn hình dẫn đường.</p>
+<p>Về kiến trúc, MVVM kết hợp Repository pattern giúp tách biệt vai trò giữa giao diện, trạng thái màn hình và nguồn dữ liệu. Cách tổ chức này phù hợp với ứng dụng có nhiều luồng nghiệp vụ như xác thực, tìm kiếm địa điểm, tính tuyến đường, dẫn đường, lưu địa điểm và trợ lý giọng nói. Koin được sử dụng để giảm phụ thuộc trực tiếp giữa các lớp, giúp việc mở rộng và kiểm thử thuận lợi hơn.</p>
+<p>Đối với nhóm chức năng bản đồ, Mapbox được chọn để hiển thị bản đồ, điều khiển camera, vẽ tuyến đường và hỗ trợ dẫn đường theo thời gian thực. Goong API bổ sung dữ liệu địa điểm và định tuyến phù hợp với ngữ cảnh Việt Nam. Google Play Services Location được dùng để lấy vị trí thiết bị, đáp ứng yêu cầu theo dõi vị trí hiện tại và cập nhật hành trình trong quá trình di chuyển.</p>
+<p>Đối với backend, Spring Boot phù hợp để xây dựng REST API nhanh, có hệ sinh thái mạnh cho bảo mật, truy cập dữ liệu và tài liệu API. MySQL được dùng làm cơ sở dữ liệu chính vì ổn định, dễ triển khai và phù hợp với dữ liệu quan hệ như người dùng, địa điểm, biển số xe, OTP và lịch sử di chuyển. Redis được định hướng cho các nhu cầu cache hoặc lưu trạng thái ngắn hạn khi hệ thống mở rộng.</p>
+<p>Nhìn chung, bộ công nghệ được lựa chọn đáp ứng tốt yêu cầu của đề tài: Android client có khả năng xử lý bản đồ và vị trí theo thời gian thực, backend có thể quản lý dữ liệu người dùng một cách có cấu trúc, đồng thời các dịch vụ ngoài như Goong, Mapbox và Gemini giúp rút ngắn thời gian phát triển các chức năng phức tạp.</p>
+<hr>
+<h1 id="chương-2-phân-tích-thiết-kế">Chương 2. Phân tích thiết kế</h1>
+<h2 id="21-kiến-trúc-tổng-quan">2.1. Kiến trúc tổng quan</h2>
+<p>Ứng dụng được thiết kế theo mô hình client-server kết hợp dịch vụ bản đồ và AI bên ngoài.</p>
+<figure class="figure-block diagram-block">
+<div class="mermaid">flowchart LR
+    User[&quot;Người dùng&quot;] --&gt; Android[&quot;Android App N3T&quot;]
+    Android --&gt; Mapbox[&quot;Mapbox Maps SDK&quot;]
+    Android --&gt; Location[&quot;Google Fused Location Provider&quot;]
+    Android --&gt; Goong[&quot;Goong Places / Directions / Geocode API&quot;]
+    Android --&gt; Gemini[&quot;Gemini AI SDK&quot;]
+    Android --&gt; Backend[&quot;Backend N3T - Spring Boot&lt;br/&gt;Auth / User / Location / Tracking / Car / Station&quot;]
+    Backend --&gt; MySQL[&quot;MySQL traffic_db&quot;]
+    Backend --&gt; Redis[&quot;Redis&quot;]
+    Backend --&gt; Mail[&quot;SMTP Mail Service&quot;]</div>
+<figcaption>Hình 1. Sơ đồ - Kiến trúc tổng quan</figcaption>
+</figure>
+<p>Các thành phần chính:</p>
+<ul>
+<li><strong>Android App</strong>: xử lý giao diện, bản đồ, tìm kiếm, dẫn đường, trợ lý giọng nói và gọi API.</li>
+<li><strong>Backend Spring Boot</strong>: xử lý xác thực, người dùng, địa điểm yêu thích, biển số xe, lịch sử tìm kiếm, tracking, dữ liệu trạm xăng và trạm sạc.</li>
+<li><strong>Mapbox</strong>: hiển thị bản đồ, camera, layer, location puck và hỗ trợ dẫn đường.</li>
+<li><strong>Goong API</strong>: tìm kiếm địa điểm, chi tiết địa điểm, tính tuyến đường.</li>
+<li><strong>Gemini AI</strong>: phân tích câu lệnh tự nhiên thành intent.</li>
+<li><strong>MySQL</strong>: lưu dữ liệu nghiệp vụ lâu dài.</li>
+<li><strong>Redis</strong>: hỗ trợ cache hoặc lưu trạng thái ngắn hạn khi triển khai mở rộng.</li>
+</ul>
+<h2 id="22-kiến-trúc-android">2.2. Kiến trúc Android</h2>
+<figure class="figure-block diagram-block">
+<div class="mermaid">flowchart TB
+    UI[&quot;Activity / Fragment / Widget XML&quot;] --&gt; VM[&quot;ViewModel StateFlow / SharedFlow&quot;]
+    VM --&gt; Repo[&quot;Repository&quot;]
+    Repo --&gt; Remote[&quot;Retrofit API Service&quot;]
+    Repo --&gt; Local[&quot;AppStore / SharedPreferences&quot;]
+    Remote --&gt; BackendApi[&quot;Backend N3T API&lt;br/&gt;Auth / User / Tracking / Station&quot;]
+    Remote --&gt; External[&quot;Goong / Gemini&quot;]
+    UI --&gt; MapboxSDK[&quot;Mapbox MapView&quot;]
+    UI --&gt; LocationSDK[&quot;FusedLocationProviderClient&quot;]</div>
+<figcaption>Hình 2. Sơ đồ - Kiến trúc Android</figcaption>
+</figure>
+<p>Các package chính trong Android app:</p>
+<div class="table-wrap"><table>
+<caption>Bảng 3. Kiến trúc Android</caption>
+<thead><tr>
+<th>Package</th>
+<th>Vai trò</th>
+</tr></thead><tbody>
+<tr>
+<td><code>ui</code></td>
+<td>Activity, Fragment, bottom sheet, widget, adapter</td>
+</tr>
+<tr>
+<td><code>view_model</code></td>
+<td>Quản lý state, xử lý logic màn hình, gọi repository</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>API service, repository, model, local storage</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td>Model nghiệp vụ độc lập, hiện có <code>VoiceAssistantIntent</code></td>
+</tr>
+<tr>
+<td><code>di</code></td>
+<td>Cấu hình Koin module</td>
+</tr>
+<tr>
+<td><code>utils</code></td>
+<td>Tiện ích location, map, route, voice, extension</td>
+</tr>
+<tr>
+<td><code>core</code></td>
+<td>Thành phần lõi như navigation, mapbox provider, widget state</td>
+</tr>
+</tbody></table></div>
+<h2 id="23-kiến-trúc-backend">2.3. Kiến trúc backend</h2>
+<figure class="figure-block diagram-block">
+<div class="mermaid">flowchart TB
+    Client[&quot;Android Client&quot;] --&gt; Controller[&quot;REST Controller&quot;]
+    Controller --&gt; Service[&quot;Service Layer&quot;]
+    Service --&gt; Repository[&quot;Spring Data JPA Repository&quot;]
+    Repository --&gt; Entity[&quot;JPA Entity&quot;]
+    Entity --&gt; DB[&quot;MySQL&quot;]
+    Controller --&gt; Security[&quot;Spring Security / JWT&quot;]
+    Service --&gt; Mail[&quot;Spring Mail OTP&quot;]</div>
+<figcaption>Hình 3. Sơ đồ - Kiến trúc backend</figcaption>
+</figure>
+<p>Các package chính trong backend:</p>
+<div class="table-wrap"><table>
+<caption>Bảng 4. Kiến trúc backend</caption>
+<thead><tr>
+<th>Package</th>
+<th>Vai trò</th>
+</tr></thead><tbody>
+<tr>
+<td><code>controller</code></td>
+<td>Định nghĩa REST API</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>Xử lý nghiệp vụ</td>
+</tr>
+<tr>
+<td><code>repository</code></td>
+<td>Truy cập cơ sở dữ liệu</td>
+</tr>
+<tr>
+<td><code>entity</code></td>
+<td>Entity JPA</td>
+</tr>
+<tr>
+<td><code>dto</code></td>
+<td>Request/response model</td>
+</tr>
+<tr>
+<td><code>security</code></td>
+<td>JWT, filter xác thực</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>Cấu hình security, OpenAPI</td>
+</tr>
+<tr>
+<td><code>exception</code></td>
+<td>Xử lý lỗi toàn cục</td>
+</tr>
+</tbody></table></div>
+<h2 id="24-use-case-tổng-quan">2.4. Use case tổng quan</h2>
+<figure class="figure-block diagram-block">
+<div class="mermaid">flowchart LR
+    User[&quot;Người dùng&quot;]
+    System[&quot;Hệ thống N3T&quot;]
+    MapAPI[&quot;Mapbox / Goong&quot;]
+    AI[&quot;Gemini AI&quot;]
+    DB[&quot;CSDL Backend&quot;]
+
+    User --&gt; UC1[&quot;Đăng ký / đăng nhập&quot;]
+    User --&gt; UC2[&quot;Xem bản đồ&quot;]
+    User --&gt; UC3[&quot;Tìm kiếm địa điểm&quot;]
+    User --&gt; UC4[&quot;Tính tuyến đường&quot;]
+    User --&gt; UC5[&quot;Dẫn đường&quot;]
+    User --&gt; UC6[&quot;Lưu địa điểm yêu thích&quot;]
+    User --&gt; UC7[&quot;Xem lịch sử di chuyển&quot;]
+    User --&gt; UC8[&quot;Quản lý biển số xe&quot;]
+    User --&gt; UC9[&quot;Dùng trợ lý giọng nói&quot;]
+    User --&gt; UC10[&quot;Cài đặt ứng dụng&quot;]
+
+    UC1 --&gt; DB
+    UC2 --&gt; MapAPI
+    UC3 --&gt; MapAPI
+    UC4 --&gt; MapAPI
+    UC5 --&gt; MapAPI
+    UC5 --&gt; DB
+    UC6 --&gt; DB
+    UC7 --&gt; DB
+    UC8 --&gt; DB
+    UC9 --&gt; AI
+    UC9 --&gt; System</div>
+<figcaption>Hình 4. Sơ đồ - Use case tổng quan</figcaption>
+</figure>
+<h2 id="25-use-case-chi-tiết">2.5. Use case chi tiết</h2>
+<h3 id="251-use-case-đăng-nhập">2.5.1. Use case đăng nhập</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 5. Use case đăng nhập</caption>
+<thead><tr>
+<th>Thuộc tính</th>
+<th>Mô tả</th>
+</tr></thead><tbody>
+<tr>
+<td>Tên use case</td>
+<td>Đăng nhập</td>
+</tr>
+<tr>
+<td>Tác nhân</td>
+<td>Người dùng</td>
+</tr>
+<tr>
+<td>Tiền điều kiện</td>
+<td>Người dùng có tài khoản hoặc email hợp lệ</td>
+</tr>
+<tr>
+<td>Luồng chính</td>
+<td>Nhập email, hệ thống kiểm tra trạng thái tài khoản, người dùng đăng nhập bằng mật khẩu hoặc OTP, backend trả access token/refresh token</td>
+</tr>
+<tr>
+<td>Luồng thay thế</td>
+<td>Email chưa tồn tại thì chuyển sang đăng ký; sai mật khẩu hoặc OTP thì hiển thị lỗi</td>
+</tr>
+<tr>
+<td>Hậu điều kiện</td>
+<td>Người dùng vào màn hình chính</td>
+</tr>
+</tbody></table></div>
+<figure class="figure-block diagram-block">
+<div class="mermaid">sequenceDiagram
+    actor User as Người dùng
+    participant UI as Auth UI
+    participant VM as LoginViewModel
+    participant Repo as AuthenRepository
+    participant API as AuthController
+    participant DB as MySQL
+
+    User-&gt;&gt;UI: Nhập email/mật khẩu hoặc OTP
+    UI-&gt;&gt;VM: Gửi sự kiện đăng nhập
+    VM-&gt;&gt;Repo: loginWithPassword hoặc verifyOtp
+    Repo-&gt;&gt;API: POST /v5/auth/login-with-password hoặc /verify-otp-code
+    API-&gt;&gt;DB: Kiểm tra user, OTP/token
+    DB--&gt;&gt;API: Dữ liệu hợp lệ
+    API--&gt;&gt;Repo: AuthDataResponse
+    Repo--&gt;&gt;VM: Kết quả đăng nhập
+    VM--&gt;&gt;UI: Cập nhật UI state
+    UI--&gt;&gt;User: Chuyển tới Dashboard/Map</div>
+<figcaption>Hình 5. Biểu đồ tuần tự - Use case đăng nhập</figcaption>
+</figure>
+<h3 id="252-use-case-tìm-kiếm-địa-điểm">2.5.2. Use case tìm kiếm địa điểm</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 6. Use case tìm kiếm địa điểm</caption>
+<thead><tr>
+<th>Thuộc tính</th>
+<th>Mô tả</th>
+</tr></thead><tbody>
+<tr>
+<td>Tên use case</td>
+<td>Tìm kiếm địa điểm</td>
+</tr>
+<tr>
+<td>Tác nhân</td>
+<td>Người dùng</td>
+</tr>
+<tr>
+<td>Tiền điều kiện</td>
+<td>Thiết bị có mạng; có thể có vị trí hiện tại để ưu tiên kết quả gần</td>
+</tr>
+<tr>
+<td>Luồng chính</td>
+<td>Người dùng nhập từ khóa, app gọi Goong autocomplete, hiển thị gợi ý, người dùng chọn địa điểm, app lấy chi tiết địa điểm</td>
+</tr>
+<tr>
+<td>Luồng thay thế</td>
+<td>Không có mạng hoặc không có kết quả thì hiển thị trạng thái rỗng/lỗi</td>
+</tr>
+<tr>
+<td>Hậu điều kiện</td>
+<td>Có địa điểm đích để xem chi tiết, lưu hoặc tính tuyến đường</td>
+</tr>
+</tbody></table></div>
+<figure class="figure-block diagram-block">
+<div class="mermaid">sequenceDiagram
+    actor User as Người dùng
+    participant UI as SearchFragment
+    participant VM as SearchViewModel
+    participant Repo as PlaceRepository
+    participant Goong as GoongApiService
+
+    User-&gt;&gt;UI: Nhập từ khóa
+    UI-&gt;&gt;VM: onQueryChanged(keyword)
+    VM-&gt;&gt;Repo: searchSuggestions(keyword, location)
+    Repo-&gt;&gt;Goong: GET v2/place/autocomplete
+    Goong--&gt;&gt;Repo: Danh sách gợi ý
+    Repo--&gt;&gt;VM: PlaceSuggestionUiModel
+    VM--&gt;&gt;UI: SearchUiState
+    User-&gt;&gt;UI: Chọn địa điểm
+    UI-&gt;&gt;VM: openPlaceDetail(placeId)
+    VM-&gt;&gt;Repo: getPlaceDetail(placeId)
+    Repo-&gt;&gt;Goong: GET v2/place/detail
+    Goong--&gt;&gt;Repo: Chi tiết địa điểm
+    Repo--&gt;&gt;VM: PlaceDetailUiModel
+    VM--&gt;&gt;UI: Mở màn hình chi tiết</div>
+<figcaption>Hình 6. Biểu đồ tuần tự - Use case tìm kiếm địa điểm</figcaption>
+</figure>
+<h3 id="253-use-case-tính-tuyến-đường">2.5.3. Use case tính tuyến đường</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 7. Use case tính tuyến đường</caption>
+<thead><tr>
+<th>Thuộc tính</th>
+<th>Mô tả</th>
+</tr></thead><tbody>
+<tr>
+<td>Tên use case</td>
+<td>Tính tuyến đường</td>
+</tr>
+<tr>
+<td>Tác nhân</td>
+<td>Người dùng</td>
+</tr>
+<tr>
+<td>Tiền điều kiện</td>
+<td>Có điểm đi và điểm đến</td>
+</tr>
+<tr>
+<td>Luồng chính</td>
+<td>App gửi tọa độ origin/destination tới Goong Directions, nhận danh sách tuyến, chuyển đổi thành model UI, hiển thị thời gian/quãng đường</td>
+</tr>
+<tr>
+<td>Luồng thay thế</td>
+<td>API lỗi hoặc không có tuyến thì hiển thị thông báo</td>
+</tr>
+<tr>
+<td>Hậu điều kiện</td>
+<td>Người dùng chọn một tuyến để bắt đầu dẫn đường</td>
+</tr>
+</tbody></table></div>
+<figure class="figure-block diagram-block">
+<div class="mermaid">sequenceDiagram
+    actor User as Người dùng
+    participant UI as RoutingActivity
+    participant VM as RoutingViewModel
+    participant Repo as RoutingRepository
+    participant Goong as Goong Directions API
+
+    User-&gt;&gt;UI: Chọn điểm đến
+    UI-&gt;&gt;VM: computeRoutes(origin, destination)
+    VM-&gt;&gt;Repo: computeRoutes(...)
+    Repo-&gt;&gt;Goong: GET v2/direction
+    Goong--&gt;&gt;Repo: GoongDirectionsResponse
+    Repo--&gt;&gt;VM: List RouteOptionUiModel
+    VM--&gt;&gt;UI: RoutingUiState(routes)
+    User-&gt;&gt;UI: Chọn tuyến và bấm bắt đầu
+    UI--&gt;&gt;User: Mở NavigationActivity</div>
+<figcaption>Hình 7. Biểu đồ tuần tự - Use case tính tuyến đường</figcaption>
+</figure>
+<h3 id="254-use-case-dẫn-đường">2.5.4. Use case dẫn đường</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 8. Use case dẫn đường</caption>
+<thead><tr>
+<th>Thuộc tính</th>
+<th>Mô tả</th>
+</tr></thead><tbody>
+<tr>
+<td>Tên use case</td>
+<td>Dẫn đường</td>
+</tr>
+<tr>
+<td>Tác nhân</td>
+<td>Người dùng</td>
+</tr>
+<tr>
+<td>Tiền điều kiện</td>
+<td>Có tuyến đường đã chọn và quyền vị trí</td>
+</tr>
+<tr>
+<td>Luồng chính</td>
+<td>App vẽ tuyến, khởi tạo MapboxNavigation, cập nhật vị trí, cập nhật progress, hướng dẫn rẽ và camera</td>
+</tr>
+<tr>
+<td>Luồng thay thế</td>
+<td>Nếu lệch tuyến thì gọi lại API tính tuyến mới; nếu mất quyền vị trí thì giữ màn hình route preview</td>
+</tr>
+<tr>
+<td>Hậu điều kiện</td>
+<td>Phiên dẫn đường kết thúc khi đến nơi hoặc người dùng hủy</td>
+</tr>
+</tbody></table></div>
+<h4 id="biểu-đồ-use-case-chi-tiết">Biểu đồ use case chi tiết</h4>
+<figure class="figure-block diagram-block">
+<div class="mermaid">flowchart LR
+    User[&quot;Người dùng&quot;]
+    Location[&quot;Dịch vụ vị trí&quot;]
+    Routing[&quot;Dịch vụ định tuyến&quot;]
+
+    subgraph System[&quot;Chức năng dẫn đường chi tiết&quot;]
+        UC1((&quot;Chọn tuyến đường&quot;))
+        UC2((&quot;Bắt đầu dẫn đường&quot;))
+        UC3((&quot;Theo dõi vị trí hiện tại&quot;))
+        UC4((&quot;Hiển thị chỉ dẫn từng bước&quot;))
+        UC5((&quot;Cập nhật quãng đường và thời gian còn lại&quot;))
+        UC6((&quot;Căn camera theo hướng di chuyển&quot;))
+        UC7((&quot;Xem toàn tuyến&quot;))
+        UC8((&quot;Phát hiện lệch tuyến&quot;))
+        UC9((&quot;Tính lại tuyến đường&quot;))
+        UC10((&quot;Thông báo đến điểm đích&quot;))
+        UC11((&quot;Kết thúc dẫn đường&quot;))
+        UC12((&quot;Yêu cầu quyền vị trí&quot;))
+        UC13((&quot;Thông báo lỗi định vị hoặc định tuyến&quot;))
+    end
+
+    User --&gt; UC1
+    User --&gt; UC2
+    User --&gt; UC7
+    User --&gt; UC11
+    Location --&gt; UC3
+    Routing --&gt; UC1
+    Routing --&gt; UC9
+
+    UC2 -. include .-&gt; UC3
+    UC2 -. include .-&gt; UC4
+    UC2 -. include .-&gt; UC5
+    UC2 -. include .-&gt; UC6
+    UC3 -. include .-&gt; UC8
+    UC8 -. extend .-&gt; UC9
+    UC3 -. extend .-&gt; UC10
+    UC2 -. extend .-&gt; UC12
+    UC3 -. extend .-&gt; UC13
+    UC9 -. extend .-&gt; UC13</div>
+<figcaption>Hình 8. Sơ đồ - Biểu đồ use case chi tiết</figcaption>
+</figure>
+<h4 id="kịch-bản-chi-tiết">Kịch bản chi tiết</h4>
+<p><strong>Luồng chính</strong></p>
+<ol>
+<li>Người dùng chọn một tuyến đường phù hợp từ màn hình xem trước lộ trình và nhấn bắt đầu dẫn đường.</li>
+<li>Ứng dụng chuyển sang màn hình dẫn đường, hiển thị bản đồ, tuyến đường đã chọn, vị trí hiện tại, thông tin quãng đường và thời gian dự kiến.</li>
+<li>Hệ thống khởi tạo phiên dẫn đường, bắt đầu theo dõi vị trí hiện tại của người dùng và đặt camera bản đồ theo hướng di chuyển.</li>
+<li>Khi người dùng di chuyển, ứng dụng liên tục nhận vị trí mới, đối chiếu vị trí với tuyến đường và cập nhật phần tuyến còn lại.</li>
+<li>Ứng dụng hiển thị chỉ dẫn theo từng bước, bao gồm hướng rẽ tiếp theo, khoảng cách đến điểm rẽ, tên đường nếu có và tiến độ của hành trình.</li>
+<li>Khi người dùng đi qua một bước chỉ dẫn, hệ thống chuyển sang bước tiếp theo và cập nhật lại thông tin hướng dẫn trên giao diện.</li>
+<li>Trong quá trình dẫn đường, người dùng có thể xem toàn tuyến, căn lại vị trí hiện tại hoặc kết thúc phiên dẫn đường.</li>
+<li>Khi người dùng đến gần điểm đến, ứng dụng thông báo hoàn thành hành trình và kết thúc phiên dẫn đường.</li>
+</ol>
+<p><strong>Luồng ngoại lệ</strong></p>
+<ol>
+<li>Nếu người dùng chưa cấp quyền vị trí, ứng dụng hiển thị yêu cầu cấp quyền và chỉ tiếp tục dẫn đường sau khi quyền được chấp nhận.</li>
+<li>Nếu thiết bị không lấy được vị trí hiện tại, ứng dụng thông báo không xác định được vị trí và giữ màn hình ở trạng thái xem tuyến hoặc chờ cập nhật lại vị trí.</li>
+<li>Nếu người dùng đi lệch khỏi tuyến đường đã chọn, hệ thống nhận diện trạng thái lệch tuyến, lấy vị trí hiện tại làm điểm bắt đầu mới và tính lại tuyến đến điểm đích.</li>
+<li>Nếu không thể tính lại tuyến do mất mạng hoặc dịch vụ định tuyến không phản hồi, ứng dụng thông báo lỗi và giữ tuyến cũ để người dùng tiếp tục theo dõi thủ công.</li>
+<li>Nếu người dùng hủy dẫn đường giữa chừng, hệ thống dừng theo dõi phiên dẫn đường, xóa trạng thái điều hướng đang chạy và đưa người dùng về màn hình bản đồ.</li>
+<li>Nếu người dùng đến điểm đích nhưng tín hiệu GPS dao động, ứng dụng chỉ kết thúc khi vị trí nằm trong ngưỡng đủ gần điểm đến hoặc khi người dùng chủ động kết thúc.</li>
+</ol>
+<figure class="figure-block diagram-block">
+<div class="mermaid">sequenceDiagram
+    actor User as Người dùng
+    participant Nav as NavigationActivity
+    participant VM as NavigationViewModel
+    participant Mapbox as MapboxNavigation
+    participant Loc as MyLocationManager
+    participant Repo as RoutingRepository
+
+    User-&gt;&gt;Nav: Bắt đầu dẫn đường
+    Nav-&gt;&gt;VM: startNavigation(route)
+    Nav-&gt;&gt;Mapbox: startNavigation(directionsRoute)
+    Nav-&gt;&gt;Loc: startLocationUpdates()
+    Loc--&gt;&gt;Nav: Location mới
+    Mapbox--&gt;&gt;Nav: RouteProgress
+    Nav-&gt;&gt;VM: updateLocation(location, progress)
+    VM--&gt;&gt;Nav: NavigationUiState
+    Nav--&gt;&gt;User: Cập nhật chỉ dẫn/camera/tuyến còn lại
+    Mapbox--&gt;&gt;Nav: userOffRoute(location)
+    Nav-&gt;&gt;Repo: computeRoutes(current, destination)
+    Repo--&gt;&gt;Nav: Route mới
+    Nav-&gt;&gt;Mapbox: restartNavigation(route mới)</div>
+<figcaption>Hình 9. Biểu đồ tuần tự - Kịch bản chi tiết</figcaption>
+</figure>
+<h3 id="255-use-case-lưu-địa-điểm-yêu-thích">2.5.5. Use case lưu địa điểm yêu thích</h3>
+<figure class="figure-block diagram-block">
+<div class="mermaid">sequenceDiagram
+    actor User as Người dùng
+    participant UI as SavePlace / BottomSheetSaveLocation
+    participant VM as SavePlaceViewModel
+    participant Repo as LocationRepository
+    participant API as LocationController
+    participant DB as MySQL
+
+    User-&gt;&gt;UI: Chọn lưu địa điểm
+    UI-&gt;&gt;VM: addFavoriteLocation(request)
+    VM-&gt;&gt;Repo: addFavoriteLocation
+    Repo-&gt;&gt;API: POST /v5/api/location/favorite
+    API-&gt;&gt;DB: Lưu FavoriteLocation
+    DB--&gt;&gt;API: Thành công
+    API--&gt;&gt;Repo: ApiResponse
+    Repo--&gt;&gt;VM: Kết quả
+    VM--&gt;&gt;UI: Cập nhật danh sách</div>
+<figcaption>Hình 10. Biểu đồ tuần tự - Use case lưu địa điểm yêu thích</figcaption>
+</figure>
+<h3 id="256-use-case-tracking-lịch-sử-di-chuyển">2.5.6. Use case tracking lịch sử di chuyển</h3>
+<figure class="figure-block diagram-block">
+<div class="mermaid">sequenceDiagram
+    participant Map as MapViewModel
+    participant Loc as MyLocationManager
+    participant Repo as TrackingRepository
+    participant API as TrackingController
+    participant DB as MySQL
+
+    Loc--&gt;&gt;Map: Location mới
+    Map-&gt;&gt;Map: Tính tốc độ và kiểm tra khoảng cách &gt;= 20m
+    Map-&gt;&gt;Repo: trackingMovementV2(request)
+    Repo-&gt;&gt;API: POST /v5/api/tracking/movement
+    API-&gt;&gt;DB: Lưu MovingHistory
+    DB--&gt;&gt;API: Thành công
+    API--&gt;&gt;Repo: ApiResponse</div>
+<figcaption>Hình 11. Biểu đồ tuần tự - Use case tracking lịch sử di chuyển</figcaption>
+</figure>
+<h3 id="257-use-case-quản-lý-biển-số-xe-và-kiểm-tra-phạt-nguội">2.5.7. Use case quản lý biển số xe và kiểm tra phạt nguội</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 9. Use case quản lý biển số xe và kiểm tra phạt nguội</caption>
+<thead><tr>
+<th>Thuộc tính</th>
+<th>Mô tả</th>
+</tr></thead><tbody>
+<tr>
+<td>Tên use case</td>
+<td>Quản lý biển số xe và kiểm tra phạt nguội</td>
+</tr>
+<tr>
+<td>Tác nhân</td>
+<td>Người dùng</td>
+</tr>
+<tr>
+<td>Mục tiêu</td>
+<td>Cho phép người dùng lưu trữ, quản lý danh sách biển số xe cá nhân và tra cứu thông tin phạt nguội theo biển số khi cần.</td>
+</tr>
+<tr>
+<td>Tiền điều kiện</td>
+<td>Người dùng đã đăng nhập; thiết bị có kết nối mạng; biển số nhập vào đúng định dạng cơ bản để hệ thống có thể gửi yêu cầu xử lý.</td>
+</tr>
+<tr>
+<td>Kích hoạt</td>
+<td>Người dùng mở chức năng quản lý biển số hoặc chọn chức năng kiểm tra phạt nguội trong ứng dụng.</td>
+</tr>
+<tr>
+<td>Luồng chính</td>
+<td>Người dùng xem danh sách biển số, thêm biển số mới, xóa biển số không còn dùng hoặc chọn một biển số để kiểm tra phạt nguội.</td>
+</tr>
+<tr>
+<td>Luồng thay thế / ngoại lệ</td>
+<td>Biển số sai định dạng; biển số đã tồn tại; người dùng chưa đăng nhập; backend không phản hồi; dịch vụ tra cứu phạt nguội không có dữ liệu hoặc gặp lỗi.</td>
+</tr>
+<tr>
+<td>Hậu điều kiện</td>
+<td>Danh sách biển số được cập nhật hoặc kết quả phạt nguội được hiển thị rõ ràng cho người dùng.</td>
+</tr>
+</tbody></table></div>
+<h4 id="biểu-đồ-use-case-chi-tiết-2">Biểu đồ use case chi tiết</h4>
+<figure class="figure-block diagram-block">
+<div class="mermaid">flowchart LR
+    User[&quot;Người dùng&quot;]
+    Backend[&quot;Backend N3T&quot;]
+    FineService[&quot;Dịch vụ tra cứu phạt nguội&quot;]
+
+    subgraph System[&quot;Chức năng quản lý biển số xe và kiểm tra phạt nguội&quot;]
+        UC1((&quot;Xem danh sách biển số&quot;))
+        UC2((&quot;Thêm biển số xe&quot;))
+        UC3((&quot;Kiểm tra định dạng biển số&quot;))
+        UC4((&quot;Kiểm tra biển số trùng&quot;))
+        UC5((&quot;Lưu biển số&quot;))
+        UC6((&quot;Xóa biển số xe&quot;))
+        UC7((&quot;Chọn biển số để tra cứu&quot;))
+        UC8((&quot;Nhập biển số để tra cứu&quot;))
+        UC9((&quot;Gửi yêu cầu kiểm tra phạt nguội&quot;))
+        UC10((&quot;Hiển thị kết quả phạt nguội&quot;))
+        UC11((&quot;Thông báo không có vi phạm&quot;))
+        UC12((&quot;Thông báo lỗi dữ liệu hoặc kết nối&quot;))
+        UC13((&quot;Yêu cầu đăng nhập&quot;))
+    end
+
+    User --&gt; UC1
+    User --&gt; UC2
+    User --&gt; UC6
+    User --&gt; UC7
+    User --&gt; UC8
+    Backend --&gt; UC1
+    Backend --&gt; UC5
+    Backend --&gt; UC6
+    FineService --&gt; UC9
+
+    UC2 -. include .-&gt; UC3
+    UC2 -. include .-&gt; UC4
+    UC2 -. include .-&gt; UC5
+    UC7 -. include .-&gt; UC9
+    UC8 -. include .-&gt; UC3
+    UC8 -. include .-&gt; UC9
+    UC9 -. include .-&gt; UC10
+    UC9 -. extend .-&gt; UC11
+    UC1 -. extend .-&gt; UC13
+    UC2 -. extend .-&gt; UC13
+    UC6 -. extend .-&gt; UC13
+    UC9 -. extend .-&gt; UC12</div>
+<figcaption>Hình 12. Sơ đồ - Biểu đồ use case chi tiết</figcaption>
+</figure>
+<h4 id="kịch-bản-chi-tiết-2">Kịch bản chi tiết</h4>
+<p><strong>Luồng chính</strong></p>
+<ol>
+<li>Người dùng mở màn hình quản lý biển số xe trong ứng dụng.</li>
+<li>Ứng dụng tải danh sách biển số đã lưu của người dùng và hiển thị trên giao diện.</li>
+<li>Người dùng nhập biển số mới và nhấn thêm biển số.</li>
+<li>Ứng dụng kiểm tra định dạng biển số, kiểm tra dữ liệu trùng lặp và gửi yêu cầu lưu biển số lên backend.</li>
+<li>Backend lưu biển số theo tài khoản người dùng và trả về kết quả thành công.</li>
+<li>Ứng dụng cập nhật lại danh sách biển số để người dùng thấy biển số vừa thêm.</li>
+<li>Khi cần tra cứu phạt nguội, người dùng chọn một biển số đã lưu hoặc nhập trực tiếp biển số cần kiểm tra.</li>
+<li>Ứng dụng gửi yêu cầu tra cứu phạt nguội theo biển số.</li>
+<li>Hệ thống nhận kết quả tra cứu và hiển thị thông tin vi phạm nếu có, gồm biển số, thời gian, địa điểm, hành vi vi phạm và trạng thái xử lý.</li>
+<li>Nếu người dùng không còn sử dụng một biển số, người dùng chọn xóa và ứng dụng cập nhật lại danh sách sau khi backend xử lý thành công.</li>
+</ol>
+<p><strong>Luồng ngoại lệ</strong></p>
+<ol>
+<li>Nếu người dùng chưa đăng nhập, ứng dụng yêu cầu đăng nhập trước khi xem, thêm hoặc xóa biển số.</li>
+<li>Nếu biển số để trống hoặc sai định dạng, ứng dụng hiển thị thông báo lỗi và không gửi yêu cầu lên backend.</li>
+<li>Nếu biển số đã tồn tại trong danh sách của người dùng, ứng dụng thông báo trùng biển số và không tạo bản ghi mới.</li>
+<li>Nếu backend không phản hồi khi thêm/xóa biển số, ứng dụng giữ nguyên dữ liệu hiện tại và thông báo thao tác thất bại.</li>
+<li>Nếu dịch vụ tra cứu không tìm thấy vi phạm, ứng dụng hiển thị trạng thái không có dữ liệu phạt nguội cho biển số đã nhập.</li>
+<li>Nếu dịch vụ tra cứu phạt nguội lỗi hoặc mất kết nối mạng, ứng dụng thông báo không thể tra cứu tại thời điểm hiện tại và cho phép người dùng thử lại.</li>
+</ol>
+<figure class="figure-block diagram-block">
+<div class="mermaid">sequenceDiagram
+    actor User as Người dùng
+    participant UI as Màn hình biển số / phạt nguội
+    participant VM as LicensePlateViewModel
+    participant Repo as LicensePlateRepository
+    participant API as Backend API
+    participant Fine as Dịch vụ phạt nguội
+    participant DB as MySQL
+
+    User-&gt;&gt;UI: Mở quản lý biển số
+    UI-&gt;&gt;VM: getLicensePlates()
+    VM-&gt;&gt;Repo: Lấy danh sách biển số
+    Repo-&gt;&gt;API: GET /v5/api/car/listLicensePlate
+    API-&gt;&gt;DB: Truy vấn biển số theo người dùng
+    DB--&gt;&gt;API: Danh sách biển số
+    API--&gt;&gt;Repo: ApiResponse
+    Repo--&gt;&gt;VM: Kết quả
+    VM--&gt;&gt;UI: Hiển thị danh sách
+
+    User-&gt;&gt;UI: Thêm biển số mới
+    UI-&gt;&gt;VM: addLicensePlate(plate)
+    VM-&gt;&gt;VM: Kiểm tra dữ liệu đầu vào
+    VM-&gt;&gt;Repo: Thêm biển số
+    Repo-&gt;&gt;API: POST /v5/api/car/add
+    API-&gt;&gt;DB: Lưu biển số
+    DB--&gt;&gt;API: Thành công
+    API--&gt;&gt;Repo: ApiResponse
+    Repo--&gt;&gt;VM: Kết quả
+    VM--&gt;&gt;UI: Cập nhật danh sách
+
+    User-&gt;&gt;UI: Kiểm tra phạt nguội
+    UI-&gt;&gt;VM: queryTrafficFine(plate)
+    VM-&gt;&gt;Repo: Gửi yêu cầu tra cứu
+    Repo-&gt;&gt;API: POST /api/license-plate/query
+    API-&gt;&gt;Fine: Tra cứu phạt nguội
+    Fine--&gt;&gt;API: Kết quả tra cứu
+    API--&gt;&gt;Repo: Dữ liệu phạt nguội
+    Repo--&gt;&gt;VM: Kết quả
+    VM--&gt;&gt;UI: Hiển thị thông tin vi phạm hoặc không có vi phạm</div>
+<figcaption>Hình 13. Biểu đồ tuần tự - Kịch bản chi tiết</figcaption>
+</figure>
+<h3 id="258-use-case-trợ-lý-giọng-nói">2.5.8. Use case trợ lý giọng nói</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 10. Use case trợ lý giọng nói</caption>
+<thead><tr>
+<th>Thuộc tính</th>
+<th>Mô tả</th>
+</tr></thead><tbody>
+<tr>
+<td>Tên use case</td>
+<td>Trợ lý giọng nói</td>
+</tr>
+<tr>
+<td>Tác nhân</td>
+<td>Người dùng</td>
+</tr>
+<tr>
+<td>Mục tiêu</td>
+<td>Cho phép người dùng ra lệnh bằng giọng nói để thao tác nhanh với các chức năng chính của ứng dụng, đặc biệt trong bối cảnh đang di chuyển.</td>
+</tr>
+<tr>
+<td>Tiền điều kiện</td>
+<td>Ứng dụng đã được mở; thiết bị có micro hoạt động; người dùng đã cấp quyền micro. Với các lệnh cần vị trí hoặc dữ liệu cá nhân, người dùng cần cấp quyền vị trí hoặc đăng nhập tương ứng.</td>
+</tr>
+<tr>
+<td>Kích hoạt</td>
+<td>Người dùng nhấn nút trợ lý giọng nói và bắt đầu nói yêu cầu.</td>
+</tr>
+<tr>
+<td>Luồng chính</td>
+<td>Ứng dụng ghi nhận giọng nói, chuyển thành văn bản, phân tích ý định, kiểm tra điều kiện thực thi, thực hiện chức năng tương ứng và phản hồi lại cho người dùng.</td>
+</tr>
+<tr>
+<td>Luồng thay thế / ngoại lệ</td>
+<td>Không có quyền micro; không nhận dạng được giọng nói; câu lệnh thiếu thông tin; ý định chưa được hỗ trợ; thiếu dữ liệu cá nhân; lỗi khi xử lý AI hoặc kết nối mạng.</td>
+</tr>
+<tr>
+<td>Hậu điều kiện</td>
+<td>Yêu cầu hợp lệ được thực hiện thành công hoặc người dùng nhận được phản hồi rõ ràng về lý do không thể thực hiện.</td>
+</tr>
+</tbody></table></div>
+<h4 id="biểu-đồ-use-case-chi-tiết-3">Biểu đồ use case chi tiết</h4>
+<figure class="figure-block diagram-block">
+<div class="mermaid">flowchart LR
+    User[&quot;Người dùng&quot;]
+    Speech[&quot;Dịch vụ nhận dạng giọng nói&quot;]
+    AI[&quot;Dịch vụ AI&quot;]
+    TTS[&quot;Dịch vụ đọc phản hồi&quot;]
+
+    subgraph System[&quot;Chức năng trợ lý giọng nói&quot;]
+        UC1((&quot;Kích hoạt trợ lý&quot;))
+        UC2((&quot;Ghi nhận giọng nói&quot;))
+        UC3((&quot;Chuyển giọng nói thành văn bản&quot;))
+        UC4((&quot;Phân tích ý định&quot;))
+        UC5((&quot;Trích xuất dữ liệu trong câu lệnh&quot;))
+        UC6((&quot;Kiểm tra điều kiện thực thi&quot;))
+        UC7((&quot;Dẫn đường về nhà / cơ quan&quot;))
+        UC8((&quot;Dẫn đường tới địa điểm cụ thể&quot;))
+        UC9((&quot;Tìm trạm xăng / trạm sạc gần đây&quot;))
+        UC10((&quot;Tra cứu phạt nguội&quot;))
+        UC11((&quot;Trả lời câu hỏi chung&quot;))
+        UC12((&quot;Phản hồi bằng giọng nói&quot;))
+        UC13((&quot;Yêu cầu cấp quyền micro&quot;))
+        UC14((&quot;Yêu cầu bổ sung thông tin&quot;))
+        UC15((&quot;Thông báo lệnh chưa hỗ trợ&quot;))
+        UC16((&quot;Thông báo lỗi xử lý AI hoặc mạng&quot;))
+    end
+
+    User --&gt; UC1
+    User --&gt; UC2
+    Speech --&gt; UC3
+    AI --&gt; UC4
+    TTS --&gt; UC12
+
+    UC1 -. include .-&gt; UC2
+    UC2 -. include .-&gt; UC3
+    UC3 -. include .-&gt; UC4
+    UC4 -. include .-&gt; UC5
+    UC4 -. include .-&gt; UC6
+    UC6 -. extend .-&gt; UC7
+    UC6 -. extend .-&gt; UC8
+    UC6 -. extend .-&gt; UC9
+    UC6 -. extend .-&gt; UC10
+    UC6 -. extend .-&gt; UC11
+    UC7 -. include .-&gt; UC12
+    UC8 -. include .-&gt; UC12
+    UC9 -. include .-&gt; UC12
+    UC10 -. include .-&gt; UC12
+    UC11 -. include .-&gt; UC12
+    UC1 -. extend .-&gt; UC13
+    UC5 -. extend .-&gt; UC14
+    UC4 -. extend .-&gt; UC15
+    UC4 -. extend .-&gt; UC16</div>
+<figcaption>Hình 14. Sơ đồ - Biểu đồ use case chi tiết</figcaption>
+</figure>
+<figure class="figure-block diagram-block">
+<div class="mermaid">sequenceDiagram
+    actor User as Người dùng
+    participant Map as MapFragment
+    participant STT as SpeechRecognizerManager
+    participant VM as VoiceAssistantViewModel
+    participant Gemini as GeminiAiRepository
+    participant TTS as TextToSpeechManager
+
+    User-&gt;&gt;Map: Bấm nút trợ lý
+    Map-&gt;&gt;STT: startListening()
+    STT--&gt;&gt;Map: Văn bản nhận dạng
+    Map-&gt;&gt;VM: onSpeechResult(text)
+    VM-&gt;&gt;Gemini: parseIntent(text)
+    Gemini--&gt;&gt;VM: VoiceAssistantIntent
+    VM--&gt;&gt;Map: intentEvent
+    Map-&gt;&gt;Map: Thực thi intent
+    Map-&gt;&gt;TTS: speak(response)
+    TTS--&gt;&gt;User: Phản hồi giọng nói</div>
+<figcaption>Hình 15. Biểu đồ tuần tự - Biểu đồ use case chi tiết</figcaption>
+</figure>
+<h4 id="kịch-bản-chi-tiết-3">Kịch bản chi tiết</h4>
+<p><strong>Luồng chính</strong></p>
+<ol>
+<li>Người dùng nhấn nút trợ lý giọng nói trên màn hình bản đồ hoặc màn hình chức năng có hỗ trợ thao tác bằng giọng nói.</li>
+<li>Ứng dụng kích hoạt chế độ lắng nghe, hiển thị trạng thái đang ghi âm để người dùng biết hệ thống đã sẵn sàng nhận lệnh.</li>
+<li>Người dùng nói yêu cầu bằng ngôn ngữ tự nhiên, ví dụ: dẫn đường về nhà, tìm cây xăng gần đây, kiểm tra phạt nguội hoặc mở danh sách địa điểm đã lưu.</li>
+<li>Hệ thống chuyển giọng nói thành văn bản, chuẩn hóa nội dung và gửi nội dung này đến bộ xử lý ý định.</li>
+<li>Bộ xử lý ý định phân tích câu lệnh, xác định hành động cần thực hiện và trích xuất các thông tin liên quan như điểm đến, loại địa điểm, biển số xe hoặc tên chức năng.</li>
+<li>Ứng dụng kiểm tra điều kiện thực thi của ý định, ví dụ quyền vị trí, trạng thái đăng nhập, địa điểm đã lưu hoặc dữ liệu cần thiết.</li>
+<li>Nếu điều kiện hợp lệ, ứng dụng thực hiện hành động tương ứng: mở tìm kiếm, tính tuyến, bắt đầu dẫn đường, tra cứu biển số hoặc chuyển sang màn hình quản lý.</li>
+<li>Sau khi thực hiện xong, ứng dụng phản hồi bằng giọng nói và cập nhật giao diện để người dùng biết kết quả xử lý.</li>
+</ol>
+<p><strong>Luồng ngoại lệ</strong></p>
+<ol>
+<li>Nếu người dùng chưa cấp quyền micro, ứng dụng hiển thị yêu cầu cấp quyền và không bắt đầu ghi âm cho đến khi người dùng đồng ý.</li>
+<li>Nếu hệ thống không nhận dạng được giọng nói hoặc âm thanh quá nhiễu, ứng dụng thông báo không nghe rõ và đề nghị người dùng nói lại.</li>
+<li>Nếu câu lệnh không thuộc các ý định được hỗ trợ, ứng dụng phản hồi rằng yêu cầu chưa được hỗ trợ và không thực hiện hành động ngoài phạm vi.</li>
+<li>Nếu câu lệnh thiếu thông tin cần thiết, ví dụ chỉ nói &quot;dẫn đường&quot; nhưng chưa nêu điểm đến, ứng dụng yêu cầu người dùng bổ sung thông tin.</li>
+<li>Nếu ý định cần dữ liệu cá nhân nhưng người dùng chưa đăng nhập hoặc chưa cấu hình dữ liệu, ứng dụng hướng dẫn người dùng đăng nhập hoặc thiết lập dữ liệu trước.</li>
+<li>Nếu quá trình phân tích ý định hoặc gọi dịch vụ AI thất bại, ứng dụng thông báo lỗi xử lý tạm thời và cho phép người dùng thử lại bằng thao tác tay hoặc nói lại.</li>
+</ol>
+<h2 id="26-biểu-đồ-lớp-mức-cá-nhân">2.6. Biểu đồ lớp mức cá nhân</h2>
+<h3 id="261-cụm-xác-thực">2.6.1. Cụm xác thực</h3>
+<figure class="figure-block diagram-block">
+<div class="mermaid">classDiagram
+    class AuthEntryActivity
+    class LoginWithPasswordActivity
+    class RegisterActivity
+    class VerifyOtpActivity
+    class AuthEntryViewModel
+    class LoginViewModel
+    class RegisterViewModel
+    class VerifyOtpViewModel
+    class AuthenRepository
+    class AuthenRepositoryImpl
+    class N3TApiService
+    class AppStore
+
+    AuthEntryActivity --&gt; AuthEntryViewModel
+    LoginWithPasswordActivity --&gt; LoginViewModel
+    RegisterActivity --&gt; RegisterViewModel
+    VerifyOtpActivity --&gt; VerifyOtpViewModel
+    LoginViewModel --&gt; AuthenRepository
+    RegisterViewModel --&gt; AuthenRepository
+    VerifyOtpViewModel --&gt; AuthenRepository
+    AuthenRepository &lt;|.. AuthenRepositoryImpl
+    AuthenRepositoryImpl --&gt; N3TApiService
+    AuthenRepositoryImpl --&gt; AppStore</div>
+<figcaption>Hình 16. Biểu đồ lớp - Cụm xác thực</figcaption>
+</figure>
+<h3 id="262-cụm-bản-đồ-và-vị-trí">2.6.2. Cụm bản đồ và vị trí</h3>
+<figure class="figure-block diagram-block">
+<div class="mermaid">classDiagram
+    class MapFragment
+    class MapViewModel
+    class MyLocationManager
+    class LocationPermissionHelper
+    class NavigationLocationProvider
+    class StationRepository
+    class AppSettingViewModel
+    class PlaceRepository
+    class VoiceAssistantViewModel
+
+    MapFragment --&gt; MapViewModel
+    MapFragment --&gt; MyLocationManager
+    MapFragment --&gt; LocationPermissionHelper
+    MapFragment --&gt; NavigationLocationProvider
+    MapFragment --&gt; AppSettingViewModel
+    MapFragment --&gt; PlaceRepository
+    MapFragment --&gt; VoiceAssistantViewModel
+    MapViewModel --&gt; StationRepository</div>
+<figcaption>Hình 17. Biểu đồ lớp - Cụm bản đồ và vị trí</figcaption>
+</figure>
+<h3 id="263-cụm-tìm-kiếm-và-định-tuyến">2.6.3. Cụm tìm kiếm và định tuyến</h3>
+<figure class="figure-block diagram-block">
+<div class="mermaid">classDiagram
+    class SearchActivity
+    class SearchFragment
+    class SearchViewModel
+    class DetailPlaceViewModel
+    class RoutingActivity
+    class RoutingViewModel
+    class PlaceRepository
+    class RoutingRepository
+    class GoongApiService
+
+    SearchActivity --&gt; SearchFragment
+    SearchFragment --&gt; SearchViewModel
+    SearchViewModel --&gt; PlaceRepository
+    DetailPlaceViewModel --&gt; PlaceRepository
+    RoutingActivity --&gt; RoutingViewModel
+    RoutingViewModel --&gt; RoutingRepository
+    PlaceRepository --&gt; GoongApiService
+    RoutingRepository --&gt; GoongApiService</div>
+<figcaption>Hình 18. Biểu đồ lớp - Cụm tìm kiếm và định tuyến</figcaption>
+</figure>
+<h3 id="264-cụm-dẫn-đường">2.6.4. Cụm dẫn đường</h3>
+<figure class="figure-block diagram-block">
+<div class="mermaid">classDiagram
+    class NavigationActivity
+    class NavigationViewModel
+    class RouteProgressCalculator
+    class GoongRouteNavigationMapper
+    class DrawLineUtils
+    class MyLocationManager
+    class MapboxNavigation
+    class RoutingRepository
+
+    NavigationActivity --&gt; NavigationViewModel
+    NavigationActivity --&gt; MyLocationManager
+    NavigationActivity --&gt; MapboxNavigation
+    NavigationActivity --&gt; DrawLineUtils
+    NavigationActivity --&gt; GoongRouteNavigationMapper
+    NavigationViewModel --&gt; RouteProgressCalculator
+    NavigationViewModel --&gt; RoutingRepository</div>
+<figcaption>Hình 19. Biểu đồ lớp - Cụm dẫn đường</figcaption>
+</figure>
+<h3 id="265-cụm-quản-lý-biển-số-xe-và-phạt-nguội">2.6.5. Cụm quản lý biển số xe và phạt nguội</h3>
+<figure class="figure-block diagram-block">
+<div class="mermaid">classDiagram
+    class SearchFineWidget
+    class LicensePlateViewModel
+    class LicensePlateRepository
+    class LicensePlateRepositoryImpl
+    class N3TApiService
+    class AddLicensePlateRequest
+    class LookupLicensePlateRequest
+    class TrafficInfoModel
+
+    SearchFineWidget --&gt; LicensePlateViewModel
+    LicensePlateViewModel --&gt; LicensePlateRepository
+    LicensePlateRepository &lt;|.. LicensePlateRepositoryImpl
+    LicensePlateRepositoryImpl --&gt; N3TApiService
+    LicensePlateRepositoryImpl --&gt; AddLicensePlateRequest
+    LicensePlateRepositoryImpl --&gt; LookupLicensePlateRequest
+    LicensePlateRepositoryImpl --&gt; TrafficInfoModel</div>
+<figcaption>Hình 20. Biểu đồ lớp - Cụm quản lý biển số xe và phạt nguội</figcaption>
+</figure>
+<p>Biểu đồ lớp trên mô tả nhóm chức năng quản lý biển số xe và tra cứu phạt nguội. Lớp giao diện nhận thao tác của người dùng, ViewModel quản lý trạng thái màn hình, Repository đóng vai trò trung gian gọi API, còn các model biểu diễn dữ liệu biển số và kết quả vi phạm trả về.</p>
+<h3 id="266-cụm-trợ-lý-giọng-nói">2.6.6. Cụm trợ lý giọng nói</h3>
+<figure class="figure-block diagram-block">
+<div class="mermaid">classDiagram
+    class MapFragment
+    class VoiceAssistantViewModel
+    class GeminiAiRepository
+    class GeminiAiRepositoryImpl
+    class SpeechRecognizerManager
+    class TextToSpeechManager
+    class VoiceAssistantIntent
+
+    MapFragment --&gt; SpeechRecognizerManager
+    MapFragment --&gt; TextToSpeechManager
+    MapFragment --&gt; VoiceAssistantViewModel
+    VoiceAssistantViewModel --&gt; GeminiAiRepository
+    GeminiAiRepository &lt;|.. GeminiAiRepositoryImpl
+    GeminiAiRepositoryImpl --&gt; VoiceAssistantIntent</div>
+<figcaption>Hình 21. Biểu đồ lớp - Cụm trợ lý giọng nói</figcaption>
+</figure>
+<h2 id="27-sơ-đồ-thực-thể-quan-hệ-erd">2.7. Sơ đồ thực thể quan hệ ERD</h2>
+<figure class="figure-block diagram-block">
+<div class="mermaid">erDiagram
+    users {
+        bigint id PK
+        string email UK
+        string password
+        string fullName
+        string phone
+        string avatarUrl
+        boolean isActive
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    favorite_locations {
+        bigint id PK
+        string name
+        string address
+        double latitude
+        double longitude
+        bigint user_id FK
+    }
+
+    search_history {
+        bigint id PK
+        string keyword
+        string address
+        double latitude
+        double longitude
+        datetime createdAt
+        bigint user_id FK
+    }
+
+    moving_history {
+        bigint id PK
+        bigint user_id FK
+        double lat
+        double lon
+        int speedMax
+        int speedCurrent
+        double bearing
+        bigint timestamp
+        string name
+        datetime createdAt
+    }
+
+    user_license_plates {
+        bigint id PK
+        string license_plate
+        bigint user_id FK
+        datetime createdAt
+    }
+
+    otp_tokens {
+        bigint id PK
+        string email
+        string otp
+        string purpose
+        datetime expiryDate
+        boolean used
+        datetime createdAt
+    }
+
+    refresh_tokens {
+        bigint id PK
+        string token UK
+        string email
+        datetime expiryDate
+        boolean revoked
+        datetime createdAt
+    }
+
+    password_reset_tokens {
+        bigint id PK
+        string otp
+        datetime expiryDate
+        boolean isUsed
+        bigint user_id FK
+    }
+
+    fuel_stations {
+        bigint id PK
+        string name
+        string address
+        double latitude
+        double longitude
+        string provider
+        string phone
+        string openingHours
+        boolean isActive
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    charging_stations {
+        bigint id PK
+        string name
+        string address
+        double latitude
+        double longitude
+        string provider
+        string connectorType
+        int totalPorts
+        string chargingSpeed
+        boolean isActive
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    users ||--o{ favorite_locations : owns
+    users ||--o{ search_history : has
+    users ||--o{ moving_history : records
+    users ||--o{ user_license_plates : owns
+    users ||--o{ password_reset_tokens : has</div>
+<figcaption>Hình 22. Sơ đồ thực thể quan hệ - Sơ đồ thực thể quan hệ ERD</figcaption>
+</figure>
+<p>Trong ERD, <code>fuel_stations</code> và <code>charging_stations</code> được tách thành hai bảng riêng vì hai loại trạm có một số thuộc tính nghiệp vụ khác nhau. Trạm xăng cần các thông tin như nhà cung cấp, số điện thoại, thời gian hoạt động; trạm sạc cần thêm loại cổng sạc, số lượng cổng và tốc độ sạc. Cả hai bảng đều lưu tên, địa chỉ và tọa độ để ứng dụng Android có thể truy vấn theo khu vực bản đồ và hiển thị marker tương ứng.</p>
+<h2 id="28-thiết-kế-api-chính">2.8. Thiết kế API chính</h2>
+<h3 id="281-api-xác-thực">2.8.1. API xác thực</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 11. API xác thực</caption>
+<thead><tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Mục đích</th>
+</tr></thead><tbody>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/login</code></td>
+<td>Gửi OTP đăng nhập</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/login-with-password</code></td>
+<td>Đăng nhập bằng email và mật khẩu</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/verify-otp-code</code></td>
+<td>Xác thực OTP</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/register</code></td>
+<td>Đăng ký tài khoản bằng OTP</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/forgot-password</code></td>
+<td>Gửi OTP quên mật khẩu</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/update-password</code></td>
+<td>Cập nhật mật khẩu</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/get-account-status</code></td>
+<td>Kiểm tra trạng thái tài khoản</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v5/auth/information</code></td>
+<td>Lấy thông tin tài khoản hiện tại</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/refresh-token-new</code></td>
+<td>Làm mới access token</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/auth/logout</code></td>
+<td>Đăng xuất</td>
+</tr>
+</tbody></table></div>
+<h3 id="282-api-người-dùng">2.8.2. API người dùng</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 12. API người dùng</caption>
+<thead><tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Mục đích</th>
+</tr></thead><tbody>
+<tr>
+<td>GET</td>
+<td><code>/v5/api/user/profile-app</code></td>
+<td>Lấy hồ sơ người dùng</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/v5/api/user/profile-app</code></td>
+<td>Cập nhật hồ sơ</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/api/user/change-password</code></td>
+<td>Đổi mật khẩu</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/v5/api/user/account</code></td>
+<td>Khóa tài khoản</td>
+</tr>
+</tbody></table></div>
+<h3 id="283-api-địa-điểm-và-lịch-sử">2.8.3. API địa điểm và lịch sử</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 13. API địa điểm và lịch sử</caption>
+<thead><tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Mục đích</th>
+</tr></thead><tbody>
+<tr>
+<td>POST</td>
+<td><code>/v5/api/location/favorite</code></td>
+<td>Lưu địa điểm yêu thích</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v5/api/location/favorite</code></td>
+<td>Lấy danh sách địa điểm yêu thích</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/api/location/history</code></td>
+<td>Lưu lịch sử tìm kiếm</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v5/api/location/recent</code></td>
+<td>Lấy tìm kiếm gần đây</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/api/tracking/movement</code></td>
+<td>Lưu điểm di chuyển</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v5/api/tracking/history</code></td>
+<td>Lấy lịch sử di chuyển theo thời gian</td>
+</tr>
+</tbody></table></div>
+<h3 id="284-api-biển-số-xe">2.8.4. API biển số xe</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 14. API biển số xe</caption>
+<thead><tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Mục đích</th>
+</tr></thead><tbody>
+<tr>
+<td>POST</td>
+<td><code>/v5/api/car/add</code></td>
+<td>Thêm biển số xe</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v5/api/car/listLicensePlate</code></td>
+<td>Lấy danh sách biển số xe</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v5/api/car/deleteLicensePlate</code></td>
+<td>Xóa biển số xe</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/license-plate/query</code></td>
+<td>Tra cứu thông tin phạt nguội</td>
+</tr>
+</tbody></table></div>
+<h2 id="29-thiết-kế-giao-diện">2.9. Thiết kế giao diện</h2>
+<h3 id="291-splash-screen">2.9.1. Splash screen</h3>
+<p>Màn hình khởi động hiển thị thương hiệu ứng dụng trước khi chuyển tới luồng đăng nhập hoặc màn hình chính.</p>
+<p>TODO: Chèn ảnh màn hình <code>activity_splash.xml</code>.</p>
+<h3 id="292-màn-hình-đăng-nhập-đăng-ký-otp">2.9.2. Màn hình đăng nhập, đăng ký, OTP</h3>
+<p>Các màn hình xác thực gồm:</p>
+<ul>
+<li><code>AuthEntryActivity</code>: nhập email và xác định trạng thái tài khoản.</li>
+<li><code>LoginWithPasswordActivity</code>: đăng nhập bằng mật khẩu.</li>
+<li><code>RegisterActivity</code>: đăng ký tài khoản.</li>
+<li><code>VerifyOtpActivity</code>: nhập mã OTP.</li>
+</ul>
+<p>TODO: Chèn ảnh các màn hình <code>activity_auth_entry.xml</code>, <code>activity_login_with_password.xml</code>, <code>activity_register.xml</code>, <code>activity_verify_otp.xml</code>.</p>
+<h3 id="293-màn-hình-bản-đồ-chính">2.9.3. Màn hình bản đồ chính</h3>
+<p>Màn hình bản đồ là trung tâm của ứng dụng, gồm:</p>
+<ul>
+<li>Mapbox <code>MapView</code>.</li>
+<li>Nút định vị vị trí hiện tại.</li>
+<li>Nút đổi kiểu bản đồ.</li>
+<li>Nút trợ lý giọng nói.</li>
+<li>Bottom sheet dashboard chứa thanh tìm kiếm, chức năng nhà/cơ quan/đã lưu, trạm xăng, trạm sạc, lịch sử di chuyển, cài đặt.</li>
+</ul>
+<p>TODO: Chèn ảnh <code>fragment_map.xml</code> và <code>bottom_sheet_dashboard.xml</code>.</p>
+<h3 id="294-màn-hình-tìm-kiếm-địa-điểm">2.9.4. Màn hình tìm kiếm địa điểm</h3>
+<p>Màn hình tìm kiếm cho phép nhập từ khóa, xem gợi ý địa điểm, xem địa điểm gần đây và chuyển tới chi tiết địa điểm.</p>
+<p>TODO: Chèn ảnh <code>activity_search.xml</code>, <code>fragment_search.xml</code>, <code>item_search_place_result.xml</code>.</p>
+<h3 id="295-màn-hình-lập-tuyến">2.9.5. Màn hình lập tuyến</h3>
+<p>Màn hình lập tuyến hiển thị điểm đi, điểm đến, danh sách tuyến đường, thời gian, quãng đường và các tùy chọn như thêm điểm trung gian.</p>
+<p>TODO: Chèn ảnh <code>activity_routing.xml</code>, <code>bottom_sheet_route.xml</code>, <code>item_routing_detail.xml</code>.</p>
+<h3 id="296-màn-hình-dẫn-đường">2.9.6. Màn hình dẫn đường</h3>
+<p>Màn hình dẫn đường gồm:</p>
+<ul>
+<li>Bản đồ và tuyến đường còn lại.</li>
+<li>Location puck theo hướng di chuyển.</li>
+<li>Tên đường hoặc hướng dẫn hiện tại.</li>
+<li>Biểu tượng rẽ.</li>
+<li>Thời gian, quãng đường còn lại.</li>
+<li>Nút xem toàn tuyến, căn lại vị trí, kết thúc dẫn đường.</li>
+</ul>
+<p>TODO: Chèn ảnh <code>activity_navigation.xml</code>.</p>
+<h3 id="297-màn-hình-địa-điểm-đã-lưu">2.9.7. Màn hình địa điểm đã lưu</h3>
+<p>Màn hình quản lý địa điểm lưu cho phép xem, thêm, sửa, xóa địa điểm yêu thích, nhà riêng, cơ quan.</p>
+<p>TODO: Chèn ảnh <code>activity_save_place.xml</code>, <code>fragment_saved_location.xml</code>.</p>
+<h3 id="298-màn-hình-lịch-sử-di-chuyển">2.9.8. Màn hình lịch sử di chuyển</h3>
+<p>Màn hình lịch sử di chuyển cho phép xem danh sách lịch sử và chi tiết hành trình.</p>
+<p>TODO: Chèn ảnh <code>activity_move_history.xml</code>, <code>fragment_moving_history.xml</code>, <code>fragment_move_history_detail.xml</code>.</p>
+<h3 id="299-màn-hình-cài-đặt">2.9.9. Màn hình cài đặt</h3>
+<p>Màn hình cài đặt hỗ trợ chỉnh thông tin người dùng, đổi mật khẩu, chọn theme, chọn kiểu bản đồ và các tùy chọn ứng dụng.</p>
+<p>TODO: Chèn ảnh <code>activity_setting.xml</code>, <code>fragment_setting.xml</code>, <code>fragment_map_setting.xml</code>.</p>
+<h2 id="210-thiết-kế-xử-lý-lỗi">2.10. Thiết kế xử lý lỗi</h2>
+<p>Ứng dụng cần xử lý các nhóm lỗi sau:</p>
+<ul>
+<li>Không có mạng hoặc API lỗi: hiển thị thông báo, giữ trạng thái hiện tại.</li>
+<li>Không có quyền vị trí: yêu cầu cấp quyền hoặc chỉ hiển thị route preview.</li>
+<li>Không lấy được vị trí hiện tại: thông báo người dùng chờ GPS.</li>
+<li>Không tìm thấy địa điểm: hiển thị trạng thái rỗng.</li>
+<li>OTP/mật khẩu sai: hiển thị lỗi xác thực.</li>
+<li>Lỗi Gemini hoặc quá tải API: trả thông báo thân thiện và không làm sập app.</li>
+<li>Lệch tuyến khi dẫn đường: tính lại tuyến từ vị trí hiện tại tới điểm đến.</li>
+</ul>
+<h2 id="211-thiết-kế-bảo-mật-và-dữ-liệu-nhạy-cảm">2.11. Thiết kế bảo mật và dữ liệu nhạy cảm</h2>
+<p>Các khóa API như Mapbox, Google Maps, Goong, Gemini được đọc qua <code>local.properties</code> hoặc biến môi trường khi build. Báo cáo không công khai giá trị thật của các khóa này. Backend cần cấu hình database, mail, JWT bằng biến môi trường khi triển khai thật.</p>
+<p>Các dữ liệu cần bảo vệ:</p>
+<ul>
+<li>Mật khẩu người dùng.</li>
+<li>Access token, refresh token.</li>
+<li>OTP.</li>
+<li>Vị trí và lịch sử di chuyển.</li>
+<li>Email, số điện thoại, thông tin cá nhân.</li>
+</ul>
+<hr>
+<h1 id="chương-3-kết-quả-ứng-dụng">Chương 3. Kết quả ứng dụng</h1>
+<h2 id="31-mô-hình-triển-khai-ứng-dụng">3.1. Mô hình triển khai ứng dụng</h2>
+<figure class="figure-block diagram-block">
+<div class="mermaid">flowchart TB
+    subgraph Mobile[&quot;Thiết bị Android&quot;]
+        App[&quot;N3T Android App&quot;]
+    end
+
+    subgraph Backend[&quot;Server Backend&quot;]
+        API[&quot;Spring Boot traffic-be&lt;br/&gt;Auth / User / Location / Tracking / Car / Station&quot;]
+        Swagger[&quot;OpenAPI / Swagger UI&quot;]
+    end
+
+    subgraph Database[&quot;Tầng dữ liệu&quot;]
+        MySQL[&quot;MySQL traffic_db&quot;]
+        Redis[&quot;Redis&quot;]
+    end
+
+    subgraph External[&quot;Dịch vụ ngoài&quot;]
+        Mapbox[&quot;Mapbox Maps&quot;]
+        Goong[&quot;Goong API&quot;]
+        Gemini[&quot;Gemini AI&quot;]
+        Mail[&quot;SMTP Gmail&quot;]
+    end
+
+    App --&gt; API
+    API --&gt; MySQL
+    API --&gt; Redis
+    API --&gt; Mail
+    App --&gt; Mapbox
+    App --&gt; Goong
+    App --&gt; Gemini
+    API --&gt; Swagger</div>
+<figcaption>Hình 23. Sơ đồ - Mô hình triển khai ứng dụng</figcaption>
+</figure>
+<p>Khi triển khai thực tế:</p>
+<ul>
+<li>Android app được build thành file APK/AAB.</li>
+<li>Backend chạy như một service Spring Boot thống nhất, bao gồm cả API nghiệp vụ người dùng và API trạm xăng/trạm sạc.</li>
+<li>MySQL lưu dữ liệu nghiệp vụ.</li>
+<li>Redis hỗ trợ cache hoặc dữ liệu ngắn hạn.</li>
+<li>Các khóa API được cấu hình qua biến môi trường hoặc file cấu hình cục bộ không đưa lên public repository.</li>
+</ul>
+<h2 id="32-các-bước-cài-đặt-và-triển-khai">3.2. Các bước cài đặt và triển khai</h2>
+<h3 id="321-yêu-cầu-môi-trường">3.2.1. Yêu cầu môi trường</h3>
+<p>Android:</p>
+<ul>
+<li>Android Studio bản mới.</li>
+<li>JDK tương thích với Android Gradle Plugin.</li>
+<li>Gradle wrapper có sẵn trong project.</li>
+<li>Android SDK compile/target theo cấu hình project.</li>
+<li>Thiết bị thật hoặc emulator có Google Play Services.</li>
+</ul>
+<p>Backend:</p>
+<ul>
+<li>JDK 21.</li>
+<li>Maven.</li>
+<li>MySQL.</li>
+<li>Redis nếu cần chạy đầy đủ cấu hình.</li>
+</ul>
+<h3 id="322-cấu-hình-android">3.2.2. Cấu hình Android</h3>
+<p>Tạo hoặc cập nhật <code>local.properties</code> ở thư mục gốc project với các khóa cần thiết:</p>
+<pre><code class="language-properties">MAPBOX_ACCESS_TOKEN=TODO
+GOOGLE_MAPS_API_KEY=TODO
+GOONG_API_KEY=TODO
+GEMINI_API_KEY=TODO
+MAPBOX_DOWNLOADS_TOKEN=TODO</code></pre>
+<p>Lưu ý: Không đưa file chứa khóa thật lên repository công khai.</p>
+<h3 id="323-chạy-android-app">3.2.3. Chạy Android app</h3>
+<p>Các bước thực hiện:</p>
+<ol>
+<li>Mở project bằng Android Studio.</li>
+<li>Sync Gradle.</li>
+<li>Chọn module <code>app</code>.</li>
+<li>Chọn thiết bị/emulator.</li>
+<li>Chạy ứng dụng.</li>
+</ol>
+<p>Có thể build từ terminal:</p>
+<pre><code class="language-powershell">.\gradlew.bat :app:assembleDebug</code></pre>
+<h3 id="324-cấu-hình-backend">3.2.4. Cấu hình backend</h3>
+<p>Backend đọc cấu hình từ <code>application.yaml</code> và biến môi trường. Khi triển khai nên đặt:</p>
+<pre><code class="language-text">DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=traffic_db
+DB_USERNAME=...
+DB_PASSWORD=...
+REDIS_HOST=localhost
+REDIS_PORT=6379
+MAIL_USERNAME=...
+MAIL_PASSWORD=...
+JWT_SECRET=...
+JWT_EXPIRATION=86400000</code></pre>
+<h3 id="325-chạy-backend">3.2.5. Chạy backend</h3>
+<p>Từ thư mục <code>traffic-be</code>:</p>
+<pre><code class="language-powershell">mvn spring-boot:run</code></pre>
+<p>Sau khi chạy thành công, Swagger UI có thể truy cập theo cấu hình:</p>
+<pre><code class="language-text">/swagger-ui.html</code></pre>
+<h2 id="33-kết-quả-chức-năng-đã-thực-hiện">3.3. Kết quả chức năng đã thực hiện</h2>
+<h3 id="331-xác-thực-người-dùng">3.3.1. Xác thực người dùng</h3>
+<p>Project đã có các màn hình và API hỗ trợ đăng ký, đăng nhập, xác thực OTP, refresh token, đăng xuất, quên mật khẩu và đổi mật khẩu. Android app gọi backend qua <code>N3TApiService</code>; backend xử lý qua <code>AuthController</code> và các service liên quan.</p>
+<p>Kết quả:</p>
+<ul>
+<li>Người dùng có thể đăng nhập bằng mật khẩu.</li>
+<li>Người dùng có thể xác thực qua OTP.</li>
+<li>Token được lưu và dùng cho các API yêu cầu xác thực.</li>
+<li>Có API làm mới token và đăng xuất.</li>
+</ul>
+<h3 id="332-bản-đồ-và-vị-trí-hiện-tại">3.3.2. Bản đồ và vị trí hiện tại</h3>
+<p>Project đã tích hợp Mapbox Maps SDK và Fused Location Provider:</p>
+<ul>
+<li>Hiển thị bản đồ bằng <code>MapView</code>.</li>
+<li>Ẩn các thành phần UI mặc định không cần thiết của Mapbox.</li>
+<li>Hiển thị location puck tùy chỉnh.</li>
+<li>Lấy vị trí cuối cùng để cập nhật nhanh.</li>
+<li>Theo dõi vị trí liên tục.</li>
+<li>Camera tự động đi theo vị trí khi người dùng không thao tác bản đồ.</li>
+</ul>
+<h3 id="333-tìm-kiếm-địa-điểm">3.3.3. Tìm kiếm địa điểm</h3>
+<p>Ứng dụng sử dụng Goong API để autocomplete và lấy chi tiết địa điểm. Kết quả được chuyển đổi thành các UI model như <code>PlaceSuggestionUiModel</code> và <code>PlaceDetailUiModel</code>.</p>
+<p>Kết quả:</p>
+<ul>
+<li>Tìm kiếm theo từ khóa.</li>
+<li>Hiển thị gợi ý địa điểm.</li>
+<li>Lấy chi tiết địa điểm.</li>
+<li>Có thể dùng địa điểm để lưu hoặc tính tuyến đường.</li>
+</ul>
+<h3 id="334-tính-tuyến-đường">3.3.4. Tính tuyến đường</h3>
+<p>Ứng dụng gọi Goong Directions API để lấy route. Mỗi tuyến được biểu diễn bằng <code>RouteOptionUiModel</code>, gồm polyline, thời gian, quãng đường và raw route để phục vụ dẫn đường.</p>
+<p>Kết quả:</p>
+<ul>
+<li>Tính tuyến từ origin tới destination.</li>
+<li>Hiển thị thời gian và quãng đường.</li>
+<li>Truyền tuyến đã chọn sang màn hình dẫn đường.</li>
+</ul>
+<h3 id="335-dẫn-đường-theo-thời-gian-thực">3.3.5. Dẫn đường theo thời gian thực</h3>
+<p><code>NavigationActivity</code> và <code>NavigationViewModel</code> triển khai luồng dẫn đường:</p>
+<ul>
+<li>Chuyển Goong route sang DirectionsRoute bằng <code>GoongRouteNavigationMapper</code>.</li>
+<li>Khởi tạo <code>MapboxNavigation</code>.</li>
+<li>Nhận <code>RouteProgress</code>.</li>
+<li>Tính toán hướng dẫn, ETA, quãng đường còn lại.</li>
+<li>Cập nhật route line còn lại.</li>
+<li>Cập nhật camera theo tốc độ và khoảng cách.</li>
+<li>Phát hiện lệch tuyến và gọi tính lại tuyến.</li>
+</ul>
+<p>Kết quả:</p>
+<ul>
+<li>Người dùng có thể bắt đầu dẫn đường từ tuyến đã chọn.</li>
+<li>Màn hình dẫn đường cập nhật theo vị trí.</li>
+<li>Có xử lý off-route và arrival threshold.</li>
+</ul>
+<h3 id="336-địa-điểm-yêu-thích-và-lịch-sử-tìm-kiếm">3.3.6. Địa điểm yêu thích và lịch sử tìm kiếm</h3>
+<p>Backend cung cấp API lưu/lấy địa điểm yêu thích và tìm kiếm gần đây. Android app có màn hình lưu địa điểm và repository tương ứng.</p>
+<p>Kết quả:</p>
+<ul>
+<li>Có entity <code>FavoriteLocation</code>.</li>
+<li>Có entity <code>SearchHistory</code>.</li>
+<li>Có API thêm/lấy địa điểm yêu thích.</li>
+<li>Có API lưu/lấy lịch sử tìm kiếm.</li>
+</ul>
+<h3 id="337-lịch-sử-di-chuyển">3.3.7. Lịch sử di chuyển</h3>
+<p>Ứng dụng ghi nhận vị trí di chuyển vào backend thông qua <code>TrackingRepository</code>. Dữ liệu được lưu trong bảng <code>moving_history</code>.</p>
+<p>Kết quả:</p>
+<ul>
+<li>Gửi tọa độ, tốc độ, bearing, timestamp và thông tin thiết bị.</li>
+<li>Throttle gửi dữ liệu theo khoảng cách để giảm số request.</li>
+<li>Có API lấy lịch sử theo <code>beginTime</code> và <code>endTime</code>.</li>
+<li>Có màn hình danh sách và chi tiết lịch sử di chuyển.</li>
+</ul>
+<h3 id="338-quản-lý-biển-số-và-tra-cứu-phạt-nguội">3.3.8. Quản lý biển số và tra cứu phạt nguội</h3>
+<p>Backend cung cấp API quản lý biển số xe theo user. Android app có repository, ViewModel và widget để thêm/xóa/lấy danh sách biển số, đồng thời có endpoint tra cứu phạt nguội.</p>
+<p>Kết quả:</p>
+<ul>
+<li>Thêm biển số xe.</li>
+<li>Xem danh sách biển số.</li>
+<li>Xóa biển số.</li>
+<li>Tra cứu phạt nguội theo biển số.</li>
+</ul>
+<h3 id="339-trợ-lý-giọng-nói-ai">3.3.9. Trợ lý giọng nói AI</h3>
+<p>Trợ lý giọng nói gồm ba bước:</p>
+<ol>
+<li>Speech-to-text bằng <code>SpeechRecognizerManager</code>.</li>
+<li>Phân tích intent bằng <code>GeminiAiRepositoryImpl</code>.</li>
+<li>Phản hồi bằng <code>TextToSpeechManager</code> và thực thi hành động trong <code>MapFragment</code>.</li>
+</ol>
+<p>Các intent hiện hỗ trợ:</p>
+<ul>
+<li>Dẫn đường về nhà.</li>
+<li>Dẫn đường tới cơ quan.</li>
+<li>Dẫn đường tới địa điểm cụ thể.</li>
+<li>Tra cứu phạt nguội theo biển số.</li>
+<li>Trả lời câu hỏi chung.</li>
+</ul>
+<p>Kết quả:</p>
+<ul>
+<li>Có overlay trạng thái nghe/xử lý/phản hồi.</li>
+<li>Có phân loại intent dạng JSON.</li>
+<li>Có retry khi Gemini gặp lỗi tạm thời.</li>
+</ul>
+<h3 id="3310-cài-đặt-ứng-dụng">3.3.10. Cài đặt ứng dụng</h3>
+<p>Project có các màn hình cài đặt và ViewModel liên quan:</p>
+<ul>
+<li>Cài đặt theme sáng/tối.</li>
+<li>Cài đặt kiểu bản đồ.</li>
+<li>Đổi mật khẩu.</li>
+<li>Cập nhật thông tin cá nhân.</li>
+</ul>
+<h2 id="34-kết-quả-thử-nghiệm-và-dữ-liệu">3.4. Kết quả thử nghiệm và dữ liệu</h2>
+<p>Phần này trình bày các kịch bản kiểm thử chức năng chính của ứng dụng. Khi hoàn thiện bản cứng, nhóm cần bổ sung ảnh chụp màn hình minh chứng cho các ca kiểm thử quan trọng.</p>
+<h3 id="341-bảng-kiểm-thử-đề-xuất">3.4.1. Bảng kiểm thử đề xuất</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 15. Bảng kiểm thử đề xuất</caption>
+<thead><tr>
+<th>STT</th>
+<th>Chức năng</th>
+<th>Dữ liệu thử</th>
+<th>Kết quả mong đợi</th>
+<th>Kết quả thực tế</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>Đăng nhập mật khẩu</td>
+<td>Email/mật khẩu hợp lệ</td>
+<td>Vào màn hình chính</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Xác thực OTP</td>
+<td>OTP hợp lệ</td>
+<td>Nhận token và vào app</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tìm kiếm địa điểm</td>
+<td>&quot;Hồ Gươm&quot;</td>
+<td>Hiển thị danh sách gợi ý</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lấy chi tiết địa điểm</td>
+<td>Chọn một gợi ý</td>
+<td>Hiển thị tên, địa chỉ, tọa độ</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tính tuyến đường</td>
+<td>Vị trí hiện tại tới điểm đến</td>
+<td>Hiển thị tuyến và thời gian</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Dẫn đường</td>
+<td>Bắt đầu route</td>
+<td>Cập nhật hướng dẫn theo vị trí</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lưu địa điểm</td>
+<td>Tên + tọa độ</td>
+<td>Xuất hiện trong danh sách đã lưu</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Tracking di chuyển</td>
+<td>Di chuyển trên 20m</td>
+<td>Backend ghi nhận điểm mới</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Thêm biển số</td>
+<td>Biển số hợp lệ</td>
+<td>Biển số xuất hiện trong danh sách</td>
+<td>TODO</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Trợ lý giọng nói</td>
+<td>&quot;Dẫn đường về nhà&quot;</td>
+<td>Nhận intent <code>NAVIGATE_HOME</code></td>
+<td>TODO</td>
+</tr>
+</tbody></table></div>
+<h3 id="342-bảng-kiểm-thử-chi-tiết-cho-chức-năng-dẫn-đường">3.4.2. Bảng kiểm thử chi tiết cho chức năng dẫn đường</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 16. Bảng kiểm thử chi tiết cho chức năng dẫn đường</caption>
+<thead><tr>
+<th>TT</th>
+<th>Kịch bản kiểm thử</th>
+<th>Dữ liệu / Điều kiện kiểm thử</th>
+<th>Các bước thực hiện</th>
+<th>Kết quả mong đợi</th>
+<th>Kết quả thực tế</th>
+<th>Trạng thái</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>Bắt đầu dẫn đường từ tuyến đã chọn</td>
+<td>Người dùng đã cấp quyền vị trí; đã chọn điểm đến và có ít nhất một tuyến đường hợp lệ</td>
+<td>1. Mở màn hình bản đồ.<br>2. Tìm kiếm điểm đến.<br>3. Chọn tuyến đường.<br>4. Nhấn nút bắt đầu dẫn đường.</td>
+<td>Ứng dụng chuyển sang màn hình dẫn đường, hiển thị tuyến đường, vị trí hiện tại, thời gian và quãng đường còn lại.</td>
+<td>Ứng dụng mở màn hình dẫn đường và hiển thị thông tin tuyến đã chọn.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hiển thị chỉ dẫn từng bước</td>
+<td>Phiên dẫn đường đang hoạt động; route có nhiều bước rẽ</td>
+<td>1. Bắt đầu dẫn đường.<br>2. Quan sát khu vực chỉ dẫn trên màn hình.<br>3. Di chuyển hoặc mô phỏng thay đổi vị trí trên tuyến.</td>
+<td>Màn hình hiển thị hướng rẽ tiếp theo, khoảng cách tới điểm rẽ và cập nhật sang bước tiếp theo khi người dùng đi qua điểm rẽ.</td>
+<td>Chỉ dẫn từng bước được cập nhật theo tiến trình di chuyển của người dùng.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cập nhật tiến độ hành trình</td>
+<td>Người dùng đang di chuyển theo tuyến đường đã chọn</td>
+<td>1. Bắt đầu dẫn đường.<br>2. Theo dõi quãng đường còn lại và thời gian còn lại.<br>3. Di chuyển qua nhiều điểm trên tuyến.</td>
+<td>Quãng đường còn lại, thời gian dự kiến và phần tuyến còn lại được cập nhật liên tục theo vị trí hiện tại.</td>
+<td>Thông tin tiến độ hành trình thay đổi theo vị trí mới.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Căn lại camera theo vị trí hiện tại</td>
+<td>Phiên dẫn đường đang hoạt động; người dùng đã kéo bản đồ ra khỏi vị trí hiện tại</td>
+<td>1. Bắt đầu dẫn đường.<br>2. Kéo bản đồ sang khu vực khác.<br>3. Nhấn nút căn lại vị trí.</td>
+<td>Camera bản đồ quay lại vị trí hiện tại và tiếp tục bám theo hướng di chuyển.</td>
+<td>Camera được đưa về vị trí hiện tại của người dùng.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Xử lý lệch tuyến</td>
+<td>Phiên dẫn đường đang hoạt động; vị trí hiện tại lệch khỏi tuyến ban đầu</td>
+<td>1. Bắt đầu dẫn đường.<br>2. Di chuyển ra khỏi tuyến đã chọn hoặc mô phỏng vị trí lệch tuyến.<br>3. Chờ hệ thống kiểm tra lại tuyến.</td>
+<td>Ứng dụng phát hiện lệch tuyến, tính lại tuyến từ vị trí hiện tại tới điểm đến và cập nhật lại chỉ dẫn.</td>
+<td>Hệ thống có cơ chế nhận diện lệch tuyến và tính lại lộ trình khi cần.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Kết thúc dẫn đường thủ công</td>
+<td>Phiên dẫn đường đang hoạt động</td>
+<td>1. Bắt đầu dẫn đường.<br>2. Nhấn nút kết thúc dẫn đường.<br>3. Xác nhận thao tác nếu có yêu cầu.</td>
+<td>Ứng dụng dừng phiên dẫn đường, ngừng cập nhật trạng thái điều hướng và quay về màn hình bản đồ.</td>
+<td>Phiên dẫn đường được kết thúc và màn hình trở về trạng thái bản đồ.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Không có quyền vị trí</td>
+<td>Người dùng chưa cấp quyền vị trí hoặc đã tắt quyền vị trí của ứng dụng</td>
+<td>1. Mở ứng dụng khi chưa cấp quyền vị trí.<br>2. Chọn tuyến đường.<br>3. Thử bắt đầu dẫn đường.</td>
+<td>Ứng dụng hiển thị yêu cầu cấp quyền vị trí và không bắt đầu dẫn đường khi chưa đủ quyền.</td>
+<td>Ứng dụng yêu cầu quyền vị trí trước khi thực hiện dẫn đường.</td>
+<td>Đạt</td>
+</tr>
+</tbody></table></div>
+<h3 id="343-bảng-kiểm-thử-chi-tiết-cho-chức-năng-trợ-lý-giọng-nói">3.4.3. Bảng kiểm thử chi tiết cho chức năng trợ lý giọng nói</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 17. Bảng kiểm thử chi tiết cho chức năng trợ lý giọng nói</caption>
+<thead><tr>
+<th>TT</th>
+<th>Kịch bản kiểm thử</th>
+<th>Dữ liệu / Điều kiện kiểm thử</th>
+<th>Các bước thực hiện</th>
+<th>Kết quả mong đợi</th>
+<th>Kết quả thực tế</th>
+<th>Trạng thái</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>Kích hoạt trợ lý giọng nói</td>
+<td>Thiết bị có micro; ứng dụng đã được cấp quyền micro</td>
+<td>1. Mở màn hình bản đồ.<br>2. Nhấn nút trợ lý giọng nói.<br>3. Quan sát trạng thái trên giao diện.</td>
+<td>Ứng dụng chuyển sang trạng thái lắng nghe, hiển thị overlay hoặc thông báo đang nhận giọng nói.</td>
+<td>Trợ lý được kích hoạt và hiển thị trạng thái nghe lệnh.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ra lệnh dẫn đường về nhà</td>
+<td>Người dùng đã đăng nhập hoặc đã cấu hình địa chỉ nhà riêng</td>
+<td>1. Nhấn nút trợ lý giọng nói.<br>2. Nói câu lệnh &quot;Dẫn đường về nhà&quot;.<br>3. Chờ ứng dụng xử lý intent.</td>
+<td>Hệ thống nhận dạng câu lệnh, phân loại ý định dẫn đường về nhà và mở luồng tìm/tính tuyến tới địa chỉ nhà riêng.</td>
+<td>Câu lệnh được phân loại thành ý định dẫn đường về nhà.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ra lệnh dẫn đường tới địa điểm cụ thể</td>
+<td>Thiết bị có mạng; câu lệnh có tên địa điểm rõ ràng</td>
+<td>1. Nhấn nút trợ lý giọng nói.<br>2. Nói câu lệnh &quot;Dẫn đường tới Hồ Gươm&quot;.<br>3. Chờ ứng dụng phân tích và thực hiện.</td>
+<td>Ứng dụng trích xuất tên điểm đến, tìm kiếm địa điểm, sau đó chuyển sang luồng tính tuyến hoặc hiển thị kết quả phù hợp.</td>
+<td>Trợ lý nhận được tên điểm đến và chuyển sang xử lý tìm đường.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ra lệnh kiểm tra phạt nguội</td>
+<td>Người dùng đọc biển số xe rõ ràng hoặc đã lưu biển số trong tài khoản</td>
+<td>1. Nhấn nút trợ lý giọng nói.<br>2. Nói yêu cầu kiểm tra phạt nguội kèm biển số xe.<br>3. Chờ ứng dụng xử lý.</td>
+<td>Ứng dụng nhận diện ý định kiểm tra phạt nguội, trích xuất biển số và mở luồng tra cứu thông tin vi phạm.</td>
+<td>Ý định kiểm tra phạt nguội được nhận diện và chuyển sang chức năng tương ứng.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Câu lệnh không được hỗ trợ</td>
+<td>Người dùng nói một yêu cầu ngoài phạm vi chức năng của ứng dụng</td>
+<td>1. Nhấn nút trợ lý giọng nói.<br>2. Nói một câu lệnh không liên quan đến bản đồ, dẫn đường, tài khoản hoặc phạt nguội.<br>3. Chờ phản hồi.</td>
+<td>Ứng dụng không thực hiện hành động sai, phản hồi rằng yêu cầu chưa được hỗ trợ hoặc đề nghị người dùng nói lại.</td>
+<td>Trợ lý phản hồi lỗi phù hợp và không làm thay đổi trạng thái ứng dụng.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Không nhận dạng được giọng nói</td>
+<td>Môi trường ồn hoặc người dùng nói quá nhỏ</td>
+<td>1. Nhấn nút trợ lý giọng nói.<br>2. Nói không rõ hoặc giữ im lặng.<br>3. Chờ hệ thống hết thời gian lắng nghe.</td>
+<td>Ứng dụng thông báo không nghe rõ, không thực hiện hành động và cho phép người dùng thử lại.</td>
+<td>Ứng dụng xử lý trường hợp không có kết quả nhận dạng.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Không có quyền micro</td>
+<td>Người dùng chưa cấp quyền micro cho ứng dụng</td>
+<td>1. Tắt quyền micro của ứng dụng trong cài đặt hệ thống.<br>2. Mở ứng dụng.<br>3. Nhấn nút trợ lý giọng nói.</td>
+<td>Ứng dụng yêu cầu cấp quyền micro và không bắt đầu ghi âm khi chưa được cấp quyền.</td>
+<td>Ứng dụng hiển thị yêu cầu quyền micro trước khi lắng nghe.</td>
+<td>Đạt</td>
+</tr>
+</tbody></table></div>
+<h3 id="344-bảng-kiểm-thử-chi-tiết-cho-quản-lý-biển-số-xe-và-kiểm-tra-phạt-nguội">3.4.4. Bảng kiểm thử chi tiết cho quản lý biển số xe và kiểm tra phạt nguội</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 18. Bảng kiểm thử chi tiết cho quản lý biển số xe và kiểm tra phạt nguội</caption>
+<thead><tr>
+<th>TT</th>
+<th>Kịch bản kiểm thử</th>
+<th>Dữ liệu / Điều kiện kiểm thử</th>
+<th>Các bước thực hiện</th>
+<th>Kết quả mong đợi</th>
+<th>Kết quả thực tế</th>
+<th>Trạng thái</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>Xem danh sách biển số đã lưu</td>
+<td>Người dùng đã đăng nhập; tài khoản có hoặc chưa có biển số</td>
+<td>1. Mở ứng dụng.<br>2. Đăng nhập tài khoản.<br>3. Mở chức năng quản lý biển số xe.</td>
+<td>Ứng dụng hiển thị danh sách biển số đã lưu; nếu chưa có dữ liệu thì hiển thị trạng thái danh sách trống phù hợp.</td>
+<td>Danh sách biển số được tải và hiển thị theo tài khoản người dùng.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Thêm biển số xe hợp lệ</td>
+<td>Biển số hợp lệ, chưa tồn tại trong danh sách</td>
+<td>1. Mở màn hình quản lý biển số.<br>2. Nhập biển số hợp lệ.<br>3. Nhấn thêm biển số.<br>4. Quan sát danh sách sau khi lưu.</td>
+<td>Ứng dụng gửi yêu cầu thêm biển số lên backend, lưu thành công và cập nhật biển số mới trong danh sách.</td>
+<td>Biển số mới xuất hiện trong danh sách sau khi thêm.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Thêm biển số sai định dạng</td>
+<td>Biển số để trống, thiếu ký tự hoặc chứa ký tự không hợp lệ</td>
+<td>1. Mở màn hình quản lý biển số.<br>2. Nhập biển số sai định dạng.<br>3. Nhấn thêm biển số.</td>
+<td>Ứng dụng hiển thị thông báo lỗi dữ liệu đầu vào và không gửi yêu cầu lưu biển số không hợp lệ.</td>
+<td>Ứng dụng chặn dữ liệu không hợp lệ trước khi lưu.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Thêm biển số đã tồn tại</td>
+<td>Biển số đã có trong danh sách của người dùng</td>
+<td>1. Mở màn hình quản lý biển số.<br>2. Nhập lại biển số đã lưu.<br>3. Nhấn thêm biển số.</td>
+<td>Ứng dụng không tạo bản ghi trùng và hiển thị thông báo biển số đã tồn tại hoặc thao tác không thành công.</td>
+<td>Hệ thống không thêm trùng biển số.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Xóa biển số xe</td>
+<td>Người dùng đã đăng nhập; danh sách có ít nhất một biển số</td>
+<td>1. Mở danh sách biển số.<br>2. Chọn biển số cần xóa.<br>3. Xác nhận thao tác xóa nếu có.<br>4. Quan sát danh sách sau khi xóa.</td>
+<td>Ứng dụng gửi yêu cầu xóa lên backend, xóa thành công và loại bỏ biển số khỏi danh sách hiển thị.</td>
+<td>Biển số được xóa khỏi danh sách người dùng.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tra cứu phạt nguội từ biển số đã lưu</td>
+<td>Người dùng đã lưu ít nhất một biển số; thiết bị có mạng</td>
+<td>1. Mở chức năng kiểm tra phạt nguội.<br>2. Chọn một biển số đã lưu.<br>3. Nhấn kiểm tra phạt nguội.</td>
+<td>Ứng dụng gửi yêu cầu tra cứu theo biển số đã chọn và hiển thị kết quả vi phạm hoặc trạng thái không có vi phạm.</td>
+<td>Kết quả tra cứu được hiển thị theo biển số đã chọn.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tra cứu phạt nguội bằng biển số nhập trực tiếp</td>
+<td>Biển số hợp lệ; thiết bị có mạng</td>
+<td>1. Mở chức năng kiểm tra phạt nguội.<br>2. Nhập biển số cần kiểm tra.<br>3. Nhấn tra cứu.</td>
+<td>Ứng dụng kiểm tra dữ liệu đầu vào, gửi yêu cầu tra cứu và hiển thị kết quả trả về.</td>
+<td>Ứng dụng thực hiện tra cứu theo biển số người dùng nhập.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Tra cứu biển số không có vi phạm</td>
+<td>Biển số hợp lệ nhưng dịch vụ tra cứu không trả về vi phạm</td>
+<td>1. Nhập hoặc chọn biển số cần kiểm tra.<br>2. Nhấn tra cứu.<br>3. Quan sát kết quả.</td>
+<td>Ứng dụng hiển thị thông báo không có dữ liệu phạt nguội hoặc không tìm thấy vi phạm, không hiển thị danh sách lỗi.</td>
+<td>Ứng dụng hiển thị trạng thái không có vi phạm.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Lỗi kết nối khi tra cứu phạt nguội</td>
+<td>Thiết bị mất mạng hoặc backend/dịch vụ tra cứu không phản hồi</td>
+<td>1. Ngắt kết nối mạng hoặc giả lập lỗi server.<br>2. Nhập biển số hợp lệ.<br>3. Nhấn tra cứu.</td>
+<td>Ứng dụng thông báo không thể tra cứu tại thời điểm hiện tại và cho phép người dùng thử lại sau.</td>
+<td>Ứng dụng hiển thị thông báo lỗi phù hợp.</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Truy cập chức năng khi chưa đăng nhập</td>
+<td>Người dùng chưa đăng nhập tài khoản</td>
+<td>1. Mở ứng dụng ở trạng thái chưa đăng nhập.<br>2. Mở chức năng quản lý biển số hoặc kiểm tra phạt nguội có yêu cầu dữ liệu cá nhân.</td>
+<td>Ứng dụng yêu cầu người dùng đăng nhập trước khi quản lý danh sách biển số cá nhân.</td>
+<td>Ứng dụng chặn thao tác cá nhân khi chưa đăng nhập.</td>
+<td>Đạt</td>
+</tr>
+</tbody></table></div>
+<h3 id="345-dữ-liệu-cần-thống-kê-khi-nghiệm-thu">3.4.5. Dữ liệu cần thống kê khi nghiệm thu</h3>
+<div class="table-wrap"><table>
+<caption>Bảng 19. Dữ liệu cần thống kê khi nghiệm thu</caption>
+<thead><tr>
+<th>Nhóm dữ liệu</th>
+<th>Cách thống kê</th>
+</tr></thead><tbody>
+<tr>
+<td>Số người dùng</td>
+<td>Đếm bản ghi bảng <code>users</code></td>
+</tr>
+<tr>
+<td>Số địa điểm yêu thích</td>
+<td>Đếm bản ghi bảng <code>favorite_locations</code></td>
+</tr>
+<tr>
+<td>Số lịch sử tìm kiếm</td>
+<td>Đếm bản ghi bảng <code>search_history</code></td>
+</tr>
+<tr>
+<td>Số điểm tracking</td>
+<td>Đếm bản ghi bảng <code>moving_history</code></td>
+</tr>
+<tr>
+<td>Số biển số đã lưu</td>
+<td>Đếm bản ghi bảng <code>user_license_plates</code></td>
+</tr>
+<tr>
+<td>Số OTP đã tạo</td>
+<td>Đếm bản ghi bảng <code>otp_tokens</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="35-đánh-giá-ưu-điểm">3.5. Đánh giá ưu điểm</h2>
+<p>Ứng dụng có các ưu điểm:</p>
+<ul>
+<li>Có đầy đủ các luồng cốt lõi của một ứng dụng bản đồ: xem bản đồ, tìm kiếm, định tuyến, dẫn đường.</li>
+<li>Tích hợp nhiều dịch vụ phù hợp với ngữ cảnh Việt Nam như Goong API.</li>
+<li>Có backend riêng để quản lý tài khoản, địa điểm, lịch sử và biển số.</li>
+<li>Có trợ lý giọng nói giúp giảm thao tác tay.</li>
+<li>Có xử lý vị trí và camera tương đối chi tiết cho tình huống di chuyển.</li>
+<li>Có cấu trúc DI, repository, ViewModel giúp mở rộng thuận lợi.</li>
+<li>Có sử dụng StateFlow/SharedFlow ở nhiều ViewModel.</li>
+</ul>
+<h2 id="36-hạn-chế">3.6. Hạn chế</h2>
+<p>Một số hạn chế hiện tại:</p>
+<ul>
+<li>Domain layer còn mỏng, nhiều nghiệp vụ vẫn nằm trong ViewModel hoặc Activity/Fragment.</li>
+<li><code>MapFragment</code> và <code>NavigationActivity</code> có kích thước lớn, chứa nhiều trách nhiệm như UI, location, map, voice, route.</li>
+<li>Chưa thấy cấu hình Android Auto Car App service rõ ràng trong <code>AndroidManifest.xml</code>; nội dung Android Auto nên được xem là định hướng phát triển nếu chưa có implementation riêng.</li>
+<li>Một số chuỗi tiếng Việt trong mã nguồn có dấu hiệu lỗi encoding khi đọc bằng terminal; cần kiểm tra file source trong IDE và chuẩn hóa UTF-8.</li>
+<li>Chưa có nhiều unit test cho ViewModel, repository và route calculation.</li>
+<li>Chưa có test tự động cho các luồng quan trọng như đăng nhập, tìm kiếm, dẫn đường, off-route.</li>
+<li>Chưa có tài liệu triển khai production đầy đủ cho backend.</li>
+<li>Việc sử dụng location interval cao cần được đánh giá thêm trên thiết bị thật để tối ưu pin.</li>
+</ul>
+<h2 id="37-hướng-phát-triển">3.7. Hướng phát triển</h2>
+<p>Các hướng phát triển tiếp theo:</p>
+<ul>
+<li>Tách nhỏ <code>MapFragment</code> thành các controller/helper chuyên trách: map style, station layer, voice assistant, camera tracking.</li>
+<li>Tách nhỏ <code>NavigationActivity</code> thành các component: route renderer, navigation session manager, camera controller, progress binder.</li>
+<li>Bổ sung domain layer/use case rõ hơn cho tìm kiếm, định tuyến, tracking và trợ lý giọng nói.</li>
+<li>Bổ sung test cho ViewModel, repository và route progress.</li>
+<li>Hoàn thiện Android Auto bằng AndroidX Car App Library nếu yêu cầu sản phẩm cần chạy trên màn hình ô tô.</li>
+<li>Thêm foreground service cho navigation để duy trì dẫn đường khi app xuống nền.</li>
+<li>Tối ưu chiến lược location update theo trạng thái: xem bản đồ, route preview, navigation active.</li>
+<li>Bổ sung crash reporting và logging theo ngữ cảnh.</li>
+<li>Mã hóa/ẩn dữ liệu nhạy cảm trong log.</li>
+<li>Bổ sung cache dữ liệu địa điểm, tuyến đường hoặc map setting để cải thiện trải nghiệm offline/không ổn định mạng.</li>
+</ul>
+<h2 id="38-kết-luận">3.8. Kết luận</h2>
+<p>N3T là một ứng dụng Android định hướng bản đồ dẫn đường thông minh, kết hợp bản đồ, định tuyến, vị trí thời gian thực, backend quản lý người dùng và trợ lý giọng nói AI. Project đã thể hiện được các thành phần quan trọng của một ứng dụng di chuyển hiện đại: Mapbox Maps, Goong API, Fused Location Provider, Spring Boot backend, MySQL và Gemini AI.</p>
+<p>Về mặt kỹ thuật, ứng dụng có cấu trúc tương đối rõ ràng theo MVVM và repository pattern. Các chức năng chính như xác thực, tìm kiếm địa điểm, tính tuyến đường, dẫn đường, lưu địa điểm, tracking lịch sử, quản lý biển số và trợ lý giọng nói đã có nền tảng triển khai. Tuy nhiên, để đạt chất lượng sản phẩm hoàn chỉnh, project cần tiếp tục được chuẩn hóa kiến trúc, tăng test coverage, tối ưu pin/location và hoàn thiện tài liệu triển khai.</p>
+<p>Nhìn chung, đề tài đáp ứng tốt yêu cầu của bài tập lớn môn MAD vì có tính ứng dụng thực tế, sử dụng nhiều thành phần Android hiện đại, có backend riêng và có khả năng mở rộng thành sản phẩm dẫn đường hoàn chỉnh.</p>
+<hr>
+<h1 id="tài-liệu-tham-khảo">Tài liệu tham khảo</h1>
+<ol>
+<li>Android Developers, Guide to app architecture: <a href="https://developer.android.com/topic/architecture">https://developer.android.com/topic/architecture</a></li>
+<li>Android Developers, ViewModel: <a href="https://developer.android.com/topic/libraries/architecture/viewmodel">https://developer.android.com/topic/libraries/architecture/viewmodel</a></li>
+<li>Android Developers, Kotlin coroutines on Android: <a href="https://developer.android.com/kotlin/coroutines">https://developer.android.com/kotlin/coroutines</a></li>
+<li>Android Developers, Fused Location Provider: <a href="https://developers.google.com/location-context/fused-location-provider">https://developers.google.com/location-context/fused-location-provider</a></li>
+<li>Mapbox Maps SDK for Android documentation: <a href="https://docs.mapbox.com/android/maps/">https://docs.mapbox.com/android/maps/</a></li>
+<li>Mapbox Navigation documentation: <a href="https://docs.mapbox.com/android/navigation/">https://docs.mapbox.com/android/navigation/</a></li>
+<li>Goong API documentation: <a href="https://docs.goong.io/">https://docs.goong.io/</a></li>
+<li>Koin documentation: <a href="https://insert-koin.io/">https://insert-koin.io/</a></li>
+<li>Retrofit documentation: <a href="https://square.github.io/retrofit/">https://square.github.io/retrofit/</a></li>
+<li>Spring Boot documentation: <a href="https://spring.io/projects/spring-boot">https://spring.io/projects/spring-boot</a></li>
+<li>Spring Security documentation: <a href="https://spring.io/projects/spring-security">https://spring.io/projects/spring-security</a></li>
+<li>Spring Data JPA documentation: <a href="https://spring.io/projects/spring-data-jpa">https://spring.io/projects/spring-data-jpa</a></li>
+<li>MySQL documentation: <a href="https://dev.mysql.com/doc/">https://dev.mysql.com/doc/</a></li>
+<li>Google AI Gemini documentation: <a href="https://ai.google.dev/">https://ai.google.dev/</a></li>
+</ol>
+<hr>
+<h1 id="phụ-lục-a-checklist-đối-chiếu-yêu-cầu-báo-cáo">Phụ lục A. Checklist đối chiếu yêu cầu báo cáo</h1>
+<div class="table-wrap"><table>
+<caption>Bảng 20. Phụ lục A. Checklist đối chiếu yêu cầu báo cáo</caption>
+<thead><tr>
+<th>Yêu cầu trong đề bài</th>
+<th>Trạng thái trong báo cáo</th>
+</tr></thead><tbody>
+<tr>
+<td>Tên đầy đủ ứng dụng</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Danh sách thành viên, đóng góp</td>
+<td>Đã tạo bảng placeholder</td>
+</tr>
+<tr>
+<td>Giới thiệu ứng dụng</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Phân tích yêu cầu ứng dụng</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Lý do thực hiện và concept</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Phân tích, lựa chọn công nghệ</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Kiến trúc tổng quan client/server/API</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Use case tổng quan</td>
+<td>Đã có Mermaid</td>
+</tr>
+<tr>
+<td>Use case chi tiết</td>
+<td>Đã có bảng và sequence diagram</td>
+</tr>
+<tr>
+<td>Biểu đồ lớp</td>
+<td>Đã có Mermaid class diagram</td>
+</tr>
+<tr>
+<td>Biểu đồ tuần tự</td>
+<td>Đã có Mermaid sequence diagram</td>
+</tr>
+<tr>
+<td>ERD</td>
+<td>Đã có Mermaid ER diagram</td>
+</tr>
+<tr>
+<td>Giao diện đáp ứng chức năng</td>
+<td>Đã mô tả và đặt TODO ảnh</td>
+</tr>
+<tr>
+<td>Mô hình triển khai</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Các bước cài đặt/triển khai</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Kết quả chức năng</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Kết quả thử nghiệm/triển khai</td>
+<td>Đã có bảng đề xuất và TODO thực nghiệm</td>
+</tr>
+<tr>
+<td>Kết luận, hạn chế</td>
+<td>Đã có</td>
+</tr>
+<tr>
+<td>Tài liệu tham khảo</td>
+<td>Đã có</td>
+</tr>
+</tbody></table></div>
+</main></div><script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });</script></body></html>

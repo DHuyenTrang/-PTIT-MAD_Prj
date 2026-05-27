@@ -18,6 +18,7 @@ import com.n3t.mobile.view_model.authen.verify_otp.VerifyOtpViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+/** Mo ta vai tro cua VerifyOtpActivity trong module hien tai. */
 class VerifyOtpActivity : AppCompatActivity() {
 
     companion object {
@@ -32,6 +33,7 @@ class VerifyOtpActivity : AppCompatActivity() {
     private var passwordStr: String = ""
     private var mode: String = MODE_REGISTER
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityVerifyOtpBinding.inflate(layoutInflater)
@@ -47,6 +49,7 @@ class VerifyOtpActivity : AppCompatActivity() {
         observeViewModel()
     }
 
+    /** Xu ly nghiep vu cua ham setupListeners. */
     private fun setupListeners() {
         binding.buttonBack.setOnClickListener { finish() }
 
@@ -55,9 +58,12 @@ class VerifyOtpActivity : AppCompatActivity() {
         }
 
         binding.otpPinView.addTextChangedListener(object : TextWatcher {
+            /** Xu ly nghiep vu cua ham beforeTextChanged. */
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            /** Xu ly nghiep vu cua ham onTextChanged. */
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
 
+            /** Xu ly nghiep vu cua ham afterTextChanged. */
             override fun afterTextChanged(s: Editable?) {
                 val otpCode = s.toString()
                 if (otpCode.length == 6) {
@@ -78,6 +84,7 @@ class VerifyOtpActivity : AppCompatActivity() {
         })
     }
 
+    /** Xu ly nghiep vu cua ham observeViewModel. */
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 
+/** Xu ly nghiep vu cua ham getBitmapFromDrawable. */
 fun getBitmapFromDrawable(sourceDrawable: Drawable?): Bitmap? {
     if (sourceDrawable == null) {
         return null

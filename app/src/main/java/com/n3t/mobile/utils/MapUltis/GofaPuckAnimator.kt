@@ -22,6 +22,7 @@ import com.mapbox.maps.plugin.locationcomponent.generated.LocationComponentSetti
 import com.mapbox.maps.threading.AnimationThreadController
 import com.mapbox.maps.util.MathUtils
 
+/** Mo ta vai tro cua GofaPuckAnimator trong module hien tai. */
 internal class GofaPuckAnimator(
     indicatorPositionChangedListener: OnIndicatorPositionChangedListener,
     indicatorBearingChangedListener: OnIndicatorBearingChangedListener,
@@ -62,6 +63,7 @@ internal class GofaPuckAnimator(
         this.accuracyRadiusAnimator = radiusAnimator
     }
 
+    /** Xu ly nghiep vu cua ham setUpdateListeners. */
     fun setUpdateListeners(
         onLocationUpdated: ((Point) -> Unit),
         onBearingUpdated: ((Double) -> Unit),
@@ -72,12 +74,14 @@ internal class GofaPuckAnimator(
         accuracyRadiusAnimator.setUpdateListener(onAccuracyRadiusUpdated)
     }
 
+    /** Xu ly nghiep vu cua ham onStart. */
     fun onStart() {
         if (pulsingAnimator.enabled) {
             pulsingAnimator.animateInfinite()
         }
     }
 
+    /** Xu ly nghiep vu cua ham onStop. */
     fun onStop() {
         bearingAnimator.cancelRunning()
         positionAnimator.cancelRunning()
@@ -85,6 +89,7 @@ internal class GofaPuckAnimator(
         accuracyRadiusAnimator.cancelRunning()
     }
 
+    /** Xu ly nghiep vu cua ham animateBearing. */
     fun animateBearing(
         vararg targets: Double,
         options: (ValueAnimator.() -> Unit)?
@@ -95,6 +100,7 @@ internal class GofaPuckAnimator(
         )
     }
 
+    /** Xu ly nghiep vu cua ham animatePosition. */
     fun animatePosition(
         vararg targets: Point,
         options: (ValueAnimator.() -> Unit)?
@@ -102,6 +108,7 @@ internal class GofaPuckAnimator(
         positionAnimator.animate(*targets, options = options)
     }
 
+    /** Xu ly nghiep vu cua ham animateAccuracyRadius. */
     fun animateAccuracyRadius(
         vararg targets: Double,
         options: (ValueAnimator.() -> Unit)?
@@ -109,6 +116,7 @@ internal class GofaPuckAnimator(
         accuracyRadiusAnimator.animate(*targets.toTypedArray(), options = options)
     }
 
+    /** Xu ly nghiep vu cua ham updatePulsingRadius. */
     fun updatePulsingRadius(target: Double, settings: LocationComponentSettings) {
         pulsingAnimator.apply {
             enabled = settings.pulsingEnabled
@@ -121,6 +129,7 @@ internal class GofaPuckAnimator(
         }
     }
 
+    /** Xu ly nghiep vu cua ham applySettings. */
     fun applySettings(enabled: Boolean) {
         pulsingAnimator.apply {
             if (enabled) {
@@ -131,24 +140,29 @@ internal class GofaPuckAnimator(
         }
     }
 
+    /** Xu ly nghiep vu cua ham updateBearingAnimator. */
     fun updateBearingAnimator(block: ValueAnimator.() -> Unit) {
         bearingAnimator.updateOptions(block)
     }
 
+    /** Xu ly nghiep vu cua ham updatePositionAnimator. */
     fun updatePositionAnimator(block: ValueAnimator.() -> Unit) {
         positionAnimator.updateOptions(block)
     }
 
+    /** Xu ly nghiep vu cua ham updateAccuracyRadiusAnimator. */
     fun updateAccuracyRadiusAnimator(block: ValueAnimator.() -> Unit) {
         accuracyRadiusAnimator.updateOptions(block)
     }
 }
 
+/** Mo ta vai tro cua GofaBearingAnimator trong module hien tai. */
 internal class GofaBearingAnimator(private val indicatorBearingChangedListener: OnIndicatorBearingChangedListener) : GofaAnimator<Double>(
     Evaluators.DOUBLE) {
 
     override var enabled = true
 
+    /** Xu ly nghiep vu cua ham updateLayer. */
     override fun updateLayer(fraction: Float, value: Double) {
         if (enabled) {
             indicatorBearingChangedListener.onIndicatorBearingChanged(value)
@@ -156,16 +170,20 @@ internal class GofaBearingAnimator(private val indicatorBearingChangedListener: 
     }
 }
 
+/** Mo ta vai tro cua GofaPositionAnimator trong module hien tai. */
 internal class GofaPositionAnimator(private val indicatorPositionChangedListener: OnIndicatorPositionChangedListener) : GofaAnimator<Point>(
     Evaluators.POINT) {
 
+    /** Xu ly nghiep vu cua ham updateLayer. */
     override fun updateLayer(fraction: Float, value: Point) {
         indicatorPositionChangedListener.onIndicatorPositionChanged(value)
     }
 }
 
+/** Mo ta vai tro cua GofaAccuracyRadiusAnimator trong module hien tai. */
 internal class GofaAccuracyRadiusAnimator(private val accuracyRadiusChangedListener: OnIndicatorAccuracyRadiusChangedListener) :
     GofaAnimator<Double>(Evaluators.DOUBLE) {
+    /** Xu ly nghiep vu cua ham updateLayer. */
     override fun updateLayer(fraction: Float, value: Double) {
         if (enabled) {
             accuracyRadiusChangedListener.onIndicatorAccuracyRadiusChanged(value)
@@ -174,6 +192,7 @@ internal class GofaAccuracyRadiusAnimator(private val accuracyRadiusChangedListe
     }
 }
 
+/** Mo ta vai tro cua GofaPulsingAnimator trong module hien tai. */
 internal class GofaPulsingAnimator(private val pixelRatio: Float = 1.0f) :
     GofaAnimator<Double>(Evaluators.DOUBLE) {
     var maxRadius: Double = DEFAULT_RADIUS_DP * pixelRatio
@@ -189,6 +208,7 @@ internal class GofaPulsingAnimator(private val pixelRatio: Float = 1.0f) :
         interpolator = PULSING_DEFAULT_INTERPOLATOR
     }
 
+    /** Xu ly nghiep vu cua ham animateInfinite. */
     fun animateInfinite() {
         if (maxRadius <= 0.0) {
             maxRadius = DEFAULT_RADIUS_DP * pixelRatio
@@ -197,6 +217,7 @@ internal class GofaPulsingAnimator(private val pixelRatio: Float = 1.0f) :
             animate(0.0, maxRadius)
         }
         addListener(object : AnimatorListenerAdapter() {
+            /** Xu ly nghiep vu cua ham onAnimationRepeat. */
             override fun onAnimationRepeat(animation: Animator) {
                 super.onAnimationRepeat(animation)
                 setObjectValues(0.0, maxRadius)
@@ -204,6 +225,7 @@ internal class GofaPulsingAnimator(private val pixelRatio: Float = 1.0f) :
         })
     }
 
+    /** Xu ly nghiep vu cua ham updateLayer. */
     override fun updateLayer(fraction: Float, value: Double) {
         var opacity = 1.0f
         if (pulseFadeEnabled) {
@@ -223,6 +245,7 @@ internal class GofaPulsingAnimator(private val pixelRatio: Float = 1.0f) :
     }
 }
 
+/** Mo ta vai tro cua GofaAnimator trong module hien tai. */
 internal abstract class GofaAnimator<T>(
     evaluator: TypeEvaluator<T>
 ) : ValueAnimator() {
@@ -233,6 +256,7 @@ internal abstract class GofaAnimator<T>(
     internal var userConfiguredAnimator: ValueAnimator
     internal open var enabled = false
 
+    /** Xu ly nghiep vu cua ham updateLayer. */
     abstract fun updateLayer(fraction: Float, value: T)
 
     init {
@@ -284,12 +308,14 @@ internal abstract class GofaAnimator<T>(
         return super.clone()
     }
 
+    /** Xu ly nghiep vu cua ham setUpdateListener. */
     fun setUpdateListener(updateListener: ((T) -> Unit)) {
         if (this.updateListener != updateListener) {
             this.updateListener = updateListener
         }
     }
 
+    /** Xu ly nghiep vu cua ham animate. */
     fun animate(
         vararg targets: T,
         options: (ValueAnimator.() -> Unit)? = null
@@ -309,10 +335,12 @@ internal abstract class GofaAnimator<T>(
         }
     }
 
+    /** Xu ly nghiep vu cua ham updateOptions. */
     fun updateOptions(block: ValueAnimator.() -> Unit) {
         if (isRunning) {
             addListener(object : AnimatorListenerAdapter() {
 
+                /** Xu ly nghiep vu cua ham onAnimationEnd. */
                 override fun onAnimationEnd(animation: Animator, isReverse: Boolean) {
                     super.onAnimationEnd(animation, isReverse)
                     block.invoke(this@GofaAnimator)
@@ -324,6 +352,7 @@ internal abstract class GofaAnimator<T>(
         }
     }
 
+    /** Xu ly nghiep vu cua ham cancelRunning. */
     fun cancelRunning() {
         AnimationThreadController.postOnAnimatorThread {
             if (isRunning) {
@@ -340,6 +369,7 @@ internal abstract class GofaAnimator<T>(
     }
 }
 
+/** Mo ta vai tro cua Evaluators trong module hien tai. */
 object Evaluators {
 
     /**

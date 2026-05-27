@@ -3,10 +3,12 @@ package com.n3t.mobile.data.model.common
 import androidx.appcompat.app.AppCompatDelegate
 import com.n3t.mobile.R
 
+/** Mo ta vai tro cua ThemeMode trong module hien tai. */
 enum class ThemeMode {
     SYSTEM, LIGHT, DARK
 }
 
+/** Xu ly nghiep vu cua ham ThemeMode. */
 fun ThemeMode.getTheme() : Int {
     return when (this) {
         ThemeMode.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
@@ -15,6 +17,7 @@ fun ThemeMode.getTheme() : Int {
     }
 }
 
+/** Xu ly nghiep vu cua ham ThemeMode. */
 fun ThemeMode.getImage(): Int {
     return when (this) {
         ThemeMode.SYSTEM -> R.drawable.ic_theme_auto
@@ -23,6 +26,7 @@ fun ThemeMode.getImage(): Int {
     }
 }
 
+/** Xu ly nghiep vu cua ham ThemeMode. */
 fun ThemeMode.getTitleResource(): Int {
     return when (this) {
         ThemeMode.SYSTEM -> R.string.auto
@@ -31,6 +35,7 @@ fun ThemeMode.getTitleResource(): Int {
     }
 }
 
+/** Xu ly nghiep vu cua ham ThemeMode. */
 fun ThemeMode.getDescriptionResource(): Int {
     return when (this) {
         ThemeMode.SYSTEM -> R.string.theme_auto_description

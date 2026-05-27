@@ -10,14 +10,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/** Mo ta vai tro cua RegisterUIState trong module hien tai. */
 sealed class RegisterUIState {
+    /** Mo ta vai tro cua Idle trong module hien tai. */
     object Idle : RegisterUIState()
+    /** Mo ta vai tro cua Loading trong module hien tai. */
     object Loading : RegisterUIState()
+    /** Mo ta vai tro cua Error trong module hien tai. */
     data class Error(val message: String) : RegisterUIState()
     /** OTP sent successfully, navigate to VerifyOtpActivity */
     data class OtpSent(val email: String) : RegisterUIState()
 }
 
+/** Mo ta vai tro cua RegisterViewModel trong module hien tai. */
 class RegisterViewModel(
     private val authenRepository: AuthenRepository,
 ) : ViewModel() {
@@ -46,6 +51,7 @@ class RegisterViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham resetState. */
     fun resetState() {
         _uiState.value = RegisterUIState.Idle
     }

@@ -2,6 +2,7 @@ package com.n3t.mobile.data.model.nominatim
 
 import com.google.gson.annotations.SerializedName
 
+/** Mo ta vai tro cua DetailNominatimModel trong module hien tai. */
 data class DetailNominatimModel (
     @SerializedName("place_id") val placeId: Int?,
     @SerializedName("osm_id") val osmId: Int?,

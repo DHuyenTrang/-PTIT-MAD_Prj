@@ -1,5 +1,6 @@
 package com.n3t.mobile.data.model.api_util
 
+/** Mo ta vai tro cua StatusCode trong module hien tai. */
 object StatusCode {
 	/// [200] Success
 	const val SUCCESS = 200

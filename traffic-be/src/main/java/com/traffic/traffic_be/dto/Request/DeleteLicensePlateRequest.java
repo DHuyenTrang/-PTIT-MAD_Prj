@@ -7,6 +7,7 @@ import lombok.Getter;
 import java.util.List;
 
 @Getter
+/** Mo ta vai tro cua DeleteLicensePlateRequest trong module hien tai. */
 public class DeleteLicensePlateRequest {
     @NotEmpty
     @JsonProperty("license_plates")

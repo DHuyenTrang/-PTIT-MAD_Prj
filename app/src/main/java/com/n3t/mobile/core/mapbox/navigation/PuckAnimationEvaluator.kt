@@ -19,9 +19,11 @@ internal class PuckAnimationEvaluator(
 
     private var interpolator: TimeInterpolator? = null
 
+    /** Xu ly nghiep vu cua ham getInterpolation. */
     override fun getInterpolation(input: Float): Float =
         interpolator?.getInterpolation(input) ?: input
 
+    /** Xu ly nghiep vu cua ham evaluate. */
     override fun evaluate(fraction: Float, startValue: Point, endValue: Point): Point {
         if (interpolator == null) {
             // we defer creation of TimeInterpolator until we know startValue

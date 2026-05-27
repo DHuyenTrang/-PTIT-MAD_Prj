@@ -32,85 +32,110 @@ import com.n3t.mobile.data.model.location.LocationResponse
 import retrofit2.http.DELETE
 import retrofit2.http.PUT
 
+/** Mo ta vai tro cua N3TApiService trong module hien tai. */
 interface N3TApiService {
 
     // ====== AUTH ======
 
     @POST(ApiEndPoint.CHECK_EMAIL_EXIST)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham checkEmailExist. */
     fun checkEmailExist(@Body data: GetAccountStatus): Call<GetAccountStatusResponse>
 
     @POST(ApiEndPoint.LOGIN_WITH_PASSWORD)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham loginWithPassword. */
     fun loginWithPassword(@Body data: LoginWithPasswordRequest): Call<LoginWithPasswordResponse>
 
     @POST(ApiEndPoint.RESEND_OTP)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham reSendOtp. */
     fun reSendOtp(@Body data: ReSendOtpRequest): Call<ReSendOtpResponse>
 
     @POST(ApiEndPoint.PASSWORD_FORGOT)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham forgotPassword. */
     fun forgotPassword(@Body data: PasswordForgotRequest): Call<PasswordForgotResponse>
 
     @POST(ApiEndPoint.PASSWORD_UPDATE)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham updatePassword. */
     fun updatePassword(@Body data: PasswordUpdateRequest): Call<PasswordUpdateResponse>
 
     @POST(ApiEndPoint.VERIFY_OTP)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham verifyOTP. */
     fun verifyOTP(@Body body: VerifyOTPRequest): Call<VerifyOTPData>
 
     @POST(ApiEndPoint.REGISTER)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham register. */
     fun register(@Body body: VerifyOTPRequest): Call<ApiResponse<VerifyOTPData>>
 
     @POST(ApiEndPoint.REFRESH_TOKEN)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham refreshToken. */
     fun refreshToken(@Body body: RefreshTokenRequest): Call<RefreshTokenResponse>
 
     @POST(ApiEndPoint.LOGOUT)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham logout. */
     fun logout(): Call<LogoutResponse>
 
     // ====== LICENSE PLATE ======
     @POST(ApiEndPoint.CAR_ADD)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham addLicensePlate. */
     fun addLicensePlate(@Body body: AddLicensePlateRequest): Call<JsonElement>
 
     @POST(ApiEndPoint.LICENSE_PLATE_QUERY)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham licensePlateQuery. */
     fun licensePlateQuery(@Body body: LookupLicensePlateRequest): Call<List<TrafficInfoModel>>
 
     @GET(ApiEndPoint.GET_LICENSE_PLATES)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getLicensePlates. */
     fun getLicensePlates(): Call<ApiResponse<List<String>>>
 
     @POST(ApiEndPoint.DELETE_LICENSE_PLATE)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham deleteLicensePlate. */
     fun deleteLicensePlate(@Body body: RequestDeleteLicensePlate): Call<JsonElement>
 
 
     // ====== PROFILE / USER ======
     @GET(ApiEndPoint.USER_PROFILE_APP)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getUserProfile. */
     fun getUserProfile(): Call<JsonElement>
 
     @PUT(ApiEndPoint.USER_PROFILE_APP)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham updateUserProfile. */
     fun updateUserProfile(@Body request: UpdateProfileRequest): Call<JsonElement>
 
     @POST(ApiEndPoint.CHANGE_PASSWORD)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham changePassword. */
     fun changePassword(@Body request: ChangePasswordRequest): Call<JsonElement>
 
     @DELETE(ApiEndPoint.DELETE_ACCOUNT)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham deleteAccount. */
     fun deleteAccount(): Call<JsonElement>
 
     // ====== LOCATION ======
     @POST(ApiEndPoint.LOCATION_FAVORITE)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham addFavoriteLocation. */
     fun addFavoriteLocation(@Body request: LocationRequest): Call<JsonElement>
 
     @GET(ApiEndPoint.LOCATION_FAVORITE)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getFavoriteLocations. */
     fun getFavoriteLocations(): Call<ApiResponse<List<LocationResponse>>>
 
     @POST(ApiEndPoint.LOCATION_HISTORY)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham saveSearchHistory. */
     fun saveSearchHistory(@Body request: LocationRequest): Call<JsonElement>
 
     @GET(ApiEndPoint.LOCATION_RECENT)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham getRecentLocations. */
     fun getRecentLocations(): Call<ApiResponse<List<LocationResponse>>>
 
     // ====== TRACKING / HISTORY ======
     @POST(ApiEndPoint.TRACKING_MOVEMENT)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham trackingMovement. */
     fun trackingMovement(@Body body: RequestTrackingMovementModel): Call<JsonElement>
 
     @POST(ApiEndPoint.TRACKING_MOVEMENT) // Use same or V2 path if available
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham trackingMovementV2. */
     fun trackingMovementV2(@Body body: RequestTrackingMovementModelV2): Call<JsonElement>
 
     @GET(ApiEndPoint.TRACKING_HISTORY)
+    /** Goi API ben ngoai hoac endpoint backend thong qua ham trackingHistory. */
     fun trackingHistory(
         @Query("beginTime") beginTime: Long,
         @Query("endTime") endTime: Long,

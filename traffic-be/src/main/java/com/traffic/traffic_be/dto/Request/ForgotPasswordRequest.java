@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
+/** Mo ta vai tro cua ForgotPasswordRequest trong module hien tai. */
 public class ForgotPasswordRequest {
 
     @NotBlank(message = "Email không được để trống")

@@ -17,24 +17,37 @@ import com.n3t.mobile.data.model.authen.verify_otp.VerifyOTPRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Mo ta vai tro cua AuthenRepository trong module hien tai. */
 interface AuthenRepository {
+    /** Xu ly nghiep vu cua ham checkEmailExist. */
     suspend fun checkEmailExist(email: String): Either<Failure, GetAccountStatusResponse>
+    /** Xu ly nghiep vu cua ham loginWithPassword. */
     suspend fun loginWithPassword(data: LoginWithPasswordRequest): Either<Failure, LoginWithPasswordResponse?>
+    /** Xu ly nghiep vu cua ham resendOtp. */
     suspend fun resendOtp(data: ReSendOtpRequest): Either<Failure, ReSendOtpResponse?>
+    /** Xu ly nghiep vu cua ham verifyOTP. */
     suspend fun verifyOTP(data: VerifyOTPRequest): Either<Failure, VerifyOTPData?>
+    /** Xu ly nghiep vu cua ham register. */
     suspend fun register(data: VerifyOTPRequest): Either<Failure, VerifyOTPData?>
+    /** Xu ly nghiep vu cua ham refreshToken. */
     suspend fun refreshToken(data: RefreshTokenRequest): Either<Failure, RefreshTokenResponse?>
+    /** Xu ly nghiep vu cua ham forgotPassword. */
     suspend fun forgotPassword(data: PasswordForgotRequest): Either<Failure, PasswordForgotResponse?>
+    /** Xu ly nghiep vu cua ham updatePassword. */
     suspend fun updatePassword(data: PasswordUpdateRequest): Either<Failure, PasswordUpdateResponse?>
+    /** Xu ly nghiep vu cua ham logout. */
     suspend fun logout(): Either<Failure, LogoutResponse?>
+    /** Xu ly nghiep vu cua ham getUserProfile. */
     suspend fun getUserProfile(): Either<Failure, JsonElement>
 }
 
+/** Mo ta vai tro cua AuthenRepositoryImpl trong module hien tai. */
 class AuthenRepositoryImpl(
     private val remoteDataSource: N3TApiService,
     private val networkService: NetworkService,
 ) : AuthenRepository {
 
+    /** Xu ly nghiep vu cua ham checkEmailExist. */
     override suspend fun checkEmailExist(email: String): Either<Failure, GetAccountStatusResponse> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let {
@@ -60,6 +73,7 @@ class AuthenRepositoryImpl(
 
 
 
+    /** Xu ly nghiep vu cua ham loginWithPassword. */
     override suspend fun loginWithPassword(data: LoginWithPasswordRequest): Either<Failure, LoginWithPasswordResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let {
@@ -82,6 +96,7 @@ class AuthenRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham resendOtp. */
     override suspend fun resendOtp(data: ReSendOtpRequest): Either<Failure, ReSendOtpResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let {
@@ -101,6 +116,7 @@ class AuthenRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham verifyOTP. */
     override suspend fun verifyOTP(data: VerifyOTPRequest): Either<Failure, VerifyOTPData?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -118,6 +134,7 @@ class AuthenRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham register. */
     override suspend fun register(data: VerifyOTPRequest): Either<Failure, VerifyOTPData?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -140,6 +157,7 @@ class AuthenRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham refreshToken. */
     override suspend fun refreshToken(data: RefreshTokenRequest): Either<Failure, RefreshTokenResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -157,6 +175,7 @@ class AuthenRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham forgotPassword. */
     override suspend fun forgotPassword(data: PasswordForgotRequest): Either<Failure, PasswordForgotResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -174,6 +193,7 @@ class AuthenRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham updatePassword. */
     override suspend fun updatePassword(data: PasswordUpdateRequest): Either<Failure, PasswordUpdateResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -191,6 +211,7 @@ class AuthenRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham logout. */
     override suspend fun logout(): Either<Failure, LogoutResponse?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -208,6 +229,7 @@ class AuthenRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham getUserProfile. */
     override suspend fun getUserProfile(): Either<Failure, JsonElement> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }

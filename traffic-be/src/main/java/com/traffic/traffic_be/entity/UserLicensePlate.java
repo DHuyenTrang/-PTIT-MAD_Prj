@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+/** Mo ta vai tro cua UserLicensePlate trong module hien tai. */
 public class UserLicensePlate {
 
     @Id

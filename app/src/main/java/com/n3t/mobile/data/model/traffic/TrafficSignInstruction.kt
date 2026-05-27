@@ -1,5 +1,6 @@
 package com.n3t.mobile.data.model.traffic
 
+/** Mo ta vai tro cua TrafficSignInstruction trong module hien tai. */
 enum class TrafficSignInstruction {
 	ENTER_URBAN,
 	EXIT_TOWN,

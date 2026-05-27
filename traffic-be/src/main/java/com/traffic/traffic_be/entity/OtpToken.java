@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+/** Mo ta vai tro cua OtpToken trong module hien tai. */
 public class OtpToken {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -75,6 +75,7 @@ import java.io.Serializable
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
+/** Mo ta vai tro cua NavigationActivity trong module hien tai. */
 class NavigationActivity : AppCompatActivity(),
     LocationPermissionHelper.PermissionListener,
     ProgressChangeListener,
@@ -118,6 +119,7 @@ class NavigationActivity : AppCompatActivity(),
 
     private var currentRouteProgress: RouteProgress? = null
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityNavigationBinding.inflate(layoutInflater)
@@ -165,17 +167,20 @@ class NavigationActivity : AppCompatActivity(),
         permissionHelper?.checkLocationPermission(this)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            /** Xu ly nghiep vu cua ham handleOnBackPressed. */
             override fun handleOnBackPressed() {
                 finishNavigation()
             }
         })
     }
 
+    /** Xu ly nghiep vu cua ham onStop. */
     override fun onStop() {
         stopLocationTracking()
         super.onStop()
     }
 
+    /** Xu ly nghiep vu cua ham setupMap. */
     private fun setupMap() {
         binding.mapView.apply {
             logo.enabled = false
@@ -215,6 +220,7 @@ class NavigationActivity : AppCompatActivity(),
         }
     }
 
+    /** Xu ly nghiep vu cua ham setupSummary. */
     private fun setupSummary() {
         val route = selectedRoute ?: return
         binding.txtRoadName.text = destinationName.ifBlank { destinationAddress }
@@ -226,6 +232,7 @@ class NavigationActivity : AppCompatActivity(),
         binding.slider.value = 0f
     }
 
+    /** Xu ly nghiep vu cua ham setupActions. */
     private fun setupActions() {
         binding.btnClose.setOnClickListener {
             finishNavigation()
@@ -340,6 +347,7 @@ class NavigationActivity : AppCompatActivity(),
         )
     }
 
+    /** Xu ly nghiep vu cua ham setupNavigationSession. */
     private fun setupNavigationSession() {
         if (isNavigationStarted) return
         val route = selectedRoute?.rawRoute ?: return
@@ -349,11 +357,13 @@ class NavigationActivity : AppCompatActivity(),
         isNavigationStarted = true
     }
 
+    /** Xu ly nghiep vu cua ham stopNavigationSession. */
     private fun stopNavigationSession() {
         isNavigationStarted = false
         mapboxNavigation?.stopNavigation()
     }
 
+    /** Xu ly nghiep vu cua ham startLocationTracking. */
     private fun startLocationTracking() {
         locationManager?.getLastKnownLocation { location ->
             location?.let {
@@ -372,12 +382,14 @@ class NavigationActivity : AppCompatActivity(),
         )
     }
 
+    /** Xu ly nghiep vu cua ham stopLocationTracking. */
     private fun stopLocationTracking() {
         locationManager?.stopLocationUpdates()
     }
 
     // ── Gesture Listeners (ported from gofa) ─────────────────────────
 
+    /** Xu ly nghiep vu cua ham setupGestureListeners. */
     private fun setupGestureListeners() {
         binding.mapView.mapboxMap.addOnMoveListener(onMoveListener)
         binding.mapView.gestures.addOnScaleListener(onScaleListener)
@@ -385,26 +397,34 @@ class NavigationActivity : AppCompatActivity(),
     }
 
     private val onScaleListener = object : OnScaleListener {
+        /** Xu ly nghiep vu cua ham onScaleBegin. */
         override fun onScaleBegin(detector: com.mapbox.android.gestures.StandardScaleGestureDetector) {}
+        /** Xu ly nghiep vu cua ham onScale. */
         override fun onScale(detector: com.mapbox.android.gestures.StandardScaleGestureDetector) {
             isZoom = true
         }
+        /** Xu ly nghiep vu cua ham onScaleEnd. */
         override fun onScaleEnd(detector: com.mapbox.android.gestures.StandardScaleGestureDetector) {}
     }
 
     private val onShoveListener = object : OnShoveListener {
+        /** Xu ly nghiep vu cua ham onShoveBegin. */
         override fun onShoveBegin(detector: com.mapbox.android.gestures.ShoveGestureDetector) {}
+        /** Xu ly nghiep vu cua ham onShove. */
         override fun onShove(detector: com.mapbox.android.gestures.ShoveGestureDetector) {
             isPitch = true
         }
+        /** Xu ly nghiep vu cua ham onShoveEnd. */
         override fun onShoveEnd(detector: com.mapbox.android.gestures.ShoveGestureDetector) {}
     }
 
     private val onMoveListener = object : OnMoveListener {
+        /** Xu ly nghiep vu cua ham onMoveBegin. */
         override fun onMoveBegin(detector: com.mapbox.android.gestures.MoveGestureDetector) {
             isShowBtnMyLocation = true
         }
 
+        /** Xu ly nghiep vu cua ham onMove. */
         override fun onMove(detector: com.mapbox.android.gestures.MoveGestureDetector): Boolean {
             if (isShowBtnMyLocation) {
                 binding.btnClose.visibleWithFadeAnimation(false)
@@ -424,6 +444,7 @@ class NavigationActivity : AppCompatActivity(),
             return false
         }
 
+        /** Xu ly nghiep vu cua ham onMoveEnd. */
         override fun onMoveEnd(detector: com.mapbox.android.gestures.MoveGestureDetector) {
             if (needShowRecenterButtonWhenSpeedDown) {
                 isFollowCamera = true
@@ -431,6 +452,7 @@ class NavigationActivity : AppCompatActivity(),
         }
     }
 
+    /** Xu ly nghiep vu cua ham onCameraTrackingDismissed. */
     private fun onCameraTrackingDismissed() {
         isFollowCamera = false
     }
@@ -569,12 +591,14 @@ class NavigationActivity : AppCompatActivity(),
 
     // ── Route drawing ────────────────────────────────────────────────
 
+    /** Xu ly nghiep vu cua ham drawSelectedRoute. */
     private fun drawSelectedRoute() {
         val route = selectedRoute ?: return
         val points = RouteFormatUtils.decodePolyline(route.encodedPolyline)
         drawLineUtils?.updateRoute(points)
     }
 
+    /** Xu ly nghiep vu cua ham drawEndpoints. */
     private fun drawEndpoints() {
         val manager = pointManager ?: return
         val from = origin ?: return
@@ -585,6 +609,7 @@ class NavigationActivity : AppCompatActivity(),
         manager.create(PointAnnotationOptions().withPoint(Point.fromLngLat(to.longitude, to.latitude)))
     }
 
+    /** Xu ly nghiep vu cua ham focusSelectedRoute. */
     private fun focusSelectedRoute() {
         val route = selectedRoute ?: return
         val points = RouteFormatUtils.decodePolyline(route.encodedPolyline)
@@ -611,18 +636,22 @@ class NavigationActivity : AppCompatActivity(),
 
     // ── Navigation callbacks ─────────────────────────────────────────
 
+    /** Xu ly nghiep vu cua ham onPermissionGranted. */
     override fun onPermissionGranted() {
         startLocationTracking()
     }
 
+    /** Xu ly nghiep vu cua ham onPermissionDenied. */
     override fun onPermissionDenied() {
         // Keep the preview visible even without live navigation.
     }
 
+    /** Xu ly nghiep vu cua ham onRunning. */
     override fun onRunning(running: Boolean) {
         // no-op
     }
 
+    /** Xu ly nghiep vu cua ham userOffRoute. */
     override fun userOffRoute(location: android.location.Location?) {
         if (isProcessingOffRoute || isOverviewRoute) return
 
@@ -659,6 +688,7 @@ class NavigationActivity : AppCompatActivity(),
         }
     }
 
+    /** Xu ly nghiep vu cua ham onProgressChange. */
     override fun onProgressChange(location: android.location.Location?, routeProgress: RouteProgress?) {
         if (location == null) return
 
@@ -716,6 +746,7 @@ class NavigationActivity : AppCompatActivity(),
 
     // ── Lifecycle & cleanup ──────────────────────────────────────────
 
+    /** Xu ly nghiep vu cua ham finishNavigation. */
     private fun finishNavigation() {
         stopLocationTracking()
         mapboxNavigation?.stopNavigation()
@@ -726,6 +757,7 @@ class NavigationActivity : AppCompatActivity(),
         navigateToDashboard()
     }
 
+    /** Xu ly nghiep vu cua ham navigateToDashboard. */
     private fun navigateToDashboard() {
         val i = Intent(this, com.n3t.mobile.ui.dashboard.DashboardActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -735,6 +767,7 @@ class NavigationActivity : AppCompatActivity(),
     }
 
     @Suppress("DEPRECATION")
+    /** Xu ly nghiep vu cua ham Intent. */
     private inline fun <reified T : Serializable> Intent.readSerializableExtra(key: String): T? {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             getSerializableExtra(key, T::class.java)
@@ -743,6 +776,7 @@ class NavigationActivity : AppCompatActivity(),
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroy. */
     override fun onDestroy() {
         stopLocationTracking()
         binding.mapView.mapboxMap.removeOnMoveListener(onMoveListener)
@@ -765,6 +799,7 @@ class NavigationActivity : AppCompatActivity(),
         private const val EXTRA_DESTINATION_NAME = "extra_destination_name"
         private const val EXTRA_DESTINATION_ADDRESS = "extra_destination_address"
 
+        /** Xu ly nghiep vu cua ham newIntent. */
         fun newIntent(
             context: Context,
             origin: CoordinateModel,

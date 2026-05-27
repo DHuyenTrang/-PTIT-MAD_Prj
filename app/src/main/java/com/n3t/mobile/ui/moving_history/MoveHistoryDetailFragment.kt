@@ -54,6 +54,7 @@ import com.n3t.mobile.data.model.common.getStyleUrl
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.android.inject
 
+/** Mo ta vai tro cua MoveHistoryDetailFragment trong module hien tai. */
 class MoveHistoryDetailFragment : Fragment() {
     private var _binding: FragmentMoveHistoryDetailBinding? = null
     private val appSettingViewModel by inject<AppSettingViewModel>()
@@ -63,6 +64,7 @@ class MoveHistoryDetailFragment : Fragment() {
     private val transitionOptions: (ValueAnimator.() -> Unit) = { duration = 650 }
     private var pointAnnotationManager: PointAnnotationManager? = null
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -73,12 +75,14 @@ class MoveHistoryDetailFragment : Fragment() {
         return _binding?.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         listenAppEvents()
         listenLiveData()
     }
 
+    /** Xu ly nghiep vu cua ham setupMap. */
     private fun setupMap() {
         _binding?.let {
             mapView = it.mapView
@@ -88,6 +92,7 @@ class MoveHistoryDetailFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham setupLocationPuck. */
     private fun setupLocationPuck() {
         mapView?.location?.apply {
             updateSettings {
@@ -110,6 +115,7 @@ class MoveHistoryDetailFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham drawTrackingHistory. */
     private fun drawTrackingHistory(style: Style) {
         movingHistoryDetailViewModel.historyInformation?.let {
             Log.d("MovingHistory", "drawTrackingHistory called with history size: ${it.size}")
@@ -142,6 +148,7 @@ class MoveHistoryDetailFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham addDestinationIcon. */
     private fun addDestinationIcon(point: Point) {
         if (pointAnnotationManager == null) {
             pointAnnotationManager = mapView?.annotations?.createPointAnnotationManager()
@@ -156,6 +163,7 @@ class MoveHistoryDetailFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham zoomToArea. */
     private fun zoomToArea(
         points: List<Point>,
     ) {
@@ -174,6 +182,7 @@ class MoveHistoryDetailFragment : Fragment() {
     }
 
 
+    /** Xu ly nghiep vu cua ham listenAppEvents. */
     private fun listenAppEvents() {
         _binding?.let {binding ->
             binding.btnPlay.setOnClickListener {
@@ -192,10 +201,12 @@ class MoveHistoryDetailFragment : Fragment() {
             }
 
             binding.slider.addOnSliderTouchListener(object: Slider.OnSliderTouchListener {
+                /** Xu ly nghiep vu cua ham onStartTrackingTouch. */
                 override fun onStartTrackingTouch(slider: Slider) {
                     movingHistoryDetailViewModel.stopTimer()
                 }
 
+                /** Xu ly nghiep vu cua ham onStopTrackingTouch. */
                 override fun onStopTrackingTouch(slider: Slider) {
                     if (movingHistoryDetailViewModel.isPlay.value == true) {
                         movingHistoryDetailViewModel.togglePlay(true)
@@ -206,6 +217,7 @@ class MoveHistoryDetailFragment : Fragment() {
     }
 
     @SuppressLint("SetTextI18n")
+    /** Xu ly nghiep vu cua ham listenLiveData. */
     private fun listenLiveData() {
         // Observe Map Style and Theme
         appSettingViewModel.mapStyleURLStr.observe(viewLifecycleOwner) { styleUrl ->
@@ -309,6 +321,7 @@ class MoveHistoryDetailFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham updateMapStyle. */
     private fun updateMapStyle(style: Style) {
         val isDark = appSettingViewModel.isDarkMode.value ?: false
         val preset = if (isDark) "night" else "day"
@@ -318,17 +331,20 @@ class MoveHistoryDetailFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
 
+    /** Xu ly nghiep vu cua ham getPoints. */
     private fun getPoints(trackingInfo: ArrayList<TrackingHistoryInformation>): List<Point> {
         return trackingInfo.map {
             Point.fromLngLat(it.lon, it.lat)
         }.toList()
     }
 
+    /** Xu ly nghiep vu cua ham updateMapSourceFromFeatureCollection. */
     private fun updateMapSourceFromFeatureCollection(
         style: Style,
         collection: FeatureCollection,
@@ -345,6 +361,7 @@ class MoveHistoryDetailFragment : Fragment() {
     }
 
     @SuppressLint("IncorrectNumberOfArgumentsInExpression")
+    /** Xu ly nghiep vu cua ham drawRouteBorder. */
     private fun drawRouteBorder(style: Style, trackingInfo: ArrayList<TrackingHistoryInformation>) {
         val routeCoordinates: List<Point> = getPoints(trackingInfo)
         val lineString: LineString = LineString.fromLngLats(routeCoordinates)
@@ -402,6 +419,7 @@ class MoveHistoryDetailFragment : Fragment() {
     }
 
     @SuppressLint("IncorrectNumberOfArgumentsInExpression")
+    /** Xu ly nghiep vu cua ham drawRoute. */
     private fun drawRoute(style: Style, trackingInfo: ArrayList<TrackingHistoryInformation>) {
         val routeCoordinates: List<Point> = getPoints(trackingInfo)
         val lineString: LineString = LineString.fromLngLats(routeCoordinates)
@@ -458,6 +476,7 @@ class MoveHistoryDetailFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroy. */
     override fun onDestroy() {
         super.onDestroy()
         movingHistoryDetailViewModel.stopTimer()

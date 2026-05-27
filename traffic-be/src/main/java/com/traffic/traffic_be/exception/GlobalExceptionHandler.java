@@ -10,13 +10,16 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.List;
 
 @RestControllerAdvice
+/** Mo ta vai tro cua GlobalExceptionHandler trong module hien tai. */
 public class GlobalExceptionHandler {
     @ExceptionHandler(RuntimeException.class)
+    /** Xu ly nghiep vu cua ham handleRuntimeException. */
     public ResponseEntity<ApiResponse<Object>> handleRuntimeException(RuntimeException ex) {
         return new ResponseEntity<>(ApiResponse.error(ex.getMessage()), HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
+    /** Xu ly nghiep vu cua ham handleValidationException. */
     public ResponseEntity<ApiResponse<Object>> handleValidationException(MethodArgumentNotValidException ex) {
         List<String> errors = ex.getBindingResult()
                 .getFieldErrors()
@@ -28,6 +31,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
+    /** Xu ly nghiep vu cua ham handleGlobalException. */
     public ResponseEntity<ApiResponse<Object>> handleGlobalException(Exception ex) {
         return new ResponseEntity<>(ApiResponse.error("Đã xảy ra lỗi máy chủ"), HttpStatus.INTERNAL_SERVER_ERROR);
     }

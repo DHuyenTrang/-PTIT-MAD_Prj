@@ -27,6 +27,7 @@ class StationInfoBottomSheet : BottomSheetDialogFragment() {
     private var station: StationModel? = null
     private var stationProvider: StationProvider = StationProvider.NONE
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -36,11 +37,13 @@ class StationInfoBottomSheet : BottomSheetDialogFragment() {
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         station?.let { bindStationData(it) }
     }
 
+    /** Xu ly nghiep vu cua ham bindStationData. */
     private fun bindStationData(station: StationModel) {
         // Name
         binding.txtNameStation.text = station.displayName ?: "Trạm không tên"
@@ -83,6 +86,7 @@ class StationInfoBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham navigateToStation. */
     private fun navigateToStation(station: StationModel) {
         val lon = station.position?.firstOrNull() ?: return
         val lat = station.position.lastOrNull() ?: return
@@ -109,6 +113,7 @@ class StationInfoBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham setupOtherInfo. */
     private fun setupOtherInfo(station: StationModel) {
         val container = binding.containerOtherInfo
         container.removeAllViews()
@@ -130,6 +135,7 @@ class StationInfoBottomSheet : BottomSheetDialogFragment() {
         container.alpha = if (container.childCount > 0) 1f else 0f
     }
 
+    /** Xu ly nghiep vu cua ham isStationOpen. */
     private fun isStationOpen(startTime: String, endTime: String): Boolean {
         return try {
             val sdf = SimpleDateFormat("HH:mm", Locale.getDefault())
@@ -142,6 +148,7 @@ class StationInfoBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham extractCapacityType. */
     private fun extractCapacityType(capacityType: Int?): String {
         return when (capacityType) {
             1 -> "Chậm 3.5KW"
@@ -152,12 +159,14 @@ class StationInfoBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         _binding = null
         super.onDestroyView()
     }
 
     companion object {
+        /** Xu ly nghiep vu cua ham newInstance. */
         fun newInstance(
             station: StationModel,
             provider: StationProvider

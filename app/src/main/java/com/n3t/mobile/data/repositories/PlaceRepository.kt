@@ -13,29 +13,35 @@ import com.n3t.mobile.data.model.place_flow.PlaceSuggestionUiModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Mo ta vai tro cua PlaceRepository trong module hien tai. */
 interface PlaceRepository {
+    /** Xu ly nghiep vu cua ham searchSuggestions. */
     suspend fun searchSuggestions(
         query: String,
         location: CoordinateModel?,
         sessionToken: String,
     ): Either<Failure, List<PlaceSuggestionUiModel>>
 
+    /** Xu ly nghiep vu cua ham getPlaceDetail. */
     suspend fun getPlaceDetail(
         placeId: String,
         sessionToken: String?,
     ): Either<Failure, PlaceDetailUiModel>
 }
 
+/** Mo ta vai tro cua PlaceRepositoryImpl trong module hien tai. */
 class PlaceRepositoryImpl(
     private val remoteDataSource: N3TApiService,
     private val goongApiService: GoongApiService,
     private val networkService: NetworkService,
 ) : PlaceRepository {
 
+    /** Xu ly nghiep vu cua ham goongApiKeyMissing. */
     private fun goongApiKeyMissing(): Boolean {
         return BuildConfig.GOONG_API_KEY.isBlank()
     }
 
+    /** Xu ly nghiep vu cua ham buildHttpErrorMessage. */
     private fun buildHttpErrorMessage(
         action: String,
         code: Int,
@@ -49,6 +55,7 @@ class PlaceRepositoryImpl(
         return "$action thất bại ($code): $fallback"
     }
 
+    /** Xu ly nghiep vu cua ham searchSuggestions. */
     override suspend fun searchSuggestions(
         query: String,
         location: CoordinateModel?,
@@ -119,6 +126,7 @@ class PlaceRepositoryImpl(
         }
     }
 
+    /** Xu ly nghiep vu cua ham getPlaceDetail. */
     override suspend fun getPlaceDetail(
         placeId: String,
         sessionToken: String?,
