@@ -1,6 +1,18 @@
 package com.n3t.mobile.data.api
 
-/** Mo ta vai tro cua ApiEndPoint trong module hien tai. */
+/**
+ * Tập hợp tất cả các endpoint URL của hệ thống backend và các dịch vụ bên ngoài.
+ *
+ * Các hằng số được nhóm theo chức năng và sử dụng trực tiếp trong [N3TApiService]
+ * thông qua annotation Retrofit (`@GET`, `@POST`, v.v.).
+ *
+ * **Quy ước URL**:
+ * - Endpoint nội bộ (backend của dự án): Bắt đầu bằng `/v5/` (API version 5).
+ * - Endpoint bên ngoài (Goong, dịch vụ tra cứu): Không có `/v5/` prefix.
+ *
+ * **Bảo mật**: Tất cả endpoint yêu cầu JWT Bearer token (trừ nhóm AUTH).
+ * Token được tự động inject vào header bởi `AuthInterceptor` trong OkHttpClient.
+ */
 object ApiEndPoint {
     // ====== AUTH ======
     const val LOGIN = "/v5/auth/login"
@@ -20,15 +32,35 @@ object ApiEndPoint {
     const val CHANGE_PASSWORD = "/v5/api/user/change-password"
     const val DELETE_ACCOUNT = "/v5/api/user/account"
 
-    // ====== LICENSE PLATE (Phạt nguội) ======
+    // ====== LICENSE PLATE – Quản lý biển số xe và tra cứu phạt nguội ======
+    // POST: Tra cứu thông tin phạt nguội theo danh sách biển số (dịch vụ bên ngoài / Cục CSGT).
+    // Request: LookupLicensePlateRequest | Response: List<TrafficInfoModel>
     const val LICENSE_PLATE_QUERY = "/api/license-plate/query"
+
+    // GET: Lấy danh sách biển số đã đăng ký của user hiện tại.
+    // Response: ApiResponse<List<String>>
     const val GET_LICENSE_PLATES = "/v5/api/car/listLicensePlate"
+
+    // POST: Xóa một hoặc nhiều biển số khỏi tài khoản user (hỗ trợ batch delete).
+    // Request: RequestDeleteLicensePlate | Response: JsonElement
     const val DELETE_LICENSE_PLATE = "/v5/api/car/deleteLicensePlate"
+
+    // POST: Thêm một biển số mới vào tài khoản user.
+    // Request: AddLicensePlateRequest | Response: JsonElement
     const val CAR_ADD = "/v5/api/car/add"
 
-    // ====== LOCATION ======
+    // ====== LOCATION – Quản lý địa điểm yêu thích và lịch sử tìm kiếm ======
+    // GET: Lấy danh sách địa điểm yêu thích của user hiện tại.
+    // POST: Thêm một địa điểm mới vào danh sách yêu thích.
+    // Request (POST): LocationRequest | Response: ApiResponse<List<LocationResponse>> (GET) / JsonElement (POST)
     const val LOCATION_FAVORITE = "/v5/api/location/favorite"
+
+    // POST: Lưu một địa điểm vào lịch sử tìm kiếm của user.
+    // Request: LocationRequest | Response: JsonElement
     const val LOCATION_HISTORY = "/v5/api/location/history"
+
+    // GET: Lấy danh sách địa điểm đã tìm kiếm gần đây (sắp xếp theo thời gian mới nhất).
+    // Response: ApiResponse<List<LocationResponse>>
     const val LOCATION_RECENT = "/v5/api/location/recent"
 
     // ====== TRACKING / HISTORY ======
