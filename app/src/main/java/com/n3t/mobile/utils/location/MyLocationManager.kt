@@ -26,6 +26,7 @@ class MyLocationManager(private val context: Context) {
      * Start continuous location updates.
      */
     @SuppressLint("MissingPermission")
+    /** Xu ly nghiep vu cua ham startLocationUpdates. */
     fun startLocationUpdates(listener: MyLocationListener) {
         stopLocationUpdates()
 
@@ -38,6 +39,7 @@ class MyLocationManager(private val context: Context) {
             .build()
 
         locationCallback = object : LocationCallback() {
+            /** Xu ly nghiep vu cua ham onLocationResult. */
             override fun onLocationResult(result: LocationResult) {
                 result.lastLocation?.let { location ->
                     listener.onLocationChanged(location)
@@ -66,6 +68,7 @@ class MyLocationManager(private val context: Context) {
      * Get last known location as a one-shot call.
      */
     @SuppressLint("MissingPermission")
+    /** Xu ly nghiep vu cua ham getLastKnownLocation. */
     fun getLastKnownLocation(callback: (Location?) -> Unit) {
         fusedClient.lastLocation
             .addOnSuccessListener { location ->

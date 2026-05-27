@@ -14,15 +14,20 @@ import androidx.core.content.ContextCompat
 import com.n3t.mobile.R
 
 
+/** Mo ta vai tro cua LocationPermissionHelper trong module hien tai. */
 class LocationPermissionHelper(private val context: Context) {
     companion object {
         private const val LOCATION_PERMISSION_REQUEST_CODE = 1001
     }
+    /** Mo ta vai tro cua PermissionListener trong module hien tai. */
     interface PermissionListener {
+        /** Xu ly nghiep vu cua ham onPermissionGranted. */
         fun onPermissionGranted()
+        /** Xu ly nghiep vu cua ham onPermissionDenied. */
         fun onPermissionDenied()
     }
 
+    /** Xu ly nghiep vu cua ham checkLocationPermission. */
     fun checkLocationPermission(listener: PermissionListener) {
         if (isLocationPermissionGranted()) {
             listener.onPermissionGranted()
@@ -31,6 +36,7 @@ class LocationPermissionHelper(private val context: Context) {
         }
     }
 
+     /** Xu ly nghiep vu cua ham isLocationPermissionGranted. */
      fun isLocationPermissionGranted(): Boolean {
         return ContextCompat.checkSelfPermission(
             context,
@@ -41,6 +47,7 @@ class LocationPermissionHelper(private val context: Context) {
         ) == PackageManager.PERMISSION_GRANTED
     }
 
+    /** Xu ly nghiep vu cua ham requestLocationPermission. */
     private fun requestLocationPermission(listener: PermissionListener) {
         if (ActivityCompat.shouldShowRequestPermissionRationale(
                 context as Activity,
@@ -59,6 +66,7 @@ class LocationPermissionHelper(private val context: Context) {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onRequestPermissionsResult. */
     fun onRequestPermissionsResult(
         requestCode: Int,
         grantResults: IntArray,
@@ -81,6 +89,7 @@ class LocationPermissionHelper(private val context: Context) {
         }
     }
 
+    /** Xu ly nghiep vu cua ham showPermissionDeniedDialog. */
     private fun showPermissionDeniedDialog() {
         val dialog = AlertDialog.Builder(context)
             .setTitle(context.getString(R.string.location_permission_title))

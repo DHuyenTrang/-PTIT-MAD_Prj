@@ -16,12 +16,14 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+/** Mo ta vai tro cua TrackingServiceImpl trong module hien tai. */
 public class TrackingServiceImpl implements TrackingService {
 
     private final MovingHistoryRepository movingHistoryRepository;
     private final UserRepository userRepository;
 
     @Override
+    /** Xu ly nghiep vu cua ham saveMovement. */
     public void saveMovement(RequestTrackingMovementModel request) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)
@@ -42,6 +44,7 @@ public class TrackingServiceImpl implements TrackingService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham getHistory. */
     public List<TrackingHistoryInformation> getHistory(Long beginTime, Long endTime) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)

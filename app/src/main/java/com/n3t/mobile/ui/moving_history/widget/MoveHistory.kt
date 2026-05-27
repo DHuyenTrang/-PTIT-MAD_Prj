@@ -16,6 +16,7 @@ import com.n3t.mobile.utils.extensions.setSafeOnClickListener
 import com.n3t.mobile.view_model.moving_history.MoveHistoryListenViewModel
 import org.koin.java.KoinJavaComponent.inject
 
+/** Mo ta vai tro cua MoveHistory trong module hien tai. */
 class MoveHistory(
     context: Context,
     attrs: AttributeSet
@@ -31,6 +32,7 @@ class MoveHistory(
             WidgetSessionMovingHistoryBinding.inflate(LayoutInflater.from(context), this, true)
     }
 
+    /** Xu ly nghiep vu cua ham setUpData. */
     fun setUpData() {
         snapHelper.attachToRecyclerView(binding.rycMovingHistory)
         val itemDecoration = GofaRVHorizontalItemDecoration(
@@ -44,6 +46,7 @@ class MoveHistory(
         listenAppEvent()
     }
 
+    /** Xu ly nghiep vu cua ham listenAppEvent. */
     private fun listenAppEvent() {
         binding.ctTitle.setSafeOnClickListener {
             if (moveHistoryListenViewModel.isClick.value == true) {
@@ -61,6 +64,7 @@ class MoveHistory(
         }
     }
 
+    /** Xu ly nghiep vu cua ham refreshTheme. */
     fun refreshTheme() {
         val currentAdapter = binding.rycMovingHistory.adapter
         snapHelper.attachToRecyclerView(null)

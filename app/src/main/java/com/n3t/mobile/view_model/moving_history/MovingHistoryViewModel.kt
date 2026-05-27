@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
+/** Mo ta vai tro cua MovingHistoryViewModel trong module hien tai. */
 class MovingHistoryViewModel(private val trackingRepository: TrackingRepository) : ViewModel() {
     private val _trackingInformation = MutableStateFlow<List<ArrayList<TrackingHistoryInformation>>>(emptyList())
     val trackingInformation: StateFlow<List<ArrayList<TrackingHistoryInformation>>> = _trackingInformation.asStateFlow()
@@ -25,11 +26,13 @@ class MovingHistoryViewModel(private val trackingRepository: TrackingRepository)
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
+    /** Xu ly nghiep vu cua ham setDateSelected. */
     fun setDateSelected(date: Long) {
         _dateSelected.value = date
         getTrackingHistory(date)
     }
 
+    /** Xu ly nghiep vu cua ham getTrackingHistory. */
     fun getTrackingHistory(date: Long) = viewModelScope.launch {
         _isLoading.value = true
         _trackingInformation.value = emptyList()
@@ -101,6 +104,7 @@ class MovingHistoryViewModel(private val trackingRepository: TrackingRepository)
         }
     }
 
+    /** Xu ly nghiep vu cua ham trackingReverseMultipleLocation. */
     private fun trackingReverseMultipleLocation(
         date: Long,
         listTrackingToQuery: List<Map<String, Double>>,
@@ -132,6 +136,7 @@ class MovingHistoryViewModel(private val trackingRepository: TrackingRepository)
         _isLoading.value = false
     }
 
+    /** Xu ly nghiep vu cua ham findPlaceName. */
     private fun findPlaceName(
         listLocationName: List<TrackingHistoryLocationName>?,
         trackingHistoryInfo: TrackingHistoryInformation?
@@ -141,6 +146,7 @@ class MovingHistoryViewModel(private val trackingRepository: TrackingRepository)
         return findItem?.name
     }
 
+    /** Xu ly nghiep vu cua ham startOfDay. */
     private fun startOfDay(timestamp: Long): Long {
         val calendar = Calendar.getInstance()
         calendar.timeInMillis = timestamp
@@ -151,6 +157,7 @@ class MovingHistoryViewModel(private val trackingRepository: TrackingRepository)
         return calendar.timeInMillis
     }
 
+    /** Xu ly nghiep vu cua ham endOfDay. */
     private fun endOfDay(timestamp: Long): Long {
         val calendar = Calendar.getInstance()
         calendar.timeInMillis = timestamp

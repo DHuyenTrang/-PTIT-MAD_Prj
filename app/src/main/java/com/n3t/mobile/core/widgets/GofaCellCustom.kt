@@ -14,6 +14,7 @@ import com.n3t.mobile.utils.extensions.dpToPx
 import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.ShapeAppearanceModel
 
+/** Mo ta vai tro cua GofaCellCustom trong module hien tai. */
 class GofaCellCustom(
     context: Context, attrs: AttributeSet
 ) : LinearLayoutCompat(context, attrs) {
@@ -89,34 +90,42 @@ class GofaCellCustom(
         }
     }
 
+    /** Xu ly nghiep vu cua ham setOnClickListener. */
     override fun setOnClickListener(listener: OnClickListener?) {
         binding?.root?.setOnClickListener(listener)
     }
 
+    /** Xu ly nghiep vu cua ham setValue. */
     fun setValue(value: String) {
         binding?.tvValue?.text = value
     }
 
+    /** Xu ly nghiep vu cua ham setTitle. */
     fun setTitle(title: String) {
         binding?.tvTitle?.text = title
     }
 
+    /** Xu ly nghiep vu cua ham setSubtitle. */
     fun setSubtitle(subtitle: String) {
         binding?.tvSubtitle?.text = subtitle
     }
 
+    /** Xu ly nghiep vu cua ham setIcon. */
     fun setIcon(icon: Int) {
         binding?.ivIcon?.setImageResource(icon)
     }
 
+    /** Xu ly nghiep vu cua ham setArrowIcon. */
     fun setArrowIcon(icon: Int) {
         binding?.ivArrow?.setImageResource(icon)
     }
 
+    /** Xu ly nghiep vu cua ham setArrowIconEnable. */
     fun setArrowIconEnable(enable: Boolean) {
         binding?.ivArrow?.visibility = if (enable) VISIBLE else GONE
     }
 
+    /** Xu ly nghiep vu cua ham setBorderType. */
     fun setBorderType(borderType: GofaCellBorderType) {
         val borderRadius = resources.getDimension(R.dimen.card_border_radius)
 
@@ -141,6 +150,7 @@ class GofaCellCustom(
             if (borderType == GofaCellBorderType.TOP || borderType == GofaCellBorderType.NONE) VISIBLE else GONE
     }
 
+    /** Xu ly nghiep vu cua ham setBackGroundColor. */
     fun setBackGroundColor(color: Int) {
         binding?.root?.setCardBackgroundColor(resources.getColor(color))
     }

@@ -1,8 +1,9 @@
-﻿package com.n3t.mobile.utils.MapUltis
+package com.n3t.mobile.utils.MapUltis
 
 import android.animation.TimeInterpolator
 import com.mapbox.maps.plugin.animation.MapAnimationOptions
 
+/** Mo ta vai tro cua MapAnimationOptionsProvider trong module hien tai. */
 data class MapAnimationOptionsProvider(
     /**
      * Owner or creator this animation.
@@ -26,6 +27,7 @@ data class MapAnimationOptionsProvider(
 ) {
 
 
+    /** Xu ly nghiep vu cua ham toMapbox. */
     fun toMapbox(): MapAnimationOptions {
         val mapAnimationOptions = MapAnimationOptions.Builder()
         owner?.let { mapAnimationOptions.owner(it) }
@@ -36,6 +38,7 @@ data class MapAnimationOptionsProvider(
     }
 
 
+    /** Mo ta vai tro cua Builder trong module hien tai. */
     class Builder {
         private var owner: String? = null
         private var duration: Long? = null

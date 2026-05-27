@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter @Builder
+/** Mo ta vai tro cua ErrorResponse trong module hien tai. */
 public class ErrorResponse {
     private int status;
     private String message;

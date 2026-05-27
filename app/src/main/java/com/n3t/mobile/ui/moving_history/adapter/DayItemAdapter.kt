@@ -11,12 +11,14 @@ import com.n3t.mobile.view_model.moving_history.MovingHistoryViewModel
 import java.util.Date
 import java.util.Locale
 
+/** Mo ta vai tro cua DayItemAdapter trong module hien tai. */
 class DayItemAdapter(
     private val movingHistoryViewModel: MovingHistoryViewModel,
 ): RecyclerView.Adapter<DayItemAdapter.DayItemViewHolder>() {
     // List of date in week from current date
     private val dateInWeek = TimeUtils.getDatesOfWeek(System.currentTimeMillis())
 
+    /** Xu ly nghiep vu cua ham onCreateViewHolder. */
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DayItemViewHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
         val view = layoutInflater.inflate(R.layout.gofa_day_item, parent, false)
@@ -28,10 +30,12 @@ class DayItemAdapter(
         return DayItemViewHolder(view)
     }
 
+    /** Xu ly nghiep vu cua ham getItemCount. */
     override fun getItemCount(): Int {
         return dateInWeek.count()
     }
 
+    /** Xu ly nghiep vu cua ham onBindViewHolder. */
     override fun onBindViewHolder(holder: DayItemViewHolder, position: Int) {
         val date = dateInWeek[position]
 
@@ -63,6 +67,7 @@ class DayItemAdapter(
         }
     }
 
+    /** Xu ly nghiep vu cua ham convertDayInWeek. */
     private fun convertDayInWeek(date: Date): String {
         return when (TimeUtils.formatDateWithLocale(date, "EEE", Locale.US)) {
             "Mon" -> "T2"

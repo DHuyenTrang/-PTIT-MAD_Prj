@@ -1,5 +1,6 @@
 package com.n3t.mobile.data.api
 
+/** Mo ta vai tro cua ApiEndPoint trong module hien tai. */
 object ApiEndPoint {
     // ====== AUTH ======
     const val LOGIN = "/v5/auth/login"

@@ -29,6 +29,7 @@ class GeminiAiRepositoryImpl : GeminiAiRepository {
         )
     }
 
+    /** Xu ly nghiep vu cua ham parseIntent. */
     override suspend fun parseIntent(userText: String): VoiceAssistantIntent {
         return try {
             val response = generateContentWithRetry(userText)

@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
 
+/** Mo ta vai tro cua SearchUiState trong module hien tai. */
 data class SearchUiState(
     val query: String = "",
     val isLoading: Boolean = false,
@@ -29,6 +30,7 @@ data class SearchUiState(
     val errorMessage: String? = null,
 )
 
+/** Mo ta vai tro cua OpenPlaceDetailEvent trong module hien tai. */
 data class OpenPlaceDetailEvent(
     val placeId: String,
     val sessionToken: String,
@@ -37,6 +39,7 @@ data class OpenPlaceDetailEvent(
     val distanceMeters: Int,
 )
 
+/** Mo ta vai tro cua SearchViewModel trong module hien tai. */
 class SearchViewModel(
     private val placeRepository: PlaceRepository,
     private val appStore: AppStore,
@@ -58,10 +61,12 @@ class SearchViewModel(
         loadRecentSearches()
     }
 
+    /** Xu ly nghiep vu cua ham loadRecentSearches. */
     private fun loadRecentSearches() {
         _recentSearches.value = appStore.getRecentPlacesList()
     }
 
+    /** Xu ly nghiep vu cua ham onQueryChanged. */
     fun onQueryChanged(query: String, currentLocation: CoordinateModel?) {
         _uiState.update {
             it.copy(
@@ -122,6 +127,7 @@ class SearchViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham onSuggestionSelected. */
     fun onSuggestionSelected(item: PlaceSuggestionUiModel) {
         val activeSessionToken = sessionToken ?: UUID.randomUUID().toString()
         viewModelScope.launch {
@@ -137,6 +143,7 @@ class SearchViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham onRecentSearchSelected. */
     fun onRecentSearchSelected(item: PlaceDetailUiModel) {
         val activeSessionToken = sessionToken ?: UUID.randomUUID().toString()
         viewModelScope.launch {

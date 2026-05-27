@@ -13,6 +13,7 @@ import com.n3t.mobile.data.model.traffic.TrafficSignInstruction
 //    unclassified: 6
 //    residential: 7
 //    service: 8
+/** Xu ly nghiep vu cua ham SampleLevel. */
 fun SampleLevel.toImportanceInt(): Int {
     var importance: Int = 9
     when(this.classData) {

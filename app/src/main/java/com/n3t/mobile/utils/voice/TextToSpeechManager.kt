@@ -42,12 +42,15 @@ class TextToSpeechManager(
                 }
 
                 tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                    /** Xu ly nghiep vu cua ham onStart. */
                     override fun onStart(utteranceId: String?) {}
+                    /** Xu ly nghiep vu cua ham onDone. */
                     override fun onDone(utteranceId: String?) {
                         onDoneCallback?.invoke()
                         onDoneCallback = null
                     }
                     @Deprecated("Deprecated in Java")
+                    /** Xu ly nghiep vu cua ham onError. */
                     override fun onError(utteranceId: String?) {}
                 })
 

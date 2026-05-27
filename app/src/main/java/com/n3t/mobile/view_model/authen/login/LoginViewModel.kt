@@ -11,13 +11,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/** Mo ta vai tro cua LoginUIState trong module hien tai. */
 sealed class LoginUIState {
+    /** Mo ta vai tro cua Idle trong module hien tai. */
     object Idle : LoginUIState()
+    /** Mo ta vai tro cua Loading trong module hien tai. */
     object Loading : LoginUIState()
+    /** Mo ta vai tro cua Error trong module hien tai. */
     data class Error(val message: String) : LoginUIState()
+    /** Mo ta vai tro cua Success trong module hien tai. */
     object Success : LoginUIState()
 }
 
+/** Mo ta vai tro cua LoginViewModel trong module hien tai. */
 class LoginViewModel(
     private val authenRepository: AuthenRepository,
     private val appStore: AppStore,
@@ -26,6 +32,7 @@ class LoginViewModel(
     private val _uiState = MutableStateFlow<LoginUIState>(LoginUIState.Idle)
     val uiState: StateFlow<LoginUIState> = _uiState.asStateFlow()
 
+    /** Xu ly nghiep vu cua ham loginWithPassword. */
     fun loginWithPassword(email: String, pass: String) {
         viewModelScope.launch {
             _uiState.value = LoginUIState.Loading

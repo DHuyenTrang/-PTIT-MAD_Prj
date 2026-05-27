@@ -14,6 +14,7 @@ import java.util.Random;
 
 @Service
 @RequiredArgsConstructor
+/** Mo ta vai tro cua OtpServiceImpl trong module hien tai. */
 public class OtpServiceImpl implements OtpService {
 
     private final OtpTokenRepository otpTokenRepository;
@@ -21,6 +22,7 @@ public class OtpServiceImpl implements OtpService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham generateAndSendOtp. */
     public String generateAndSendOtp(String email, OtpPurpose purpose) {
         otpTokenRepository.deleteByEmailAndPurpose(email, purpose);
 
@@ -44,6 +46,7 @@ public class OtpServiceImpl implements OtpService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham verifyOtp. */
     public boolean verifyOtp(String email, String otp, OtpPurpose purpose) {
         return otpTokenRepository
                 .findTopByEmailAndPurposeAndUsedFalseOrderByCreatedAtDesc(email, purpose)
@@ -56,6 +59,7 @@ public class OtpServiceImpl implements OtpService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham markOtpUsed. */
     public void markOtpUsed(String email, OtpPurpose purpose) {
         otpTokenRepository
                 .findTopByEmailAndPurposeAndUsedFalseOrderByCreatedAtDesc(email, purpose)

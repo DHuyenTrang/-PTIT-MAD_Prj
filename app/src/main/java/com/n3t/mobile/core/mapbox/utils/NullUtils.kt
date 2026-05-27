@@ -1,5 +1,6 @@
 package com.n3t.mobile.core.mapbox.utils
 
+/** Xu ly nghiep vu cua ham ifNonNull. */
 inline fun <R1, T> ifNonNull(r1: R1?, func: (R1) -> T): T? =
     if (r1 != null) {
         func(r1)
@@ -7,6 +8,7 @@ inline fun <R1, T> ifNonNull(r1: R1?, func: (R1) -> T): T? =
         null
     }
 
+/** Xu ly nghiep vu cua ham ifNonNull. */
 inline fun <R1, R2, T> ifNonNull(r1: R1?, r2: R2?, func: (R1, R2) -> T): T? =
     if (r1 != null && r2 != null) {
         func(r1, r2)
@@ -14,6 +16,7 @@ inline fun <R1, R2, T> ifNonNull(r1: R1?, r2: R2?, func: (R1, R2) -> T): T? =
         null
     }
 
+/** Xu ly nghiep vu cua ham ifNonNull. */
 inline fun <R1, R2, R3, T> ifNonNull(r1: R1?, r2: R2?, r3: R3?, func: (R1, R2, R3) -> T): T? =
     if (r1 != null && r2 != null && r3 != null) {
         func(r1, r2, r3)
@@ -21,6 +24,7 @@ inline fun <R1, R2, R3, T> ifNonNull(r1: R1?, r2: R2?, r3: R3?, func: (R1, R2, R
         null
     }
 
+/** Xu ly nghiep vu cua ham ifNonNull. */
 inline fun <R1, R2, R3, R4, T> ifNonNull(
     r1: R1?,
     r2: R2?,
@@ -34,6 +38,7 @@ inline fun <R1, R2, R3, R4, T> ifNonNull(
         null
     }
 
+/** Xu ly nghiep vu cua ham ifNonNull. */
 inline fun <R1, R2, R3, R4, R5, T> ifNonNull(
     r1: R1?,
     r2: R2?,
@@ -48,6 +53,7 @@ inline fun <R1, R2, R3, R4, R5, T> ifNonNull(
         null
     }
 
+/** Xu ly nghiep vu cua ham ifNonNull. */
 inline fun <R1, R2, R3, R4, R5, R6, T> ifNonNull(
     r1: R1?,
     r2: R2?,
@@ -63,6 +69,7 @@ inline fun <R1, R2, R3, R4, R5, R6, T> ifNonNull(
         null
     }
 
+/** Xu ly nghiep vu cua ham ifNonNull. */
 inline fun <R1, R2, R3, R4, R5, R6, R7, T> ifNonNull(
     r1: R1?,
     r2: R2?,

@@ -12,10 +12,12 @@ import com.n3t.mobile.data.model.tracking.TrackingHistoryInformation
 import java.text.SimpleDateFormat
 import java.util.Date
 
+/** Mo ta vai tro cua MovingHistoryDetailAdapter trong module hien tai. */
 class MovingHistoryDetailAdapter(
     private val listTracking: List<ArrayList<TrackingHistoryInformation>>,
     private val onClick: (ArrayList<TrackingHistoryInformation>) -> Unit
 ): Adapter<MovingHistoryDetailAdapter.MovingHistoryDetailViewHolder>() {
+    /** Mo ta vai tro cua MovingHistoryDetailViewHolder trong module hien tai. */
     class MovingHistoryDetailViewHolder(itemView: View) : ViewHolder(itemView) {
         val rootView: LinearLayout = itemView.findViewById(R.id.llContainer)
         val tvTime: TextView = itemView.findViewById(R.id.tvTime)
@@ -23,6 +25,7 @@ class MovingHistoryDetailAdapter(
         val tvEndPlace: TextView = itemView.findViewById(R.id.tvEndPlace)
     }
 
+    /** Xu ly nghiep vu cua ham onCreateViewHolder. */
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -31,10 +34,12 @@ class MovingHistoryDetailAdapter(
         return MovingHistoryDetailViewHolder(view)
     }
 
+    /** Xu ly nghiep vu cua ham getItemCount. */
     override fun getItemCount(): Int {
         return listTracking.size
     }
 
+    /** Xu ly nghiep vu cua ham onBindViewHolder. */
     override fun onBindViewHolder(holder: MovingHistoryDetailViewHolder, position: Int) {
         val data = listTracking[position]
         if (data.first().name == "unnamed"){
@@ -54,6 +59,7 @@ class MovingHistoryDetailAdapter(
         }
     }
 
+    /** Xu ly nghiep vu cua ham convertTimestampToHour. */
     private fun convertTimestampToHour(timestamp: Long): String {
         val date = Date(timestamp)
         val sdf = SimpleDateFormat("HH:mm")

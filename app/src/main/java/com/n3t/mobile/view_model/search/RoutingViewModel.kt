@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/** Mo ta vai tro cua RoutingUiState trong module hien tai. */
 data class RoutingUiState(
     val isLoading: Boolean = false,
     val routes: List<RouteOptionUiModel> = emptyList(),
@@ -21,6 +22,7 @@ data class RoutingUiState(
         get() = routes.firstOrNull { it.isSelected } ?: routes.firstOrNull()
 }
 
+/** Mo ta vai tro cua RoutingViewModel trong module hien tai. */
 class RoutingViewModel(
     private val routingRepository: RoutingRepository,
 ) : ViewModel() {
@@ -28,6 +30,7 @@ class RoutingViewModel(
     private val _uiState = MutableStateFlow(RoutingUiState())
     val uiState: StateFlow<RoutingUiState> = _uiState.asStateFlow()
 
+    /** Xu ly nghiep vu cua ham loadRoutes. */
     fun loadRoutes(
         origin: CoordinateModel,
         destination: CoordinateModel,
@@ -67,6 +70,7 @@ class RoutingViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham selectRoute. */
     fun selectRoute(routeId: String) {
         _uiState.update { state ->
             state.copy(

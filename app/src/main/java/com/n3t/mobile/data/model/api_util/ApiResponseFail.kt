@@ -5,6 +5,7 @@ import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 import retrofit2.Response
 
+/** Mo ta vai tro cua ApiResponseFail trong module hien tai. */
 data class ApiResponseFail(
     @Expose
     @SerializedName("message")
@@ -14,6 +15,7 @@ data class ApiResponseFail(
     val code: Int? = null,
 )
 
+/** Xu ly nghiep vu cua ham Response. */
 fun <T> Response<T>.toGofaApiResponseFail(): ApiResponseFail? {
     return try {
         val gson = GsonBuilder().excludeFieldsWithoutExposeAnnotation().create()
@@ -25,8 +27,10 @@ fun <T> Response<T>.toGofaApiResponseFail(): ApiResponseFail? {
     }
 }
 
+/** Xu ly nghiep vu cua ham Response. */
 fun <T> Response<T>.toApiResponseFail(): ApiResponseFail? = this.toGofaApiResponseFail()
 
+/** Xu ly nghiep vu cua ham Exception. */
 fun Exception.toApiResponseFail(context: android.content.Context? = null): ApiResponseFail? {
     return ApiResponseFail(this.message, -1)
 }

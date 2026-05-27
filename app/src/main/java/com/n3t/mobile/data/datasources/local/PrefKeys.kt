@@ -1,5 +1,6 @@
 package com.n3t.mobile.data.datasources.local
 
+/** Mo ta vai tro cua PrefKeys trong module hien tai. */
 object PrefKeys {
     const val mapType = "map_type"
     const val soundSetting = "sound"

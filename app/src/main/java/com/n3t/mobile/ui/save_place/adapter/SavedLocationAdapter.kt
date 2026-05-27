@@ -10,6 +10,7 @@ import com.n3t.mobile.R
 import com.n3t.mobile.data.model.place_flow.PlaceDetailUiModel
 import com.n3t.mobile.databinding.ItemSavedLocationBinding
 
+/** Mo ta vai tro cua SavedLocationAdapter trong module hien tai. */
 class SavedLocationAdapter(
     private val onItemClick: (PlaceDetailUiModel) -> Unit
 ) : ListAdapter<PlaceDetailUiModel, SavedLocationAdapter.ViewHolder>(DiffCallback()) {
@@ -20,16 +21,19 @@ class SavedLocationAdapter(
             notifyDataSetChanged()
         }
 
+    /** Xu ly nghiep vu cua ham onCreateViewHolder. */
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemSavedLocationBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ViewHolder(binding)
     }
 
+    /** Xu ly nghiep vu cua ham onBindViewHolder. */
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.bind(getItem(position), position == itemCount - 1)
     }
 
     inner class ViewHolder(private val binding: ItemSavedLocationBinding) : RecyclerView.ViewHolder(binding.root) {
+        /** Xu ly nghiep vu cua ham bind. */
         fun bind(item: PlaceDetailUiModel, isLast: Boolean) {
             binding.ivIcon.setImageResource(R.drawable.ic_bookmark)
             binding.tvNamePlace.text = item.name
@@ -45,11 +49,14 @@ class SavedLocationAdapter(
         }
     }
 
+    /** Mo ta vai tro cua DiffCallback trong module hien tai. */
     class DiffCallback : DiffUtil.ItemCallback<PlaceDetailUiModel>() {
+        /** Xu ly nghiep vu cua ham areItemsTheSame. */
         override fun areItemsTheSame(oldItem: PlaceDetailUiModel, newItem: PlaceDetailUiModel): Boolean {
             return oldItem.placeId == newItem.placeId
         }
 
+        /** Xu ly nghiep vu cua ham areContentsTheSame. */
         override fun areContentsTheSame(oldItem: PlaceDetailUiModel, newItem: PlaceDetailUiModel): Boolean {
             return oldItem == newItem
         }

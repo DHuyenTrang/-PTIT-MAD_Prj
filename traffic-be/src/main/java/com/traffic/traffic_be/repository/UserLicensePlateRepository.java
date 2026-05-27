@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
+/** Mo ta vai tro cua UserLicensePlateRepository trong module hien tai. */
 public interface UserLicensePlateRepository extends JpaRepository<UserLicensePlate, Long> {
     List<UserLicensePlate> findByUser(User user);
     boolean existsByLicensePlateAndUser(String licensePlate, User user);

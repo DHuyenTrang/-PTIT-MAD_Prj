@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import com.n3t.mobile.data.model.place_flow.CoordinateModel
 
+/** Mo ta vai tro cua SearchFragment trong module hien tai. */
 class SearchFragment : Fragment() {
     private var _binding: FragmentSearchBinding? = null
     private val binding get() = _binding!!
@@ -34,6 +35,7 @@ class SearchFragment : Fragment() {
     private var locationManager: MyLocationManager? = null
     private var locationPermissionHelper: LocationPermissionHelper? = null
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -42,6 +44,7 @@ class SearchFragment : Fragment() {
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         locationManager = MyLocationManager(requireContext())
@@ -51,6 +54,7 @@ class SearchFragment : Fragment() {
         loadCurrentLocation()
     }
 
+    /** Xu ly nghiep vu cua ham setupViews. */
     private fun setupViews() {
         searchResultAdapter = SearchResultAdapter { viewModel.onSuggestionSelected(it) }
         recentSearchAdapter = RecentSearchAdapter { viewModel.onRecentSearchSelected(it) }
@@ -74,6 +78,7 @@ class SearchFragment : Fragment() {
         binding.groupSearchRecent.isVisible = true
     }
 
+    /** Xu ly nghiep vu cua ham bindViewModel. */
     private fun bindViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -104,6 +109,7 @@ class SearchFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham renderState. */
     private fun renderState(state: com.n3t.mobile.view_model.search.SearchUiState) {
         searchResultAdapter.submitList(state.suggestions)
         binding.pgLoading.isVisible = state.isLoading
@@ -114,6 +120,7 @@ class SearchFragment : Fragment() {
         binding.groupSearchRecent.isVisible = !hasQuery
     }
 
+    /** Xu ly nghiep vu cua ham loadCurrentLocation. */
     private fun loadCurrentLocation() {
         if (locationPermissionHelper?.isLocationPermissionGranted() != true) return
         locationManager?.getLastKnownLocation { location ->
@@ -123,6 +130,7 @@ class SearchFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         super.onDestroyView()
         locationPermissionHelper = null

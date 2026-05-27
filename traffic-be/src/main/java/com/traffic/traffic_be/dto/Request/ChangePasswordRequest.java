@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
+/** Mo ta vai tro cua ChangePasswordRequest trong module hien tai. */
 public class ChangePasswordRequest {
 
     @NotBlank(message = "Mật khẩu cũ không được để trống")

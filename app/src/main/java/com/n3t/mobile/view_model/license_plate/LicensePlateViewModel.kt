@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/** Mo ta vai tro cua LicensePlateViewModel trong module hien tai. */
 class LicensePlateViewModel(private val licensePlateRepository: LicensePlateRepository) : ViewModel() {
 
     val regexPattern = Regex("^\\d{2}[a-zA-Z]{2}-\\d{3}\\.\\d{2}\$")
@@ -48,6 +49,7 @@ class LicensePlateViewModel(private val licensePlateRepository: LicensePlateRepo
         getLicensePlates()
     }
 
+    /** Xu ly nghiep vu cua ham getLicensePlates. */
     fun getLicensePlates() = viewModelScope.launch {
         val response = licensePlateRepository.getLicensePlates()
         response.whenLeftRight(
@@ -60,6 +62,7 @@ class LicensePlateViewModel(private val licensePlateRepository: LicensePlateRepo
         )
     }
 
+    /** Xu ly nghiep vu cua ham licensePlatesQuery. */
     fun licensePlatesQuery(licensePlate: String) = viewModelScope.launch {
         _isLoading.value = true
         
@@ -72,6 +75,7 @@ class LicensePlateViewModel(private val licensePlateRepository: LicensePlateRepo
         _isLoading.value = false
     }
 
+    /** Xu ly nghiep vu cua ham addLicensePlate. */
     fun addLicensePlate(licensePlate: String) = viewModelScope.launch {
         val request = AddLicensePlateRequest(licensePlate = licensePlate)
         val response = licensePlateRepository.addLicensePlate(request)
@@ -87,6 +91,7 @@ class LicensePlateViewModel(private val licensePlateRepository: LicensePlateRepo
         )
     }
 
+    /** Xu ly nghiep vu cua ham deleteLicensePlate. */
     fun deleteLicensePlate(arrayLicensePlate: List<String>) = viewModelScope.launch {
         val request = RequestDeleteLicensePlate(licensePlates = arrayLicensePlate)
         val response = licensePlateRepository.deleteLicensePlate(request)
@@ -103,14 +108,17 @@ class LicensePlateViewModel(private val licensePlateRepository: LicensePlateRepo
         )
     }
 
+    /** Xu ly nghiep vu cua ham clearMessage. */
     fun clearMessage() {
         _message.value = null
     }
     
+    /** Xu ly nghiep vu cua ham resetAddResult. */
     fun resetAddResult() {
         _responseAddLicensePlateResult.value = null
     }
 
+    /** Xu ly nghiep vu cua ham resetDeleteResult. */
     fun resetDeleteResult() {
         _responseDeleteLicensePlate.value = null
     }

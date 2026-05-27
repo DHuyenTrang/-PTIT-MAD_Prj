@@ -11,15 +11,18 @@ import com.n3t.mobile.databinding.ItemMapTypeBinding
 import com.n3t.mobile.utils.extensions.updateBackground
 import com.n3t.mobile.utils.extensions.updateTextColorRes
 
+/** Mo ta vai tro cua MapOption trong module hien tai. */
 data class MapOption(
     val icon: Int,
     val title: String,
     val isSelected: Boolean = false
 )
 
+/** Mo ta vai tro cua MapTypeAdapter trong module hien tai. */
 class MapTypeAdapter(
     val onClick: (MapOption) -> Unit
 ): ListAdapter<MapOption, MapTypeAdapter.MapOptionViewHolder>(MapOptionDiffCallback()){
+    /** Xu ly nghiep vu cua ham onCreateViewHolder. */
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -28,6 +31,7 @@ class MapTypeAdapter(
         return MapOptionViewHolder(binding)
     }
 
+    /** Xu ly nghiep vu cua ham onBindViewHolder. */
     override fun onBindViewHolder(
         holder: MapOptionViewHolder,
         position: Int
@@ -47,6 +51,7 @@ class MapTypeAdapter(
             }
         }
 
+        /** Xu ly nghiep vu cua ham bind. */
         fun bind(item: MapOption) {
             if (item.isSelected){
                 binding.viewSelected.visibility = View.VISIBLE
@@ -62,11 +67,14 @@ class MapTypeAdapter(
     }
 }
 
+/** Mo ta vai tro cua MapOptionDiffCallback trong module hien tai. */
 class MapOptionDiffCallback : DiffUtil.ItemCallback<MapOption>() {
+    /** Xu ly nghiep vu cua ham areItemsTheSame. */
     override fun areItemsTheSame(oldItem: MapOption, newItem: MapOption): Boolean {
         return oldItem.title == newItem.title
     }
 
+    /** Xu ly nghiep vu cua ham areContentsTheSame. */
     override fun areContentsTheSame(oldItem: MapOption, newItem: MapOption): Boolean {
         return oldItem == newItem
     }

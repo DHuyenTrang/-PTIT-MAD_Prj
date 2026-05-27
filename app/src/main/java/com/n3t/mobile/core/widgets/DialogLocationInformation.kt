@@ -5,6 +5,7 @@ import android.content.Context
 import android.widget.Button
 import com.n3t.mobile.R
 
+/** Mo ta vai tro cua DialogLocationInformation trong module hien tai. */
 class DialogLocationInformation(
     private val context: Context
 ) {
@@ -12,6 +13,7 @@ class DialogLocationInformation(
     private var callbackShow: (() -> Unit)? = null
     private var callbackDismiss: (() -> Unit)? = null
 
+    /** Xu ly nghiep vu cua ham show. */
     fun show() {
         dialog = Dialog(context)
         dialog?.setContentView(R.layout.dialog_location_information)
@@ -35,14 +37,17 @@ class DialogLocationInformation(
         dialog?.show()
     }
 
+    /** Xu ly nghiep vu cua ham setCallBackShow. */
     fun setCallBackShow(callback: (() -> Unit)) {
         callbackShow = callback
     }
 
+    /** Xu ly nghiep vu cua ham setCallbackDismiss. */
     fun setCallbackDismiss(callback: () -> Unit) {
         callbackDismiss = callback
     }
 
+    /** Xu ly nghiep vu cua ham hide. */
     fun hide() {
         try {
             dialog?.dismiss()

@@ -25,16 +25,23 @@ class SpeechRecognizerManager(
     private val context: Context,
     private val listener: Listener,
 ) {
+    /** Mo ta vai tro cua Listener trong module hien tai. */
     interface Listener {
+        /** Xu ly nghiep vu cua ham onReadyForSpeech. */
         fun onReadyForSpeech()
+        /** Xu ly nghiep vu cua ham onPartialResult. */
         fun onPartialResult(partialText: String)
+        /** Xu ly nghiep vu cua ham onResult. */
         fun onResult(text: String)
+        /** Xu ly nghiep vu cua ham onError. */
         fun onError(errorCode: Int, errorMessage: String)
+        /** Xu ly nghiep vu cua ham onEndOfSpeech. */
         fun onEndOfSpeech()
     }
 
     private var speechRecognizer: SpeechRecognizer? = null
 
+    /** Xu ly nghiep vu cua ham startListening. */
     fun startListening() {
         if (!SpeechRecognizer.isRecognitionAvailable(context)) {
             listener.onError(-1, "Speech recognition is not available on this device")
@@ -58,10 +65,12 @@ class SpeechRecognizerManager(
         speechRecognizer?.startListening(intent)
     }
 
+    /** Xu ly nghiep vu cua ham stopListening. */
     fun stopListening() {
         speechRecognizer?.stopListening()
     }
 
+    /** Xu ly nghiep vu cua ham destroy. */
     fun destroy() {
         try {
             speechRecognizer?.cancel()
@@ -73,20 +82,26 @@ class SpeechRecognizerManager(
     }
 
     private val recognitionListener = object : RecognitionListener {
+        /** Xu ly nghiep vu cua ham onReadyForSpeech. */
         override fun onReadyForSpeech(params: Bundle?) {
             listener.onReadyForSpeech()
         }
 
+        /** Xu ly nghiep vu cua ham onBeginningOfSpeech. */
         override fun onBeginningOfSpeech() {}
 
+        /** Xu ly nghiep vu cua ham onRmsChanged. */
         override fun onRmsChanged(rmsdB: Float) {}
 
+        /** Xu ly nghiep vu cua ham onBufferReceived. */
         override fun onBufferReceived(buffer: ByteArray?) {}
 
+        /** Xu ly nghiep vu cua ham onEndOfSpeech. */
         override fun onEndOfSpeech() {
             listener.onEndOfSpeech()
         }
 
+        /** Xu ly nghiep vu cua ham onError. */
         override fun onError(error: Int) {
             val message = when (error) {
                 SpeechRecognizer.ERROR_AUDIO -> "Audio recording error"
@@ -103,6 +118,7 @@ class SpeechRecognizerManager(
             listener.onError(error, message)
         }
 
+        /** Xu ly nghiep vu cua ham onResults. */
         override fun onResults(results: Bundle?) {
             val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
             val text = matches?.firstOrNull().orEmpty()
@@ -113,6 +129,7 @@ class SpeechRecognizerManager(
             }
         }
 
+        /** Xu ly nghiep vu cua ham onPartialResults. */
         override fun onPartialResults(partialResults: Bundle?) {
             val matches = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
             val text = matches?.firstOrNull().orEmpty()
@@ -121,6 +138,7 @@ class SpeechRecognizerManager(
             }
         }
 
+        /** Xu ly nghiep vu cua ham onEvent. */
         override fun onEvent(eventType: Int, params: Bundle?) {}
     }
 

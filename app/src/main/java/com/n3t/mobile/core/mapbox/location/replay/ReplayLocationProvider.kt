@@ -10,6 +10,7 @@ import com.mapbox.maps.plugin.locationcomponent.LocationConsumer
 import com.mapbox.maps.plugin.locationcomponent.LocationProvider
 import java.util.concurrent.CopyOnWriteArraySet
 
+/** Mo ta vai tro cua ReplayLocationProvider trong module hien tai. */
 class ReplayLocationProvider : LocationProvider {
     private val locationConsumers = CopyOnWriteArraySet<LocationConsumer>()
 
@@ -19,6 +20,7 @@ class ReplayLocationProvider : LocationProvider {
     var lastKeyPoints: List<Location> = emptyList()
         private set
 
+    /** Xu ly nghiep vu cua ham registerLocationConsumer. */
     override fun registerLocationConsumer(locationConsumer: LocationConsumer) {
         if (locationConsumers.add(locationConsumer)) {
             ifNonNull(lastLocation, lastKeyPoints) { location, keyPoints ->
@@ -36,10 +38,12 @@ class ReplayLocationProvider : LocationProvider {
         }
     }
 
+    /** Xu ly nghiep vu cua ham unRegisterLocationConsumer. */
     override fun unRegisterLocationConsumer(locationConsumer: LocationConsumer) {
         locationConsumers.remove(locationConsumer)
     }
 
+    /** Xu ly nghiep vu cua ham changePosition. */
     fun changePosition(
         location: Location,
         keyPoints: List<Location> = emptyList(),
@@ -58,6 +62,7 @@ class ReplayLocationProvider : LocationProvider {
         lastKeyPoints = keyPoints
     }
 
+    /** Xu ly nghiep vu cua ham changePosition. */
     fun changePosition(
         point: Point,
         bearing: Double,
@@ -86,6 +91,7 @@ class ReplayLocationProvider : LocationProvider {
         )
     }
 
+    /** Xu ly nghiep vu cua ham LocationConsumer. */
     private fun LocationConsumer.notifyLocationUpdates(
         location: Location,
         keyPoints: List<Location>,
@@ -110,6 +116,7 @@ class ReplayLocationProvider : LocationProvider {
         this.onBearingUpdated(bearing = bearingUpdates, options = bearingTransitionOptions)
     }
 
+    /** Xu ly nghiep vu cua ham locationAnimatorOptions. */
     private fun locationAnimatorOptions(
         keyPoints: Array<Point>,
         clientOptions: (ValueAnimator.() -> Unit)?

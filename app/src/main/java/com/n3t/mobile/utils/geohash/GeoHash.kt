@@ -7,6 +7,7 @@ import java.util.HashMap
 import kotlin.math.ceil
 import kotlin.math.min
 
+/** Mo ta vai tro cua GeoHash trong module hien tai. */
 open class GeoHash : Parcelable {
 
     private val decodeMap = HashMap<Char, Int>().also {
@@ -219,13 +220,17 @@ open class GeoHash : Parcelable {
         )
     }
 
+    /** Xu ly nghiep vu cua ham next. */
     fun next(step: Int) = GeoHash((ord + step) shl MAX_BIT_PRECISION - significantBits, significantBits)
 
+    /** Xu ly nghiep vu cua ham inc. */
     operator fun inc() = next(1)
 
+    /** Xu ly nghiep vu cua ham dec. */
     operator fun dec() = next(-1)
 
 
+    /** Xu ly nghiep vu cua ham childs. */
     fun childs(): Array<GeoHash>? {
         checkConvert()
         if (significantBits / BASE32_BITS < MAX_CHARACTER_PRECISION) {
@@ -234,6 +239,7 @@ open class GeoHash : Parcelable {
         return null
     }
 
+    /** Xu ly nghiep vu cua ham parent. */
     fun parent(): GeoHash? {
         if (significantBits > 5) {
             val hash = toString()
@@ -242,8 +248,10 @@ open class GeoHash : Parcelable {
         return null
     }
 
+    /** Xu ly nghiep vu cua ham toLocation. */
     fun toLocation(): Location = boundingBox.center
 
+    /** Xu ly nghiep vu cua ham toString. */
     override fun toString(): String {
         checkConvert()
         val buf = StringBuilder()
@@ -257,6 +265,7 @@ open class GeoHash : Parcelable {
         return buf.toString()
     }
 
+    /** Xu ly nghiep vu cua ham precisionFromCharCount. */
     private fun precisionFromCharCount(charsCount: Int): Int {
         if (charsCount > MAX_CHARACTER_PRECISION) {
             throw IllegalArgumentException("A geohash can only be $MAX_CHARACTER_PRECISION character long.")
@@ -267,6 +276,7 @@ open class GeoHash : Parcelable {
             MAX_GEO_HASH_BITS_COUNT
     }
 
+    /** Xu ly nghiep vu cua ham checkConvert. */
     private fun checkConvert() {
         if (significantBits % BASE32_BITS != 0) {
             throw IllegalStateException("Cannot convert to base32")
@@ -274,6 +284,7 @@ open class GeoHash : Parcelable {
     }
 
     //encode
+    /** Xu ly nghiep vu cua ham divideRangeEncode. */
     private fun divideRangeEncode(value: Double, range: DoubleArray) {
         val mid = (range[0] + range[1]) / 2
         if (value >= mid) {
@@ -285,23 +296,27 @@ open class GeoHash : Parcelable {
         }
     }
 
+    /** Xu ly nghiep vu cua ham addOnBitToEnd. */
     private fun addOnBitToEnd() {
         significantBits++
         bits = bits shl 1
         bits = bits or 0x1
     }
 
+    /** Xu ly nghiep vu cua ham addOffBitToEnd. */
     private fun addOffBitToEnd() {
         significantBits++
         bits = bits shl 1
     }
 
+    /** Xu ly nghiep vu cua ham generateLocation. */
     private fun generateLocation(lat: Double, lon: Double) = Location(GeoHash::javaClass.name).also {
         it.latitude = lat
         it.longitude = lon
     }
 
     //decode
+    /** Xu ly nghiep vu cua ham divideRangeDecode. */
     private fun divideRangeDecode(range: DoubleArray, b: Boolean) {
         val mid = (range[0] + range[1]) / 2
         if (b) {
@@ -314,6 +329,7 @@ open class GeoHash : Parcelable {
     }
 
     //near
+    /** Xu ly nghiep vu cua ham extractEverySecondBit. */
     private fun extractEverySecondBit(copyOfBits: Long, numberOfBits: Int): Long {
         var bitsCopy = copyOfBits
         var value = 0L
@@ -328,12 +344,14 @@ open class GeoHash : Parcelable {
         return value
     }
 
+    /** Xu ly nghiep vu cua ham maskLastNBits. */
     private fun maskLastNBits(value: Long, n: Long): Long {
         var mask = -1L
         mask = mask ushr (MAX_BIT_PRECISION - n).toInt()
         return value and mask
     }
 
+    /** Xu ly nghiep vu cua ham equals. */
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
@@ -345,6 +363,7 @@ open class GeoHash : Parcelable {
         return boundingBox == other.boundingBox
     }
 
+    /** Xu ly nghiep vu cua ham hashCode. */
     override fun hashCode(): Int {
         var result = bits.hashCode()
         result = 31 * result + significantBits
@@ -352,14 +371,17 @@ open class GeoHash : Parcelable {
         return result
     }
 
+    /** Xu ly nghiep vu cua ham writeToParcel. */
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeLong(bits)
         parcel.writeByte(significantBits)
         parcel.writeParcelable(boundingBox, flags)
     }
 
+    /** Xu ly nghiep vu cua ham describeContents. */
     override fun describeContents() = 0
 
+    /** Mo ta vai tro cua CREATOR trong module hien tai. */
     companion object CREATOR : Parcelable.Creator<GeoHash> {
         const val base32 = "0123456789bcdefghjkmnpqrstuvwxyz"
         const val BASE32_BITS = 5
@@ -373,8 +395,10 @@ open class GeoHash : Parcelable {
         val MAX_BIT_PRECISION = java.lang.Long.bitCount(Long.MAX_VALUE) + 1// max - 64;
         val BITS = intArrayOf(16, 8, 4, 2, 1)
 
+        /** Xu ly nghiep vu cua ham createFromParcel. */
         override fun createFromParcel(parcel: Parcel) = GeoHash(parcel)
 
+        /** Xu ly nghiep vu cua ham newArray. */
         override fun newArray(size: Int): Array<GeoHash?> = arrayOfNulls(size)
     }
 }

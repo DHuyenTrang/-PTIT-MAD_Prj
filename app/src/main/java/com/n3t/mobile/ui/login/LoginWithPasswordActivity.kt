@@ -15,10 +15,12 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import android.util.Patterns
 
+/** Mo ta vai tro cua LoginWithPasswordActivity trong module hien tai. */
 class LoginWithPasswordActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginWithPasswordBinding
     private val viewModel: LoginViewModel by viewModel()
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginWithPasswordBinding.inflate(layoutInflater)
@@ -34,6 +36,7 @@ class LoginWithPasswordActivity : AppCompatActivity() {
         observeViewModel()
     }
 
+    /** Xu ly nghiep vu cua ham setupListeners. */
     private fun setupListeners() {
         binding.btnLogin.setOnClickListener {
             val email = binding.etEmail.text.toString().trim()
@@ -61,6 +64,7 @@ class LoginWithPasswordActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham observeViewModel. */
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

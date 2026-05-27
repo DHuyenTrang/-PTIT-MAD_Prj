@@ -2,6 +2,7 @@ package com.n3t.mobile.data.model.app_profile
 
 import com.google.gson.annotations.SerializedName
 
+/** Mo ta vai tro cua AppProfile trong module hien tai. */
 data class AppProfile(
     @SerializedName("flag") val flag: Boolean,
     @SerializedName("image") val image: String,
@@ -19,6 +20,7 @@ data class AppProfile(
 
 
 
+/** Mo ta vai tro cua TestModel trong module hien tai. */
 data class TestModel(
     @SerializedName("id") val id: Int?,
     @SerializedName("lat") val lat: Double?,

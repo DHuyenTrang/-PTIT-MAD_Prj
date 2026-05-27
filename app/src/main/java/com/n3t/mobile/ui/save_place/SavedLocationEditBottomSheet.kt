@@ -8,6 +8,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.n3t.mobile.data.model.place_flow.PlaceDetailUiModel
 import com.n3t.mobile.databinding.BottomSheetEditSavedLocationBinding
 
+/** Mo ta vai tro cua SavedLocationEditBottomSheet trong module hien tai. */
 class SavedLocationEditBottomSheet(
     private val place: PlaceDetailUiModel,
     private val onEdit: (PlaceDetailUiModel) -> Unit,
@@ -17,6 +18,7 @@ class SavedLocationEditBottomSheet(
     private var _binding: BottomSheetEditSavedLocationBinding? = null
     private val binding get() = _binding!!
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -26,6 +28,7 @@ class SavedLocationEditBottomSheet(
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -45,6 +48,7 @@ class SavedLocationEditBottomSheet(
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

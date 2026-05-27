@@ -27,6 +27,7 @@ import com.n3t.mobile.R
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+/** Mo ta vai tro cua PinView trong module hien tai. */
 class PinView @JvmOverloads constructor(
 	context: Context,
 	attrs: AttributeSet? = null,
@@ -133,6 +134,7 @@ class PinView @JvmOverloads constructor(
 	}
 
 	// preserve the legacy behavior: isPasswordHidden controlled by inputType
+	/** Xu ly nghiep vu cua ham setInputType. */
 	override fun setInputType(type: Int) {
 		super.setInputType(type)
 		isPasswordHidden = false
@@ -157,11 +159,13 @@ class PinView @JvmOverloads constructor(
 		return isPasswordHidden
 	}
 
+	/** Xu ly nghiep vu cua ham setTypeface. */
 	override fun setTypeface(tf: Typeface?) {
 		super.setTypeface(tf)
 		mAnimatorTextPaint?.set(paint)
 	}
 
+	/** Xu ly nghiep vu cua ham setMaxLength. */
 	private fun setMaxLength(maxLength: Int) {
 		filters = if (maxLength >= 0) {
 			arrayOf<InputFilter>(LengthFilter(maxLength))
@@ -170,6 +174,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham setupAnimator. */
 	private fun setupAnimator() {
 		mDefaultAddAnimator = ValueAnimator.ofFloat(0.5f, 1f)
 		mDefaultAddAnimator?.duration = 150
@@ -183,6 +188,7 @@ class PinView @JvmOverloads constructor(
 		})
 	}
 
+	/** Xu ly nghiep vu cua ham checkItemRadius. */
 	private fun checkItemRadius() {
 		if (mViewType == VIEW_TYPE_LINE) {
 			val halfOfLineWidth = mLineWidth.toFloat() / 2
@@ -193,6 +199,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham onMeasure. */
 	override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
 		val widthMode = MeasureSpec.getMode(widthMeasureSpec)
 		val heightMode = MeasureSpec.getMode(heightMeasureSpec)
@@ -220,6 +227,7 @@ class PinView @JvmOverloads constructor(
 		setMeasuredDimension(width, height)
 	}
 
+	/** Xu ly nghiep vu cua ham onTextChanged. */
 	override fun onTextChanged(
 		text: CharSequence,
 		start: Int,
@@ -244,6 +252,7 @@ class PinView @JvmOverloads constructor(
 			transformation?.getTransformation(getText(), this)?.toString() ?: getText().toString()
 	}
 
+	/** Xu ly nghiep vu cua ham onFocusChanged. */
 	override fun onFocusChanged(focused: Boolean, direction: Int, previouslyFocusedRect: Rect?) {
 		super.onFocusChanged(focused, direction, previouslyFocusedRect)
 		if (focused) {
@@ -252,6 +261,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham onSelectionChanged. */
 	override fun onSelectionChanged(selStart: Int, selEnd: Int) {
 		super.onSelectionChanged(selStart, selEnd)
 		if (selEnd != text!!.length) {
@@ -259,10 +269,12 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham moveSelectionToEnd. */
 	private fun moveSelectionToEnd() {
 		setSelection(text!!.length)
 	}
 
+	/** Xu ly nghiep vu cua ham drawableStateChanged. */
 	override fun drawableStateChanged() {
 		super.drawableStateChanged()
 		if (lineColors == null || lineColors!!.isStateful) {
@@ -270,6 +282,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham onDraw. */
 	override fun onDraw(canvas: Canvas) {
 		canvas.save()
 		updatePaints()
@@ -277,6 +290,7 @@ class PinView @JvmOverloads constructor(
 		canvas.restore()
 	}
 
+	/** Xu ly nghiep vu cua ham updatePaints. */
 	private fun updatePaints() {
 		mPaint.color = currentLineColor
 		mPaint.style = Paint.Style.STROKE
@@ -284,6 +298,7 @@ class PinView @JvmOverloads constructor(
 		paint.color = currentTextColor
 	}
 
+	/** Xu ly nghiep vu cua ham drawPinView. */
 	private fun drawPinView(canvas: Canvas) {
 		val highlightIdx = text!!.length
 		for (i in 0 until mPinItemCount) {
@@ -332,6 +347,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham getLineColorForState. */
 	private fun getLineColorForState(vararg states: Int): Int {
 		return if (lineColors != null) lineColors!!.getColorForState(
 			states,
@@ -339,6 +355,7 @@ class PinView @JvmOverloads constructor(
 		) else currentLineColor
 	}
 
+	/** Xu ly nghiep vu cua ham drawItemBackground. */
 	private fun drawItemBackground(canvas: Canvas, highlight: Boolean) {
 		if (mItemBackground == null) {
 			return
@@ -353,6 +370,7 @@ class PinView @JvmOverloads constructor(
 		mItemBackground!!.draw(canvas)
 	}
 
+	/** Xu ly nghiep vu cua ham updatePinBoxPath. */
 	private fun updatePinBoxPath(i: Int) {
 		var drawRightCorner = false
 		var drawLeftCorner = false
@@ -376,6 +394,7 @@ class PinView @JvmOverloads constructor(
 		)
 	}
 
+	/** Xu ly nghiep vu cua ham drawPinBox. */
 	private fun drawPinBox(canvas: Canvas, i: Int) {
 		if (mHideLineWhenFilled && i < text!!.length) {
 			return
@@ -383,6 +402,7 @@ class PinView @JvmOverloads constructor(
 		canvas.drawPath(mPath, mPaint)
 	}
 
+	/** Xu ly nghiep vu cua ham drawPinLine. */
 	private fun drawPinLine(canvas: Canvas, i: Int) {
 		if (mHideLineWhenFilled && i < text!!.length) {
 			return
@@ -413,6 +433,7 @@ class PinView @JvmOverloads constructor(
 		canvas.drawPath(mPath, mPaint)
 	}
 
+	/** Xu ly nghiep vu cua ham drawCursor. */
 	private fun drawCursor(canvas: Canvas) {
 		if (drawCursor) {
 			val cx = mItemCenterPoint.x
@@ -428,10 +449,12 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham updateRoundRectPath. */
 	private fun updateRoundRectPath(rectF: RectF, rx: Float, ry: Float, l: Boolean, r: Boolean) {
 		updateRoundRectPath(rectF, rx, ry, l, r, r, l)
 	}
 
+	/** Xu ly nghiep vu cua ham updateRoundRectPath. */
 	private fun updateRoundRectPath(
 		rectF: RectF, rx: Float, ry: Float,
 		tl: Boolean, tr: Boolean, br: Boolean, bl: Boolean,
@@ -477,6 +500,7 @@ class PinView @JvmOverloads constructor(
 		mPath.close()
 	}
 
+	/** Xu ly nghiep vu cua ham updateItemRectF. */
 	private fun updateItemRectF(i: Int) {
 		val halfLineWidth = mLineWidth.toFloat() / 2
 		var left =
@@ -490,6 +514,7 @@ class PinView @JvmOverloads constructor(
 		mItemBorderRect[left, top, right] = bottom
 	}
 
+	/** Xu ly nghiep vu cua ham drawText. */
 	private fun drawText(canvas: Canvas, i: Int) {
 		val paint = getPaintByIndex(i)
 		// 1, Rect(4, -39, 20, 0)
@@ -501,12 +526,14 @@ class PinView @JvmOverloads constructor(
 		drawTextAtBox(canvas, paint, mTransformed, i)
 	}
 
+	/** Xu ly nghiep vu cua ham drawHint. */
 	private fun drawHint(canvas: Canvas, i: Int) {
 		val paint = getPaintByIndex(i)
 		paint!!.color = currentHintTextColor
 		drawTextAtBox(canvas, paint, hint, i)
 	}
 
+	/** Xu ly nghiep vu cua ham drawTextAtBox. */
 	private fun drawTextAtBox(canvas: Canvas, paint: Paint?, text: CharSequence?, charAt: Int) {
 		paint!!.getTextBounds(text.toString(), charAt, charAt + 1, mTextRect)
 		val cx = mItemCenterPoint.x
@@ -518,6 +545,7 @@ class PinView @JvmOverloads constructor(
 		canvas.drawText(text!!, charAt, charAt + 1, x, y, paint)
 	}
 
+	/** Xu ly nghiep vu cua ham drawCircle. */
 	private fun drawCircle(canvas: Canvas, i: Int) {
 		val paint = getPaintByIndex(i)
 		val cx = mItemCenterPoint.x
@@ -525,6 +553,7 @@ class PinView @JvmOverloads constructor(
 		canvas.drawCircle(cx, cy, paint!!.textSize / 2, paint)
 	}
 
+	/** Xu ly nghiep vu cua ham getPaintByIndex. */
 	private fun getPaintByIndex(i: Int): Paint? {
 		return if (isAnimationEnable && i == text!!.length - 1) {
 			mAnimatorTextPaint!!.color = paint.color
@@ -555,6 +584,7 @@ class PinView @JvmOverloads constructor(
 		mPaint.strokeWidth = mLineWidth.toFloat()
 	}
 
+	/** Xu ly nghiep vu cua ham updateColors. */
 	private fun updateColors() {
 		var inval = false
 		val color: Int = if (lineColors != null) {
@@ -571,12 +601,14 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham updateCenterPoint. */
 	private fun updateCenterPoint() {
 		val cx = mItemBorderRect.left + abs(mItemBorderRect.width()) / 2
 		val cy = mItemBorderRect.top + abs(mItemBorderRect.height()) / 2
 		mItemCenterPoint[cx] = cy
 	}
 
+	/** Xu ly nghiep vu cua ham getDefaultMovementMethod. */
 	override fun getDefaultMovementMethod(): MovementMethod? {
 		// we don't need arrow key.
 		return DefaultMovementMethod.instance
@@ -737,11 +769,13 @@ class PinView @JvmOverloads constructor(
 		mHideLineWhenFilled = hideLineWhenFilled
 	}
 
+	/** Xu ly nghiep vu cua ham setTextSize. */
 	override fun setTextSize(size: Float) {
 		super.setTextSize(size)
 		updateCursorHeight()
 	}
 
+	/** Xu ly nghiep vu cua ham setTextSize. */
 	override fun setTextSize(unit: Int, size: Float) {
 		super.setTextSize(unit, size)
 		updateCursorHeight()
@@ -832,6 +866,7 @@ class PinView @JvmOverloads constructor(
 			}
 		}
 
+	/** Xu ly nghiep vu cua ham setCursorVisible. */
 	override fun setCursorVisible(visible: Boolean) {
 		if (isCursorVisible != visible) {
 			isCursorVisible = visible
@@ -840,10 +875,12 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham isCursorVisible. */
 	override fun isCursorVisible(): Boolean {
 		return isCursorVisible
 	}
 
+	/** Xu ly nghiep vu cua ham onScreenStateChanged. */
 	override fun onScreenStateChanged(screenState: Int) {
 		super.onScreenStateChanged(screenState)
 		when (screenState) {
@@ -852,20 +889,24 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham onAttachedToWindow. */
 	override fun onAttachedToWindow() {
 		super.onAttachedToWindow()
 		resumeBlink()
 	}
 
+	/** Xu ly nghiep vu cua ham onDetachedFromWindow. */
 	override fun onDetachedFromWindow() {
 		super.onDetachedFromWindow()
 		suspendBlink()
 	}
 
+	/** Xu ly nghiep vu cua ham shouldBlink. */
 	private fun shouldBlink(): Boolean {
 		return isCursorVisible() && isFocused
 	}
 
+	/** Xu ly nghiep vu cua ham makeBlink. */
 	private fun makeBlink() {
 		if (shouldBlink()) {
 			if (mBlink == null) {
@@ -881,6 +922,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham suspendBlink. */
 	private fun suspendBlink() {
 		if (mBlink != null) {
 			mBlink!!.cancel()
@@ -888,6 +930,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham resumeBlink. */
 	private fun resumeBlink() {
 		if (mBlink != null) {
 			mBlink!!.uncancel()
@@ -895,6 +938,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham invalidateCursor. */
 	private fun invalidateCursor(showCursor: Boolean) {
 		if (drawCursor != showCursor) {
 			drawCursor = showCursor
@@ -902,6 +946,7 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham updateCursorHeight. */
 	private fun updateCursorHeight() {
 		val delta = 2 * dpToPx(2f)
 		mCursorHeight = if (mPinItemHeight - textSize > delta) textSize + delta else textSize
@@ -909,6 +954,7 @@ class PinView @JvmOverloads constructor(
 
 	private inner class Blink : Runnable {
 		private var mCancelled = false
+		/** Xu ly nghiep vu cua ham run. */
 		override fun run() {
 			if (mCancelled) {
 				return
@@ -920,6 +966,7 @@ class PinView @JvmOverloads constructor(
 			}
 		}
 
+		/** Xu ly nghiep vu cua ham cancel. */
 		fun cancel() {
 			if (!mCancelled) {
 				removeCallbacks(this)
@@ -927,6 +974,7 @@ class PinView @JvmOverloads constructor(
 			}
 		}
 
+		/** Xu ly nghiep vu cua ham uncancel. */
 		fun uncancel() {
 			mCancelled = false
 		}
@@ -934,9 +982,11 @@ class PinView @JvmOverloads constructor(
 
 	//endregion
 	//region Selection Menu
+	/** Xu ly nghiep vu cua ham disableSelectionMenu. */
 	private fun disableSelectionMenu() {
 		customSelectionActionModeCallback = DefaultActionModeCallback()
 		customInsertionActionModeCallback = object : DefaultActionModeCallback() {
+			/** Xu ly nghiep vu cua ham onCreateActionMode. */
 			override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
 				menu.removeItem(android.R.id.autofill)
 				return true
@@ -944,28 +994,35 @@ class PinView @JvmOverloads constructor(
 		}
 	}
 
+	/** Xu ly nghiep vu cua ham isSuggestionsEnabled. */
 	override fun isSuggestionsEnabled(): Boolean {
 		return false
 	}
 
 	//endregion
+	/** Xu ly nghiep vu cua ham dpToPx. */
 	private fun dpToPx(dp: Float): Int {
 		return (dp * resources.displayMetrics.density + 0.5f).toInt()
 	}
 
+	/** Mo ta vai tro cua DefaultActionModeCallback trong module hien tai. */
 	private open class DefaultActionModeCallback : ActionMode.Callback {
+		/** Xu ly nghiep vu cua ham onCreateActionMode. */
 		override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
 			return false
 		}
 
+		/** Xu ly nghiep vu cua ham onPrepareActionMode. */
 		override fun onPrepareActionMode(mode: ActionMode, menu: Menu): Boolean {
 			return false
 		}
 
+		/** Xu ly nghiep vu cua ham onActionItemClicked. */
 		override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
 			return false
 		}
 
+		/** Xu ly nghiep vu cua ham onDestroyActionMode. */
 		override fun onDestroyActionMode(mode: ActionMode) {}
 	}
 

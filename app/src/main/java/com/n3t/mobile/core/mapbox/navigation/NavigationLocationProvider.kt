@@ -81,6 +81,7 @@ class NavigationLocationProvider : LocationProvider {
      * @param locationConsumer
      */
     @SuppressLint("MissingPermission")
+    /** Xu ly nghiep vu cua ham registerLocationConsumer. */
     override fun registerLocationConsumer(locationConsumer: LocationConsumer) {
         if (locationConsumers.add(locationConsumer)) {
             ifNonNull(lastLocation, lastKeyPoints) { location, keyPoints ->
@@ -143,6 +144,7 @@ class NavigationLocationProvider : LocationProvider {
         lastBearing = location.bearing.toDouble()
     }
 
+    /** Xu ly nghiep vu cua ham LocationConsumer. */
     private fun LocationConsumer.notifyLocationUpdates(
         location: Location,
         keyPoints: List<Location>,
@@ -169,6 +171,7 @@ class NavigationLocationProvider : LocationProvider {
         )
     }
 
+    /** Xu ly nghiep vu cua ham locationAnimatorOptions. */
     private fun locationAnimatorOptions(
         keyPoints: Array<Point>,
         clientOptions: (ValueAnimator.() -> Unit)?

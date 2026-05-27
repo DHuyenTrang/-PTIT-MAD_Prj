@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlin.math.roundToInt
 
+/** Mo ta vai tro cua NavigationUiState trong module hien tai. */
 data class NavigationUiState(
     val isTracking: Boolean = false,
     val destinationName: String = "",
@@ -45,6 +46,7 @@ data class NavigationUiState(
         get() = destinationName.ifBlank { destinationAddress }
 }
 
+/** Mo ta vai tro cua NavigationViewModel trong module hien tai. */
 class NavigationViewModel(
     private val routingRepository: RoutingRepository
 ) : ViewModel() {
@@ -61,6 +63,7 @@ class NavigationViewModel(
 
     private var _navigationStepIndex = -1
 
+    /** Xu ly nghiep vu cua ham startNavigation. */
     fun startNavigation(
         route: RouteOptionUiModel,
         destinationName: String,
@@ -90,6 +93,7 @@ class NavigationViewModel(
         )
     }
 
+    /** Xu ly nghiep vu cua ham updateRoute. */
     fun updateRoute(newRoute: RouteOptionUiModel) {
         val routePoints = newRoute.rawRoute?.overviewPolyline?.points
             ?.let(RouteFormatUtils::decodePolyline)
@@ -108,6 +112,7 @@ class NavigationViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham updateLocation. */
     fun updateLocation(location: Location, routeProgress: com.mapbox.services.android.navigation.v5.routeprogress.RouteProgress? = null) {
         val currentRoute = _uiState.value.selectedRoute ?: return
         val rawRoute = currentRoute.rawRoute
@@ -203,17 +208,20 @@ class NavigationViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham stopNavigation. */
     fun stopNavigation() {
         _uiState.update { it.copy(isTracking = false) }
     }
 
     // ── Distance formatting (ported from gofa RoutingViewModel) ──
 
+    /** Xu ly nghiep vu cua ham processDistanceRemaining. */
     private fun processDistanceRemaining(distanceMeters: Double): Int {
         val minDis = if (distanceMeters < 100) 10 else 50
         return (distanceMeters / minDis).roundToInt() * minDis
     }
 
+    /** Xu ly nghiep vu cua ham processLabelDistanceRemaining. */
     private fun processLabelDistanceRemaining(distance: Int): String {
         return if (distance >= 1000) {
             String.format(Locale.getDefault(), "%.1fkm ", distance / 1000.0)
@@ -222,12 +230,14 @@ class NavigationViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham formatEta. */
     private fun formatEta(nowMillis: Long, durationSeconds: Int): String {
         return SimpleDateFormat("HH:mm", Locale.getDefault()).format(
             Date(nowMillis + (durationSeconds.coerceAtLeast(0) * 1000L))
         )
     }
 
+    /** Xu ly nghiep vu cua ham formatDuration. */
     private fun formatDuration(durationSeconds: Int): String {
         val totalMinutes = (durationSeconds / 60).coerceAtLeast(0)
         val hours = totalMinutes / 60
@@ -239,6 +249,7 @@ class NavigationViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham formatDistance. */
     private fun formatDistance(distanceMeters: Double): String {
         return if (distanceMeters >= 1000.0) {
             String.format(Locale.getDefault(), "%.1f km", distanceMeters / 1000.0)
@@ -247,6 +258,7 @@ class NavigationViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham searchRouteForNavigation. */
     fun searchRouteForNavigation(
         currentLocationPoint: Point,
         destinationPoint: Point,

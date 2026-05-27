@@ -3,6 +3,7 @@ package com.n3t.mobile.utils.resource
 import android.graphics.Color
 import com.n3t.mobile.data.model.traffic.CongestionLevel
 
+/** Mo ta vai tro cua AppColor trong module hien tai. */
 object AppColor {
     // Color Route
     val defaultRouteColor = Color.parseColor("#4FADF8")
@@ -21,6 +22,7 @@ object AppColor {
     val borderAlternativeRoute = Color.parseColor("#5C5F5F")
     val borderCongestionRoute = Color.parseColor("#3265CB")
 
+    /** Xu ly nghiep vu cua ham getColorByCongestionLevel. */
     fun getColorByCongestionLevel(isAlternative: Boolean, congestionLevel: CongestionLevel): Int {
         return when(congestionLevel) {
             CongestionLevel.Unknown -> if (isAlternative) { alternativeRouteColor } else { defaultRouteColor }

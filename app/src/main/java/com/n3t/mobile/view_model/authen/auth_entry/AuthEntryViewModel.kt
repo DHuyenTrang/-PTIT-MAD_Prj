@@ -10,9 +10,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/** Mo ta vai tro cua AuthEntryUIState trong module hien tai. */
 sealed class AuthEntryUIState {
+    /** Mo ta vai tro cua Idle trong module hien tai. */
     object Idle : AuthEntryUIState()
+    /** Mo ta vai tro cua Loading trong module hien tai. */
     object Loading : AuthEntryUIState()
+    /** Mo ta vai tro cua Error trong module hien tai. */
     data class Error(val message: String) : AuthEntryUIState()
 
     /** Account not registered → navigate to RegisterActivity to enter password + display_name */
@@ -25,6 +29,7 @@ sealed class AuthEntryUIState {
     data class NavigateToLoginOtp(val email: String) : AuthEntryUIState()
 }
 
+/** Mo ta vai tro cua AuthEntryViewModel trong module hien tai. */
 class AuthEntryViewModel(
     private val authenRepository: AuthenRepository,
 ) : ViewModel() {
@@ -32,6 +37,7 @@ class AuthEntryViewModel(
     private val _uiState = MutableStateFlow<AuthEntryUIState>(AuthEntryUIState.Idle)
     val uiState: StateFlow<AuthEntryUIState> = _uiState.asStateFlow()
 
+    /** Xu ly nghiep vu cua ham checkAccountStatus. */
     fun checkAccountStatus(email: String) {
         viewModelScope.launch {
             _uiState.value = AuthEntryUIState.Loading
@@ -89,6 +95,7 @@ class AuthEntryViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham resetState. */
     fun resetState() {
         _uiState.value = AuthEntryUIState.Idle
     }

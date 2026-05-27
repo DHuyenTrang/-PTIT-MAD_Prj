@@ -11,6 +11,7 @@ import okhttp3.Headers
 import okhttp3.Interceptor
 import okhttp3.Response
 
+/** Mo ta vai tro cua AuthenInterceptor trong module hien tai. */
 class AuthenInterceptor(
     private val appStore: AppStore,
 ) : Interceptor {
@@ -19,6 +20,7 @@ class AuthenInterceptor(
         private const val TAG = "AuthenInterceptor"
     }
 
+    /** Xu ly nghiep vu cua ham intercept. */
     override fun intercept(chain: Interceptor.Chain): Response {
         val headers = Headers.Builder()
             .add("Content-Type", "application/json")
@@ -71,6 +73,7 @@ class AuthenInterceptor(
         return response
     }
 
+    /** Xu ly nghiep vu cua ham processRefreshToken. */
     private fun processRefreshToken(
         response: Response,
         chain: Interceptor.Chain,

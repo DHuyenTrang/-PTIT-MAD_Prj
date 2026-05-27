@@ -2,6 +2,7 @@ package com.n3t.mobile.utils
 
 import com.mapbox.geojson.Point
 
+/** Mo ta vai tro cua Constants trong module hien tai. */
 object Constants {
     const val APP_NAME = "GOFA_APP_ANDROID"
     const val BUILD_DATE = "11/03/2024"
@@ -86,13 +87,13 @@ object Constants {
     const val LOG = "wjrxikYxeiqhxZnxllWxckhww/oos"
 
     val vovLinks = listOf(
-        /**** MINHTV CH?NH S?A THEO TRANG TR? VOV GIAO THÔNG ****/
-        "https://play.vovgiaothong.vn/live/gthn/playlist.m3u8",// Hà N?i
+        /**** MINHTV CH?NH S?A THEO TRANG TR? VOV GIAO THï¿½NG ****/
+        "https://play.vovgiaothong.vn/live/gthn/playlist.m3u8",// Hï¿½ N?i
         "https://play.vovgiaothong.vn/live/gthcm/playlist.m3u8", //HCM
         "https://play.vovgiaothong.vn/live/mekong/playlist.m3u8", //mekong"
-        "https://play.vovgiaothong.vn/live/duyenhai/playlist.m3u8" // Duyên h?i
+        "https://play.vovgiaothong.vn/live/duyenhai/playlist.m3u8" // Duyï¿½n h?i
 
-        /**** URL cu b? l?i VOV HÀ N?I ****/
+        /**** URL cu b? l?i VOV Hï¿½ N?I ****/
 //        "https://str.vov.gov.vn/vovlive/vovGTHN.sdp_aac/media_w1736114884_329744.m3u8",
 //        "https://str.vov.gov.vn/vovlive/vovGTHCM.sdp_aac/chunklist_w801097335.m3u8",
 //        "https://str.vov.gov.vn/vovlive/vovgtMeKong.sdp_aac/chunklist_w532359496.m3u8",
@@ -104,6 +105,7 @@ object Constants {
     val MAX_VIA_POINT = 5
 
 
+    /** Xu ly nghiep vu cua ham toString. */
     override fun toString(): String {
         return ""
     }

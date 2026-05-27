@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 @Getter@Setter
 @NoArgsConstructor@AllArgsConstructor
 @Builder
+/** Mo ta vai tro cua SearchHistory trong module hien tai. */
 public class SearchHistory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -27,6 +27,7 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import kotlin.getValue
 
+/** Mo ta vai tro cua ChooseMapTypeFragment trong module hien tai. */
 class ChooseMapTypeFragment: BottomSheetDialogFragment() {
     private val appSettingViewModel by inject<AppSettingViewModel>()
     private val appStore by inject<AppStore>()
@@ -39,6 +40,7 @@ class ChooseMapTypeFragment: BottomSheetDialogFragment() {
     private var currentMapTypes = listOf<MapOption>()
     private var currentMapThemes = listOf<MapOption>()
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -48,6 +50,7 @@ class ChooseMapTypeFragment: BottomSheetDialogFragment() {
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onCreateDialog. */
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = super.onCreateDialog(savedInstanceState) as BottomSheetDialog
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -57,11 +60,13 @@ class ChooseMapTypeFragment: BottomSheetDialogFragment() {
         return dialog
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpUI()
     }
 
+    /** Xu ly nghiep vu cua ham setUpUI. */
     private fun setUpUI() {
         binding.btnClose.setOnClickListener { dismiss() }
 
@@ -69,6 +74,7 @@ class ChooseMapTypeFragment: BottomSheetDialogFragment() {
         setUpMapTheme()
     }
 
+    /** Xu ly nghiep vu cua ham setUpMapTypes. */
     private fun setUpMapTypes() {
         currentMapTypes = listOf(
 //            MapOption(R.drawable.type_map4d, "4D", appStore.getMapType() == MapType.MAP_4D),
@@ -109,6 +115,7 @@ class ChooseMapTypeFragment: BottomSheetDialogFragment() {
         mapTypeAdapter?.submitList(currentMapTypes)
     }
 
+    /** Xu ly nghiep vu cua ham setUpMapTheme. */
     private fun setUpMapTheme() {
         currentMapThemes = listOf(
             MapOption(R.drawable.theme_light, "Sáng", appStore.getTheme() == ThemeMode.LIGHT),
@@ -135,18 +142,21 @@ class ChooseMapTypeFragment: BottomSheetDialogFragment() {
         mapThemeAdapter?.submitList(currentMapThemes)
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
 
 
+    /** Xu ly nghiep vu cua ham onConfigurationChanged. */
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         setUpUI()
         updateThemeColors()
     }
 
+    /** Xu ly nghiep vu cua ham updateThemeColors. */
     private fun updateThemeColors() {
         val context = requireContext()
         val colorSurface = context.getThemeColor(com.google.android.material.R.attr.colorSurface)

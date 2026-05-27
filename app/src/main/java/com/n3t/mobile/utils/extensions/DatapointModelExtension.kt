@@ -8,6 +8,7 @@ import com.n3t.mobile.data.model.traffic.PointLocationModel
 import com.n3t.mobile.data.model.traffic.TrafficSignInstruction
 import com.mapbox.geojson.Point
 
+/** Xu ly nghiep vu cua ham DatapointModel. */
 fun DatapointModel.toPointLocationModel(): PointLocationModel {
     var instruction: String = ""
     when(this.trafficSignId) {
@@ -26,6 +27,7 @@ fun DatapointModel.toPointLocationModel(): PointLocationModel {
     return PointLocationModel(this.id, this.lat, this.lon, this.compass, instruction)
 }
 
+/** Xu ly nghiep vu cua ham DatapointModel. */
 fun DatapointModel.getPoint(): Point? {
     if (this.lat == null || this.lon == null) {
         return null

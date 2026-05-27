@@ -45,6 +45,7 @@ import kotlin.math.min
 import androidx.core.view.isVisible
 import org.koin.android.ext.android.inject
 
+/** Mo ta vai tro cua RoutingActivity trong module hien tai. */
 class RoutingActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRoutingBinding
@@ -63,6 +64,7 @@ class RoutingActivity : AppCompatActivity() {
     private var avoidTolls: Boolean = false
     private var avoidHighways: Boolean = false
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRoutingBinding.inflate(layoutInflater)
@@ -84,12 +86,14 @@ class RoutingActivity : AppCompatActivity() {
         loadRoutes()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            /** Xu ly nghiep vu cua ham handleOnBackPressed. */
             override fun handleOnBackPressed() {
                 navigateToDashboard()
             }
         })
     }
 
+    /** Xu ly nghiep vu cua ham navigateToDashboard. */
     private fun navigateToDashboard() {
         val i = Intent(this, com.n3t.mobile.ui.dashboard.DashboardActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -98,6 +102,7 @@ class RoutingActivity : AppCompatActivity() {
         finish()
     }
 
+    /** Xu ly nghiep vu cua ham setupMap. */
     private fun setupMap() {
         binding.mapView.apply {
             logo.enabled = false
@@ -120,6 +125,7 @@ class RoutingActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham setupViews. */
     private fun setupViews() {
         routeAdapter = ItemRouteDetailAdapter { route ->
             viewModel.selectRoute(route.id)
@@ -177,6 +183,7 @@ class RoutingActivity : AppCompatActivity() {
         renderAvoidOptionState()
     }
 
+    /** Xu ly nghiep vu cua ham observeViewModel. */
     private fun observeViewModel() {
         appSettingViewModel.isDarkMode.observe(this) { isDark ->
             binding.mapView.mapboxMap.style?.let { style ->
@@ -197,6 +204,7 @@ class RoutingActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham loadRoutes. */
     private fun loadRoutes() {
         val from = origin ?: return
         val to = destination ?: return
@@ -208,6 +216,7 @@ class RoutingActivity : AppCompatActivity() {
         )
     }
 
+    /** Xu ly nghiep vu cua ham renderState. */
     private fun renderState(state: RoutingUiState) {
         routeAdapter.submitList(state.routes)
         binding.bottomSheetRoute.btnStart.isEnabled = !state.isLoading && state.selectedRoute != null
@@ -218,6 +227,7 @@ class RoutingActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham drawRoutes. */
     private fun drawRoutes(routes: List<RouteOptionUiModel>) {
         val utils = drawLineUtils ?: return
         
@@ -236,6 +246,7 @@ class RoutingActivity : AppCompatActivity() {
         utils.updateRoutes(routeLines)
     }
 
+    /** Xu ly nghiep vu cua ham renderEndpoints. */
     private fun renderEndpoints() {
         val manager = pointManager ?: return
         val from = origin ?: return
@@ -261,6 +272,7 @@ class RoutingActivity : AppCompatActivity() {
         )
     }
 
+    /** Xu ly nghiep vu cua ham focusCameraForAllRoutes. */
     private fun focusCameraForAllRoutes(routes: List<RouteOptionUiModel>) {
         val allPoints = routes.flatMap { RouteFormatUtils.decodePolyline(it.encodedPolyline) }
         if (allPoints.isEmpty()) return
@@ -283,11 +295,13 @@ class RoutingActivity : AppCompatActivity() {
         binding.mapView.mapboxMap.setCamera(finalCamera)
     }
 
+    /** Xu ly nghiep vu cua ham renderAvoidOptionState. */
     private fun renderAvoidOptionState() {
         updateAvoidOption(binding.llAvoidTolls, avoidTolls)
         updateAvoidOption(binding.llAvoidHighways, avoidHighways)
     }
 
+    /** Xu ly nghiep vu cua ham updateAvoidOption. */
     private fun updateAvoidOption(view: View, isActive: Boolean) {
         view.setBackgroundResource(if (isActive) R.drawable.bg_route_card_selected else R.drawable.bg_address_category)
         val textView = (view as? android.view.ViewGroup)?.getChildAt(0) as? TextView
@@ -296,6 +310,7 @@ class RoutingActivity : AppCompatActivity() {
     }
 
     @Suppress("DEPRECATION")
+    /** Xu ly nghiep vu cua ham Intent. */
     private inline fun <reified T : Serializable> Intent.readSerializableExtra(key: String): T? {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             getSerializableExtra(key, T::class.java)
@@ -304,6 +319,7 @@ class RoutingActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroy. */
     override fun onDestroy() {
         pointManager = null
         drawLineUtils = null
@@ -316,6 +332,7 @@ class RoutingActivity : AppCompatActivity() {
         private const val EXTRA_DESTINATION_NAME = "extra_destination_name"
         private const val EXTRA_DESTINATION_ADDRESS = "extra_destination_address"
 
+        /** Xu ly nghiep vu cua ham newIntent. */
         fun newIntent(
             context: Context,
             origin: CoordinateModel,

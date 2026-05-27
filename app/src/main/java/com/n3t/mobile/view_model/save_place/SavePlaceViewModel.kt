@@ -13,10 +13,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/** Mo ta vai tro cua PlaceCategory trong module hien tai. */
 enum class PlaceCategory {
     HOME, OFFICE, FAVORITE
 }
 
+/** Mo ta vai tro cua SavePlaceUiState trong module hien tai. */
 data class SavePlaceUiState(
     val savedPlaces: List<PlaceDetailUiModel> = emptyList(),
     val homePlace: PlaceDetailUiModel? = null,
@@ -24,6 +26,7 @@ data class SavePlaceUiState(
     val isLoading: Boolean = false
 )
 
+/** Mo ta vai tro cua SavePlaceViewModel trong module hien tai. */
 class SavePlaceViewModel(
     private val appStore: AppStore,
     private val locationRepository: LocationRepository
@@ -36,6 +39,7 @@ class SavePlaceViewModel(
         loadData()
     }
 
+    /** Xu ly nghiep vu cua ham loadData. */
     fun loadData() {
         // Load initial local data
         _uiState.value = _uiState.value.copy(
@@ -75,6 +79,7 @@ class SavePlaceViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham savePlace. */
     fun savePlace(place: PlaceDetailUiModel, category: PlaceCategory) {
         when (category) {
             PlaceCategory.HOME -> appStore.setHomePlaceDetail(place)
@@ -97,21 +102,25 @@ class SavePlaceViewModel(
         loadData() // local fast update
     }
 
+    /** Xu ly nghiep vu cua ham deleteFavoritePlace. */
     fun deleteFavoritePlace(placeId: String) {
         appStore.removeFavoritePlace(placeId)
         loadData()
     }
 
+    /** Xu ly nghiep vu cua ham deleteHome. */
     fun deleteHome() {
         appStore.clearHomePlace()
         loadData()
     }
 
+    /** Xu ly nghiep vu cua ham deleteOffice. */
     fun deleteOffice() {
         appStore.clearOfficePlace()
         loadData()
     }
 
+    /** Xu ly nghiep vu cua ham deletePlace. */
     fun deletePlace(place: PlaceDetailUiModel) {
         val home = uiState.value.homePlace
         val office = uiState.value.officePlace

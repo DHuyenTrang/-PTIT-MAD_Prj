@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
+/** Mo ta vai tro cua UpdatePasswordRequest trong module hien tai. */
 public class UpdatePasswordRequest {
     @JsonProperty("old_password")
     private String oldPassword;

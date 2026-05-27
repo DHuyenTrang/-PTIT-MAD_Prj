@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data
 @Builder
+/** Mo ta vai tro cua RefreshTokenResponse trong module hien tai. */
 public class RefreshTokenResponse {
     @JsonProperty("access_token")
     private String accessToken;

@@ -12,6 +12,7 @@ import androidx.core.content.res.ResourcesCompat
 import com.n3t.mobile.R
 import com.n3t.mobile.utils.extensions.dpToPx
 
+/** Mo ta vai tro cua CircleIconButton trong module hien tai. */
 class CircleIconButton(
     context: Context,
     attrs: AttributeSet
@@ -37,6 +38,7 @@ class CircleIconButton(
         }
     }
 
+    /** Xu ly nghiep vu cua ham updateView. */
     private fun updateView() {
         val linearLayout = LinearLayout(context)
         linearLayout.orientation = LinearLayout.VERTICAL
@@ -63,18 +65,21 @@ class CircleIconButton(
         this.addView(linearLayout)
     }
 
+    /** Xu ly nghiep vu cua ham setActive. */
     fun setActive(isActive: Boolean) {
         this.isActive = isActive
         this.removeAllViews()
         updateView()
     }
 
+    /** Xu ly nghiep vu cua ham setIcon. */
     fun setIcon(icon: Int) {
         this.icon = ContextCompat.getDrawable(context, icon)
         this.removeAllViews()
         updateView()
     }
 
+    /** Xu ly nghiep vu cua ham refreshView. */
     fun refreshView() {
         this.removeAllViews()
         updateView()

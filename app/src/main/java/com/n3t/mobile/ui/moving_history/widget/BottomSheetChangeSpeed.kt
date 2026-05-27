@@ -12,6 +12,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.n3t.mobile.databinding.BottomSheetChangeSpeedBinding
 
+/** Mo ta vai tro cua BottomSheetChangeSpeed trong module hien tai. */
 class BottomSheetChangeSpeed(
     private val currentSpeed: Int,
     private val onSelectedSpeed: (Int) -> Unit
@@ -19,6 +20,7 @@ class BottomSheetChangeSpeed(
     private var _binding: BottomSheetChangeSpeedBinding? = null
     private lateinit var changeSpeedLiveData: MutableLiveData<Int>
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -29,12 +31,14 @@ class BottomSheetChangeSpeed(
         return _binding!!.root
     }
 
+    /** Xu ly nghiep vu cua ham onCreateDialog. */
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = super.onCreateDialog(savedInstanceState) as BottomSheetDialog
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         return dialog
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -43,6 +47,7 @@ class BottomSheetChangeSpeed(
         listenAppEvent()
     }
 
+    /** Xu ly nghiep vu cua ham setupUI. */
     private fun setupUI() {
         val itemSelectChangeSpeedAdapter = ItemSelectChangeSpeedAdapter(changeSpeedLiveData)
         _binding?.let { binding ->
@@ -50,6 +55,7 @@ class BottomSheetChangeSpeed(
         }
     }
 
+    /** Xu ly nghiep vu cua ham listenAppEvent. */
     private fun listenAppEvent() {
         _binding?.let { binding ->
             binding.btnClose.setOnClickListener {

@@ -4,8 +4,10 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.n3t.mobile.R
 
+/** Mo ta vai tro cua SettingActivity trong module hien tai. */
 class SettingActivity : AppCompatActivity() {
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_setting)

@@ -3,6 +3,7 @@ import com.traffic.traffic_be.dto.Request.ChangePasswordRequest;
 import com.traffic.traffic_be.dto.Request.UpdateProfileRequest;
 import com.traffic.traffic_be.dto.Response.UserResponse;
 
+/** Mo ta vai tro cua UserService trong module hien tai. */
 public interface UserService {
     UserResponse getMyProfile();
 

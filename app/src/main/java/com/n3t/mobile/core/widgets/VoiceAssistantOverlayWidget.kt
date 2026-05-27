@@ -11,6 +11,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import com.n3t.mobile.R
 import com.n3t.mobile.databinding.VoiceOverlayWidgetBinding
 
+/** Mo ta vai tro cua VoiceAssistantOverlayWidget trong module hien tai. */
 class VoiceAssistantOverlayWidget(
     context: Context,
     attrs: AttributeSet?
@@ -30,6 +31,7 @@ class VoiceAssistantOverlayWidget(
         }
     }
 
+    /** Xu ly nghiep vu cua ham updateUI. */
     private fun updateUI() {
         binding?.let {
             it.ivStopGoGpt.setOnClickListener {
@@ -38,10 +40,12 @@ class VoiceAssistantOverlayWidget(
         }
     }
 
+    /** Xu ly nghiep vu cua ham changeRecongizedText. */
     fun changeRecongizedText(text: String) {
         binding?.tvStateGoGpt?.text = text
     }
 
+    /** Xu ly nghiep vu cua ham onChangebotInteractionState. */
     fun onChangebotInteractionState(state: InteractionState) {
         when (state) {
             InteractionState.NONE -> {
@@ -76,10 +80,12 @@ class VoiceAssistantOverlayWidget(
         }
     }
 
+    /** Xu ly nghiep vu cua ham renderFrame. */
     fun renderFrame(progress: Float) {
         binding?.animationView?.setProgress(progress.coerceIn(0f, 1f))
     }
 
+    /** Xu ly nghiep vu cua ham toBitmap. */
     fun toBitmap(): Bitmap {
         if (width == 0 || height == 0) {
             // Nếu view chưa được layout thì cần đo và layout trước

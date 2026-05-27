@@ -149,6 +149,7 @@ class MapFragment : Fragment() {
 
     // region Lifecycle
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -157,6 +158,7 @@ class MapFragment : Fragment() {
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         mapView = binding.mapView
@@ -174,14 +176,17 @@ class MapFragment : Fragment() {
         ttsManager = TextToSpeechManager(requireContext())
     }
 
+    /** Xu ly nghiep vu cua ham onStart. */
     override fun onStart() {
         super.onStart()
     }
 
+    /** Xu ly nghiep vu cua ham onStop. */
     override fun onStop() {
         super.onStop()
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         locationManager?.stopLocationUpdates()
         speechRecognizerManager?.destroy()
@@ -197,6 +202,7 @@ class MapFragment : Fragment() {
 
     // region Feature 1: Map Display
 
+    /** Xu ly nghiep vu cua ham setupMap. */
     private fun setupMap() {
         // Hide Mapbox UI chrome
         mapView.apply {
@@ -220,6 +226,7 @@ class MapFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham setupMapStyle. */
     private fun setupMapStyle(style: Style) {
         // Apply light preset based on theme
         val isDark = appSettingViewModel.isDarkMode.value ?: false
@@ -230,6 +237,7 @@ class MapFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham reloadMapStyle. */
     private fun reloadMapStyle(styleUrl: String) {
         mapView.mapboxMap.loadStyle(styleUrl) { style ->
             setupMapStyle(style)
@@ -246,6 +254,7 @@ class MapFragment : Fragment() {
 
     // region Feature 2: Location Puck
 
+    /** Xu ly nghiep vu cua ham setupLocationPuck. */
     private fun setupLocationPuck() {
         mapView.location.apply {
             updateSettings {
@@ -273,6 +282,7 @@ class MapFragment : Fragment() {
     // region Feature 3: Camera Follow + Location Tracking
 
     @SuppressLint("MissingPermission")
+    /** Xu ly nghiep vu cua ham startLocationTracking. */
     private fun startLocationTracking() {
         if (permissionHelper?.isLocationPermissionGranted() != true) return
 
@@ -293,6 +303,7 @@ class MapFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham jumpToLocation. */
     private fun jumpToLocation(location: Location) {
         val center = Point.fromLngLat(location.longitude, location.latitude)
         mapView.mapboxMap.setCamera(
@@ -305,6 +316,7 @@ class MapFragment : Fragment() {
         )
     }
 
+    /** Xu ly nghiep vu cua ham flyToLocation. */
     private fun flyToLocation(location: Location, duration: Long = FLY_DURATION) {
         val center = Point.fromLngLat(location.longitude, location.latitude)
         mapView.camera.flyTo(
@@ -320,6 +332,7 @@ class MapFragment : Fragment() {
         )
     }
 
+    /** Xu ly nghiep vu cua ham setGofaCamera. */
     private fun setGofaCamera(trueLocation: Location, bearing: Double) {
         if (!isFollowCamera) return
 
@@ -362,6 +375,7 @@ class MapFragment : Fragment() {
         mapView.camera.easeTo(cameraOptions, animationOptions)
     }
 
+    /** Xu ly nghiep vu cua ham focusToMyLocation. */
     private fun focusToMyLocation() {
         isPitch = false
         isFollowCamera = true
@@ -382,6 +396,7 @@ class MapFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onCameraTrackingDismissed. */
     private fun onCameraTrackingDismissed() {
         isFollowCamera = false
         mapViewModel.setFollowingCamera(false)
@@ -391,17 +406,21 @@ class MapFragment : Fragment() {
 
     // region Feature 4: Gesture Listeners
 
+    /** Xu ly nghiep vu cua ham setupGestureListeners. */
     private fun setupGestureListeners() {
         // Move listener — detect user drag
         mapView.gestures.addOnMoveListener(object : OnMoveListener {
+            /** Xu ly nghiep vu cua ham onMoveBegin. */
             override fun onMoveBegin(detector: MoveGestureDetector) {}
 
+            /** Xu ly nghiep vu cua ham onMove. */
             override fun onMove(detector: MoveGestureDetector): Boolean {
                 onCameraTrackingDismissed()
                 binding.btnMyLocation.visibility = View.VISIBLE
                 return false
             }
 
+            /** Xu ly nghiep vu cua ham onMoveEnd. */
             override fun onMoveEnd(detector: MoveGestureDetector) {
                 // Refresh station markers when map pans
                 if (mapViewModel.stationProvider != StationProvider.NONE) {
@@ -426,17 +445,23 @@ class MapFragment : Fragment() {
 
         // Shove listener — detect pitch changes
         mapView.gestures.addOnShoveListener(object : OnShoveListener {
+            /** Xu ly nghiep vu cua ham onShoveBegin. */
             override fun onShoveBegin(detector: ShoveGestureDetector) {}
+            /** Xu ly nghiep vu cua ham onShove. */
             override fun onShove(detector: ShoveGestureDetector) {
                 isPitch = true
             }
+            /** Xu ly nghiep vu cua ham onShoveEnd. */
             override fun onShoveEnd(detector: ShoveGestureDetector) {}
         })
 
         // Scale listener — detect zoom changes
         mapView.gestures.addOnScaleListener(object : OnScaleListener {
+            /** Xu ly nghiep vu cua ham onScaleBegin. */
             override fun onScaleBegin(detector: StandardScaleGestureDetector) {}
+            /** Xu ly nghiep vu cua ham onScale. */
             override fun onScale(detector: StandardScaleGestureDetector) {}
+            /** Xu ly nghiep vu cua ham onScaleEnd. */
             override fun onScaleEnd(detector: StandardScaleGestureDetector) {}
         })
     }
@@ -484,6 +509,7 @@ class MapFragment : Fragment() {
         bottomSheet.show(childFragmentManager, "StationInfoBottomSheet")
     }
 
+    /** Xu ly nghiep vu cua ham dropPinAtPoint. */
     private fun dropPinAtPoint(point: Point) {
         // Clear previous pins
         pointAnnotationManager?.deleteAll()
@@ -513,17 +539,21 @@ class MapFragment : Fragment() {
 
     // region Feature 6: Bottom Sheet Dashboard
 
+    /** Xu ly nghiep vu cua ham setupBottomSheet. */
     private fun setupBottomSheet() {
         val bottomSheet = binding.bottomSheetDashboard.root
         val bottomSheetBehavior = BottomSheetBehavior.from<LinearLayout>(bottomSheet)
         bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
 
         bottomSheetBehavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
+            /** Xu ly nghiep vu cua ham onStateChanged. */
             override fun onStateChanged(bottomSheet: View, newState: Int) {}
+            /** Xu ly nghiep vu cua ham onSlide. */
             override fun onSlide(bottomSheet: View, slideOffset: Float) {}
         })
     }
 
+    /** Xu ly nghiep vu cua ham setupUI. */
     private fun setupUI() {
         // Setup PlaceTypeSession widget
         binding.bottomSheetDashboard.widgetSessionPlaceType.setupData()
@@ -540,6 +570,7 @@ class MapFragment : Fragment() {
 
     // region Feature 7: Search & Routing + App Events
 
+    /** Xu ly nghiep vu cua ham listenAppEvents. */
     private fun listenAppEvents() {
         // My Location button
         binding.btnMyLocation.setOnClickListener {
@@ -621,6 +652,7 @@ class MapFragment : Fragment() {
 
     // region Feature: Voice Assistant
 
+    /** Xu ly nghiep vu cua ham onBotClicked. */
     private fun onBotClicked() {
         val ctx = context ?: return
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO)
@@ -632,6 +664,7 @@ class MapFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham startVoiceAssistant. */
     private fun startVoiceAssistant() {
         voiceAssistantViewModel.startListening()
 
@@ -639,33 +672,40 @@ class MapFragment : Fragment() {
         speechRecognizerManager = SpeechRecognizerManager(
             context = requireContext(),
             listener = object : SpeechRecognizerManager.Listener {
+                /** Xu ly nghiep vu cua ham onReadyForSpeech. */
                 override fun onReadyForSpeech() {}
 
+                /** Xu ly nghiep vu cua ham onPartialResult. */
                 override fun onPartialResult(partialText: String) {
                     voiceAssistantViewModel.onPartialResult(partialText)
                 }
 
+                /** Xu ly nghiep vu cua ham onResult. */
                 override fun onResult(text: String) {
                     voiceAssistantViewModel.onSpeechResult(text)
                 }
 
+                /** Xu ly nghiep vu cua ham onError. */
                 override fun onError(errorCode: Int, errorMessage: String) {
                     voiceAssistantViewModel.onSpeechError(errorMessage)
                     Toast.makeText(requireContext(), errorMessage, Toast.LENGTH_SHORT).show()
                 }
 
+                /** Xu ly nghiep vu cua ham onEndOfSpeech. */
                 override fun onEndOfSpeech() {}
             }
         )
         speechRecognizerManager?.startListening()
     }
 
+    /** Xu ly nghiep vu cua ham dismissVoiceAssistant. */
     private fun dismissVoiceAssistant() {
         speechRecognizerManager?.destroy()
         ttsManager?.stop()
         voiceAssistantViewModel.dismiss()
     }
 
+    /** Xu ly nghiep vu cua ham executeVoiceIntent. */
     private fun executeVoiceIntent(intent: VoiceAssistantIntent) {
         when (intent) {
             is VoiceAssistantIntent.NavigateHome -> {
@@ -756,6 +796,7 @@ class MapFragment : Fragment() {
 
     // endregion
 
+    /** Xu ly nghiep vu cua ham navigateToRouting. */
     private fun navigateToRouting(destination: PlaceDetailUiModel) {
         val currentLocation = mapViewModel.currentLocation.value
         if (currentLocation == null) {
@@ -778,6 +819,7 @@ class MapFragment : Fragment() {
 
     // region Feature 8: Station Display
 
+    /** Xu ly nghiep vu cua ham addStationImages. */
     private fun addStationImages(style: Style) {
         // Add fuel station icon
         ResourcesCompat.getDrawable(resources, R.drawable.ic_gas_station, null)?.let { drawable ->
@@ -865,6 +907,7 @@ class MapFragment : Fragment() {
         style.addLayer(layer)
     }
 
+    /** Xu ly nghiep vu cua ham removeStationLayer. */
     private fun removeStationLayer() {
         val style = mapView.mapboxMap.style ?: return
         if (style.styleLayerExists(STATION_LAYER_ID)) {
@@ -879,6 +922,7 @@ class MapFragment : Fragment() {
 
     // region Feature 12: Observe ViewModel (Map Style + Stations)
 
+    /** Xu ly nghiep vu cua ham observeViewModel. */
     private fun observeViewModel() {
         // Observe LiveData from AppSettingViewModel outside coroutines
         appSettingViewModel.mapStyleURLStr.observe(viewLifecycleOwner) { styleUrl ->

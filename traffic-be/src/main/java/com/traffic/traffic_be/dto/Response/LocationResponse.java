@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Data
 @Builder
+/** Mo ta vai tro cua LocationResponse trong module hien tai. */
 public class LocationResponse {
     private Long id;
     private String name;

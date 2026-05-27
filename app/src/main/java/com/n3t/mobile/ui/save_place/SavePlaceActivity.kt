@@ -5,9 +5,11 @@ import androidx.appcompat.app.AppCompatActivity
 import com.n3t.mobile.R
 import com.n3t.mobile.databinding.ActivitySavePlaceBinding
 
+/** Mo ta vai tro cua SavePlaceActivity trong module hien tai. */
 class SavePlaceActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySavePlaceBinding
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySavePlaceBinding.inflate(layoutInflater)
@@ -20,6 +22,7 @@ class SavePlaceActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham openSearchToSave. */
     fun openSearchToSave() {
         supportFragmentManager.beginTransaction()
             .setCustomAnimations(

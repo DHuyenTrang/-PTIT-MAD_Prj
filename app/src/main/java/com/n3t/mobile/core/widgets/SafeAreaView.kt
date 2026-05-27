@@ -7,6 +7,7 @@ import android.os.Build
 import android.util.AttributeSet
 import androidx.constraintlayout.widget.ConstraintLayout
 
+/** Mo ta vai tro cua SafeAreaView trong module hien tai. */
 class SafeAreaView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -16,17 +17,20 @@ class SafeAreaView @JvmOverloads constructor(
         applyInsets()
     }
 
+    /** Xu ly nghiep vu cua ham applyInsets. */
     private fun applyInsets() {
         val safeAre = getSafeArea(context as Activity)
 
         setPadding(safeAre.left, safeAre.top, safeAre.right, safeAre.bottom)
     }
 
+    /** Xu ly nghiep vu cua ham onMeasure. */
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         applyInsets()
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
 
+    /** Xu ly nghiep vu cua ham getSafeArea. */
     private fun getSafeArea(activity: Activity): Rect {
         val safeInsetRect = Rect()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {

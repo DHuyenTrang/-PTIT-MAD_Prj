@@ -8,11 +8,13 @@ import com.google.gson.JsonParseException
 import com.google.gson.annotations.SerializedName
 
 import java.lang.reflect.Type
+/** Mo ta vai tro cua LlmModel trong module hien tai. */
 data class LlmModel(
     @SerializedName("Text") val text: String? = null,
     @SerializedName("is_final") val isFinal: Boolean? = null
 )
 
+/** Xu ly nghiep vu cua ham LlmModel. */
 fun LlmModel.convertToBotModel(): BotModel {
     if (!text.isNullOrEmpty()) {
         if (text != "") {
@@ -24,33 +26,38 @@ fun LlmModel.convertToBotModel(): BotModel {
             } catch (e: Exception) {
 
                 e.printStackTrace()
-                BotModel("ERROR", "K?t thúc l?ng nghe ", null, null)
+                BotModel("ERROR", "K?t thï¿½c l?ng nghe ", null, null)
             }
         }
 
         return BotModel("ERROR", "", null, null)
     }
 
-    return BotModel("ERROR", "Không có k?t qu?", null, null)
+    return BotModel("ERROR", "Khï¿½ng cï¿½ k?t qu?", null, null)
 }
 
+/** Mo ta vai tro cua LlmUserModel trong module hien tai. */
 data class LlmUserModel(
     @SerializedName("User") val user: String,
-    @SerializedName("Assistant") val assistant: String? // Có th? null
+    @SerializedName("Assistant") val assistant: String? // Cï¿½ th? null
 )
 
+/** Mo ta vai tro cua LlmSystemModel trong module hien tai. */
 data class LlmSystemModel(
     @SerializedName("System") val system: String
 )
 
+/** Mo ta vai tro cua LlmUserRequestModel trong module hien tai. */
 data class LlmUserRequestModel(
     @SerializedName("User") val user: String
 )
 
+/** Mo ta vai tro cua LlmAssistantModel trong module hien tai. */
 data class LlmAssistantModel(
     @SerializedName("Assistant") val assistant: String
 )
 
+/** Mo ta vai tro cua LlmMessageModel trong module hien tai. */
 data class LlmMessageModel(
 //    @SerializedName("Request") val request: List<LlmRequestModel>
     @SerializedName("Request") val request: List<Map<String, String>>

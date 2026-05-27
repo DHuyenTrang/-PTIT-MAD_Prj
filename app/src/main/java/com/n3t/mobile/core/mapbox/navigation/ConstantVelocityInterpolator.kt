@@ -36,13 +36,16 @@ class ConstantVelocityInterpolator(
         }
     }
 
+    /** Xu ly nghiep vu cua ham getInterpolation. */
     override fun getInterpolation(input: Float): Float =
         innerInterpolator.getInterpolation(input)
 
+    /** Xu ly nghiep vu cua ham distance. */
     private fun distance(p1: Point, p2: Point): Double {
         return hypot(p2.latitude() - p1.latitude(), p2.longitude() - p1.longitude())
     }
 
+    /** Xu ly nghiep vu cua ham timingPath. */
     private fun timingPath(distances: List<Double>, total: Double): Path {
         val path = Path()
         val step = 1.0 / distances.size

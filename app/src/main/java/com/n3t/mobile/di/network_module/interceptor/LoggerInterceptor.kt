@@ -4,11 +4,13 @@ import android.util.Log
 import okhttp3.Interceptor
 import okhttp3.Response
 
+/** Mo ta vai tro cua LoggerInterceptor trong module hien tai. */
 class LoggerInterceptor : Interceptor {
     companion object {
         private const val TAG = "N3T_HTTP"
     }
 
+    /** Xu ly nghiep vu cua ham intercept. */
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val startTime = System.nanoTime()

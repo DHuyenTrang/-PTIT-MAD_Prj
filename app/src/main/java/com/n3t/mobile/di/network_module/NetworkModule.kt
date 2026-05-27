@@ -28,6 +28,7 @@ val networkModule = module {
     single { providesStationApiService(get(), get(qualifier = STATION_SERVICE_CLIENT)) }
 }
 
+/** Xu ly nghiep vu cua ham provideGson. */
 fun provideGson(): Gson {
     return GsonBuilder().create()
 }

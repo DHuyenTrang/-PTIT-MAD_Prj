@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+/** Mo ta vai tro cua RequestTrackingMovementModel trong module hien tai. */
 public class RequestTrackingMovementModel {
     private Double lat;
     private Double lon;

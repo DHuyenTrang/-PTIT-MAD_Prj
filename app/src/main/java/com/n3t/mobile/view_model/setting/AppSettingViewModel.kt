@@ -18,6 +18,7 @@ import com.n3t.mobile.data.model.map.getDescription
 import com.n3t.mobile.data.model.sound.SoundSetting
 import com.n3t.mobile.utils.SingleLiveEvent
 
+/** Mo ta vai tro cua AppSettingViewModel trong module hien tai. */
 class AppSettingViewModel(
     private val gson: Gson,
     private val appStore: AppStore,
@@ -31,6 +32,7 @@ class AppSettingViewModel(
     var themeMode = MutableLiveData<ThemeMode>()
         private set
     var logHost: String? = null
+    /** Xu ly nghiep vu cua ham setThemeMode. */
     fun setThemeMode(themeMode: ThemeMode) {
         val oldIsDark = appStore.getDarkTheme()
         this.themeMode.value = themeMode
@@ -56,10 +58,12 @@ class AppSettingViewModel(
         applyTheme(themeMode)
     }
 
+    /** Xu ly nghiep vu cua ham isDarkThemeEnabled. */
     fun isDarkThemeEnabled(context: Context): Boolean {
         return context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
     }
 
+    /** Xu ly nghiep vu cua ham applyTheme. */
     private fun applyTheme(themeMode: ThemeMode) {
         AppCompatDelegate.setDefaultNightMode(themeMode.getTheme())
     }
@@ -67,6 +71,7 @@ class AppSettingViewModel(
     var mapStyleURLStr: MutableLiveData<String> = MutableLiveData<String>()
         private set
 
+    /** Xu ly nghiep vu cua ham setMapStyleURL. */
     fun setMapStyleURL(mapStyleURL: MapStyleURL) {
         appStore.setMapStyleURL(mapStyleURL.getDescription())
         this.mapStyleURLStr.value = mapStyleURL.getStyleUrl()
@@ -75,6 +80,7 @@ class AppSettingViewModel(
 
     private var _soundSetting = MutableLiveData<SoundSetting>()
     val soundSetting: LiveData<SoundSetting> = _soundSetting
+    /** Xu ly nghiep vu cua ham setSoundSetting. */
     fun setSoundSetting(soundSetting: SoundSetting) {
         _soundSetting.value = soundSetting
 
@@ -82,6 +88,7 @@ class AppSettingViewModel(
         appStore.setSoundSetting(soundSettingJson)
     }
 
+    /** Xu ly nghiep vu cua ham toggleVolumeEnable. */
     fun toggleVolumeEnable() {
         val soundSetting = _soundSetting.value ?: return
         setSoundSetting(soundSetting.copy(mute = !soundSetting.mute))
@@ -89,6 +96,7 @@ class AppSettingViewModel(
 
     var mapType = SingleLiveEvent<MapType>()
         private set
+    /** Xu ly nghiep vu cua ham updateMapType. */
     fun updateMapType(mapType: MapType) {
         this.mapType.postValue(mapType)
         appStore.setMapType(mapType.getDescription())
@@ -96,6 +104,7 @@ class AppSettingViewModel(
 
     var trackingHistory = MutableLiveData<Boolean>(true)
         private set
+    /** Xu ly nghiep vu cua ham setTrackingHistory. */
     fun setTrackingHistory(move: Boolean) {
         trackingHistory.postValue(move)
         appStore.setTrackingHistoryState(move)

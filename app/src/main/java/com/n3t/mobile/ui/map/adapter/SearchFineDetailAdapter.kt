@@ -10,9 +10,11 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.n3t.mobile.R
 import com.n3t.mobile.data.model.car.TrafficInfoModel
 
+/** Mo ta vai tro cua SearchFineDetailAdapter trong module hien tai. */
 class SearchFineDetailAdapter(private val trafficInfoModels: List<TrafficInfoModel>) :
     RecyclerView.Adapter<SearchFineDetailAdapter.SearchFineDetailViewHolder>() {
 
+    /** Mo ta vai tro cua SearchFineDetailViewHolder trong module hien tai. */
     class SearchFineDetailViewHolder(itemView: View) : ViewHolder(itemView) {
         val tvLicensePlateColor: TextView = itemView.findViewById(R.id.tvLicenseColor)
         val tvAddressPenalty: TextView = itemView.findViewById(R.id.tvAddressPenalty)
@@ -27,16 +29,19 @@ class SearchFineDetailAdapter(private val trafficInfoModels: List<TrafficInfoMod
         val processPenalty: TextView = itemView.findViewById(R.id.tvProcessPenalty)
     }
 
+    /** Xu ly nghiep vu cua ham onCreateViewHolder. */
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SearchFineDetailViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_search_fine_detail, parent, false)
         return SearchFineDetailViewHolder(view)
     }
 
+    /** Xu ly nghiep vu cua ham getItemCount. */
     override fun getItemCount(): Int {
         return trafficInfoModels.size
     }
 
+    /** Xu ly nghiep vu cua ham onBindViewHolder. */
     override fun onBindViewHolder(holder: SearchFineDetailViewHolder, position: Int) {
         val data = trafficInfoModels[position]
         

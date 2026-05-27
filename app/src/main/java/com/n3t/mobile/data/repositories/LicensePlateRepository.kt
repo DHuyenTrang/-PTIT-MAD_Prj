@@ -15,18 +15,25 @@ import com.google.gson.JsonElement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Mo ta vai tro cua LicensePlateRepository trong module hien tai. */
 interface LicensePlateRepository {
+    /** Xu ly nghiep vu cua ham licensePlateQuery. */
     suspend fun licensePlateQuery(request: LookupLicensePlateRequest): Either<Failure, List<TrafficInfoModel>>
+    /** Xu ly nghiep vu cua ham getLicensePlates. */
     suspend fun getLicensePlates(): Either<Failure, List<String>>
+    /** Xu ly nghiep vu cua ham addLicensePlate. */
     suspend fun addLicensePlate(request: AddLicensePlateRequest): Either<Failure, JsonElement?>
+    /** Xu ly nghiep vu cua ham deleteLicensePlate. */
     suspend fun deleteLicensePlate(request: RequestDeleteLicensePlate): Either<Failure, JsonElement?>
 }
 
+/** Mo ta vai tro cua LicensePlateRepositoryImpl trong module hien tai. */
 class LicensePlateRepositoryImpl(
     private val remoteDataSource: N3TApiService,
     private val networkService: NetworkService,
 ) : LicensePlateRepository {
 
+    /** Xu ly nghiep vu cua ham licensePlateQuery. */
     override suspend fun licensePlateQuery(request: LookupLicensePlateRequest): Either<Failure, List<TrafficInfoModel>> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -44,6 +51,7 @@ class LicensePlateRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham getLicensePlates. */
     override suspend fun getLicensePlates(): Either<Failure, List<String>> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -64,6 +72,7 @@ class LicensePlateRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham addLicensePlate. */
     override suspend fun addLicensePlate(request: AddLicensePlateRequest): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }
@@ -81,6 +90,7 @@ class LicensePlateRepositoryImpl(
             }
         }
 
+    /** Xu ly nghiep vu cua ham deleteLicensePlate. */
     override suspend fun deleteLicensePlate(request: RequestDeleteLicensePlate): Either<Failure, JsonElement?> =
         withContext(Dispatchers.IO) {
             HandleApiResponse.whenInternetError(networkService)?.let { return@withContext it }

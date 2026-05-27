@@ -1,5 +1,6 @@
 package com.n3t.mobile.data.model.traffic
 
+/** Mo ta vai tro cua CameraInstruction trong module hien tai. */
 enum class CameraInstruction {
 	SPEED_CAMERA,
 	MOBILE_SPEED_CAMERA,

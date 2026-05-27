@@ -168,6 +168,7 @@ class MapViewModel(
         centerMobileGeohash = null
     }
 
+    /** Xu ly nghiep vu cua ham trackingMovement. */
     private fun trackingMovement(location: Location, currentSpeed: Int) {
         if (lastLocationRequestTracking != null) {
             val distance = location.distanceTo(lastLocationRequestTracking!!)

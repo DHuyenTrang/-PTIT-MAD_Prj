@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+/** Mo ta vai tro cua SearchToSavedLocationFragment trong module hien tai. */
 class SearchToSavedLocationFragment : Fragment() {
 
     private var _binding: FragmentSearchToSavedLocationBinding? = null
@@ -42,6 +43,7 @@ class SearchToSavedLocationFragment : Fragment() {
     private lateinit var searchResultAdapter: SearchResultAdapter
     private var currentLocation: CoordinateModel? = null
 
+    /** Xu ly nghiep vu cua ham onCreateView. */
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -50,6 +52,7 @@ class SearchToSavedLocationFragment : Fragment() {
         return binding.root
     }
 
+    /** Xu ly nghiep vu cua ham onViewCreated. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         loadCurrentLocation()
@@ -57,6 +60,7 @@ class SearchToSavedLocationFragment : Fragment() {
         observeViewModels()
     }
 
+    /** Xu ly nghiep vu cua ham setupViews. */
     private fun setupViews() {
         binding.searchBar.setStartIconOnClickListener {
             parentFragmentManager.popBackStack()
@@ -76,6 +80,7 @@ class SearchToSavedLocationFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham observeViewModels. */
     private fun observeViewModels() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -102,6 +107,7 @@ class SearchToSavedLocationFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onSuggestionClicked. */
     private fun onSuggestionClicked(suggestion: PlaceSuggestionUiModel) {
         // First, fetch detail
         binding.pgLoading.isVisible = true
@@ -126,6 +132,7 @@ class SearchToSavedLocationFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham showCategorySelection. */
     private fun showCategorySelection(detail: PlaceDetailUiModel) {
         val categories = arrayOf(
             getString(R.string.house),
@@ -146,6 +153,7 @@ class SearchToSavedLocationFragment : Fragment() {
             .show()
     }
 
+    /** Xu ly nghiep vu cua ham showConfirmationDialog. */
     private fun showConfirmationDialog(detail: PlaceDetailUiModel, category: PlaceCategory) {
         val categoryName = when (category) {
             PlaceCategory.HOME -> getString(R.string.house)
@@ -175,6 +183,7 @@ class SearchToSavedLocationFragment : Fragment() {
         dialog.show()
     }
 
+    /** Xu ly nghiep vu cua ham loadCurrentLocation. */
     private fun loadCurrentLocation() {
         val permissionHelper = LocationPermissionHelper(requireContext())
         if (permissionHelper.isLocationPermissionGranted()) {
@@ -184,6 +193,7 @@ class SearchToSavedLocationFragment : Fragment() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham onDestroyView. */
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

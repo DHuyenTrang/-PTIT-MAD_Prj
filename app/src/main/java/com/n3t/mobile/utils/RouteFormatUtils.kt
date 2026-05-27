@@ -3,8 +3,10 @@ package com.n3t.mobile.utils
 import com.mapbox.geojson.Point
 import kotlin.math.abs
 
+/** Mo ta vai tro cua RouteFormatUtils trong module hien tai. */
 object RouteFormatUtils {
 
+    /** Xu ly nghiep vu cua ham formatDistance. */
     fun formatDistance(distanceMeters: Int): String {
         return if (distanceMeters >= 1000) {
             val kilometers = distanceMeters / 1000.0
@@ -18,6 +20,7 @@ object RouteFormatUtils {
         }
     }
 
+    /** Xu ly nghiep vu cua ham formatDuration. */
     fun formatDuration(durationSeconds: Int): String {
         val hours = durationSeconds / 3600
         val minutes = (durationSeconds % 3600) / 60
@@ -29,11 +32,13 @@ object RouteFormatUtils {
         }
     }
 
+    /** Xu ly nghiep vu cua ham parseGoogleDurationSeconds. */
     fun parseGoogleDurationSeconds(duration: String?): Int {
         if (duration.isNullOrBlank()) return 0
         return duration.removeSuffix("s").toDoubleOrNull()?.toInt() ?: 0
     }
 
+    /** Xu ly nghiep vu cua ham decodePolyline. */
     fun decodePolyline(encoded: String): List<Point> {
         val coordinates = mutableListOf<Point>()
         var index = 0

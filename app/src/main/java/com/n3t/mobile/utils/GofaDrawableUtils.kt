@@ -5,7 +5,9 @@ import androidx.appcompat.content.res.AppCompatResources
 import com.n3t.mobile.R
 import com.n3t.mobile.data.model.map.ModifierMap
 
+/** Mo ta vai tro cua GofaDrawableUtils trong module hien tai. */
 object GofaDrawableUtils {
+    /** Xu ly nghiep vu cua ham getIconLimitSpeed. */
     fun getIconLimitSpeed(maxSpeed: Int) : Int {
         if (maxSpeed == 30) return R.drawable.speed_limit_30
         if (maxSpeed == 40) return R.drawable.speed_limit_40
@@ -19,6 +21,7 @@ object GofaDrawableUtils {
         return R.drawable.speed_limit_undefined
     }
 
+    /** Xu ly nghiep vu cua ham navigationImageDirection. */
     fun navigationImageDirection(modifierMap: ModifierMap) : Int {
         return when (modifierMap) {
             ModifierMap.STRAIGHT -> R.drawable.road_straight
@@ -32,6 +35,7 @@ object GofaDrawableUtils {
         }
     }
 
+    /** Xu ly nghiep vu cua ham getLaneImage. */
     fun getLaneImage(laneStr: String): Int {
         return when (laneStr) {
             "left" -> R.drawable.road_turn_left

@@ -2,6 +2,7 @@ package com.n3t.mobile.utils.extensions
 
 import android.view.View
 
+/** Xu ly nghiep vu cua ham View. */
 fun View.visibleWithFadeAnimation(isVisible: Boolean, duration: Long = 300) {
     if (isVisible) {
         if (this.visibility != View.VISIBLE) {
@@ -18,6 +19,7 @@ fun View.visibleWithFadeAnimation(isVisible: Boolean, duration: Long = 300) {
                 .alpha(0f)
                 .setDuration(duration)
                 .setListener(object : android.animation.AnimatorListenerAdapter() {
+                    /** Xu ly nghiep vu cua ham onAnimationEnd. */
                     override fun onAnimationEnd(animation: android.animation.Animator) {
                         this@visibleWithFadeAnimation.visibility = View.GONE
                     }
@@ -26,6 +28,7 @@ fun View.visibleWithFadeAnimation(isVisible: Boolean, duration: Long = 300) {
     }
 }
 
+/** Xu ly nghiep vu cua ham View. */
 fun View.visibleWithScaleAnimation(isVisible: Boolean, duration: Long = 300) {
     if (isVisible) {
         if (this.visibility != View.VISIBLE) {
@@ -45,6 +48,7 @@ fun View.visibleWithScaleAnimation(isVisible: Boolean, duration: Long = 300) {
                 .scaleY(0f)
                 .setDuration(duration)
                 .setListener(object : android.animation.AnimatorListenerAdapter() {
+                    /** Xu ly nghiep vu cua ham onAnimationEnd. */
                     override fun onAnimationEnd(animation: android.animation.Animator) {
                         this@visibleWithScaleAnimation.visibility = View.GONE
                     }

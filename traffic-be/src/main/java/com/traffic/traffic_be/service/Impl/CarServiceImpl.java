@@ -15,11 +15,13 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+/** Mo ta vai tro cua CarServiceImpl trong module hien tai. */
 public class CarServiceImpl implements CarService {
 
     private final UserRepository userRepository;
     private final UserLicensePlateRepository licensePlateRepository;
 
+    /** Xu ly nghiep vu cua ham getCurrentUser. */
     private User getCurrentUser() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         return userRepository.findByEmail(email)
@@ -27,6 +29,7 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham addLicensePlate. */
     public void addLicensePlate(String licensePlate) {
         User user = getCurrentUser();
         if (licensePlateRepository.existsByLicensePlateAndUser(licensePlate, user)) {
@@ -39,6 +42,7 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
+    /** Xu ly nghiep vu cua ham getLicensePlates. */
     public List<String> getLicensePlates() {
         User user = getCurrentUser();
         return licensePlateRepository.findByUser(user).stream()
@@ -48,6 +52,7 @@ public class CarServiceImpl implements CarService {
 
     @Override
     @Transactional
+    /** Xu ly nghiep vu cua ham deleteLicensePlates. */
     public void deleteLicensePlates(List<String> licensePlates) {
         User user = getCurrentUser();
         licensePlateRepository.deleteByLicensePlateInAndUser(licensePlates, user);

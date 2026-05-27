@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.koin.java.KoinJavaComponent.inject
 
+/** Mo ta vai tro cua SearchFineWidget trong module hien tai. */
 class SearchFineWidget(
     context: Context,
     attrs: AttributeSet? = null
@@ -53,11 +54,13 @@ class SearchFineWidget(
         bindingDialog.tvError.visibility = View.GONE
     }
 
+    /** Xu ly nghiep vu cua ham setUpData. */
     fun setUpData() {
         listenLiveData()
         listenAppEvent()
     }
 
+    /** Xu ly nghiep vu cua ham listenLiveData. */
     private fun listenLiveData() {
         owner?.lifecycleScope?.launch {
             licensePlateViewModel.licensePlates.collectLatest { plates ->
@@ -113,6 +116,7 @@ class SearchFineWidget(
         }
     }
 
+    /** Xu ly nghiep vu cua ham listenAppEvent. */
     private fun listenAppEvent() {
         val widgetSessionSearchFine = binding.widgetSessionSearchFine
         val widgetSessionAddSearchFine = binding.widgetSessionAddSearchFine
@@ -147,7 +151,9 @@ class SearchFineWidget(
         }
 
         val customTextEightChar = object : TextWatcher {
+            /** Xu ly nghiep vu cua ham beforeTextChanged. */
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            /** Xu ly nghiep vu cua ham onTextChanged. */
             override fun onTextChanged(text: CharSequence?, start: Int, before: Int, count: Int) {
                 val textStr = bindingDialog.edtAddLicensePlate.text.toString()
                 val regex = ".*[a-z].*".toRegex()
@@ -176,6 +182,7 @@ class SearchFineWidget(
                     bindingDialog.edtAddLicensePlate.setSelection(bindingDialog.edtAddLicensePlate.length())
                 }
             }
+            /** Xu ly nghiep vu cua ham afterTextChanged. */
             override fun afterTextChanged(s: Editable?) {}
         }
 
@@ -243,6 +250,7 @@ class SearchFineWidget(
         }
     }
 
+    /** Xu ly nghiep vu cua ham onClickGetFail. */
     override fun onClickGetFail(position: Int) {
         val dialog = BottomSheetDialog(context)
         val detailBinding = BottomSheetSearchFineDetailBinding.inflate(LayoutInflater.from(context), this, false)
@@ -301,6 +309,7 @@ class SearchFineWidget(
         dialog.show()
     }
 
+    /** Xu ly nghiep vu cua ham clickDelete. */
     override fun clickDelete(position: Int) {
         val dialog = Dialog(context)
         dialog.setContentView(R.layout.dialog_delete_license_plate)
@@ -319,6 +328,7 @@ class SearchFineWidget(
         dialog.show()
     }
 
+    /** Xu ly nghiep vu cua ham updateViewVisibility. */
     private fun updateViewVisibility(data: List<String>?) {
         bindingDialog.tvError.visibility = View.GONE
 

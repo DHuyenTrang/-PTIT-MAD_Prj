@@ -14,11 +14,13 @@ import com.n3t.mobile.data.model.api_util.Either
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
+/** Mo ta vai tro cua ChangePasswordActivity trong module hien tai. */
 class ChangePasswordActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityChangePasswordBinding
     private val authenRepository: AuthenRepository by inject()
 
+    /** Xu ly nghiep vu cua ham onCreate. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityChangePasswordBinding.inflate(layoutInflater)
@@ -27,6 +29,7 @@ class ChangePasswordActivity : AppCompatActivity() {
         setupListeners()
     }
 
+    /** Xu ly nghiep vu cua ham setupListeners. */
     private fun setupListeners() {
         binding.btnBack.setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
@@ -69,6 +72,7 @@ class ChangePasswordActivity : AppCompatActivity() {
         }
     }
 
+    /** Xu ly nghiep vu cua ham updatePassword. */
     private fun updatePassword(currentPassword: String, newPassword: String) {
         binding.btnSavePassword.isEnabled = false
         binding.progressBar.visibility = View.VISIBLE

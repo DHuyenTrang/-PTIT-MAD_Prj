@@ -14,15 +14,21 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/** Mo ta vai tro cua VerifyOtpUIState trong module hien tai. */
 sealed class VerifyOtpUIState {
+    /** Mo ta vai tro cua Idle trong module hien tai. */
     object Idle : VerifyOtpUIState()
+    /** Mo ta vai tro cua Loading trong module hien tai. */
     object Loading : VerifyOtpUIState()
+    /** Mo ta vai tro cua Error trong module hien tai. */
     data class Error(val message: String) : VerifyOtpUIState()
+    /** Mo ta vai tro cua Success trong module hien tai. */
     object Success : VerifyOtpUIState()
     /** OTP resent successfully */
     object OtpResent : VerifyOtpUIState()
 }
 
+/** Mo ta vai tro cua VerifyOtpViewModel trong module hien tai. */
 class VerifyOtpViewModel(
     private val authenRepository: AuthenRepository,
     private val appStore: AppStore,
@@ -107,6 +113,7 @@ class VerifyOtpViewModel(
         }
     }
 
+    /** Xu ly nghiep vu cua ham resetState. */
     fun resetState() {
         _uiState.value = VerifyOtpUIState.Idle
     }

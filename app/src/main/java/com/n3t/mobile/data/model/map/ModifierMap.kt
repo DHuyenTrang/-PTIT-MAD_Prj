@@ -2,10 +2,12 @@ package com.n3t.mobile.data.model.map
 
 import com.n3t.mobile.R
 
+/** Mo ta vai tro cua ModifierMap trong module hien tai. */
 enum class ModifierMap {
 	U_TURN, SHARP_RIGHT, SHARP_LEFT, TURN_LEFT, TURN_RIGHT, SLIGHT_RIGHT, SLIGHT_LEFT, STRAIGHT;
 
 	companion object {
+		/** Xu ly nghiep vu cua ham getValueOf. */
 		fun getValueOf(rawValue: String): ModifierMap {
 			return when (rawValue) {
 				"uturn" -> U_TURN
