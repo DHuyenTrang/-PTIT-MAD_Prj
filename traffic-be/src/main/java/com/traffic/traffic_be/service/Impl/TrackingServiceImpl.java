@@ -16,19 +16,24 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-/** Mo ta vai tro cua TrackingServiceImpl trong module hien tai. */
+/** Cai dat nghiep vu luu toa do realtime va lay lich su di chuyen theo khoang thoi gian. */
 public class TrackingServiceImpl implements TrackingService {
 
+    /** Repository thao tac bang moving_history. */
     private final MovingHistoryRepository movingHistoryRepository;
+
+    /** Repository doc thong tin user tu database theo email trong JWT. */
     private final UserRepository userRepository;
 
     @Override
-    /** Xu ly nghiep vu cua ham saveMovement. */
+    /** Luu mot diem di chuyen cua user hien tai, gom toa do, toc do, huong va thoi diem. */
     public void saveMovement(RequestTrackingMovementModel request) {
+        // Lay email cua user tu SecurityContext sau khi JWT da duoc filter xac thuc.
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User không tồn tại"));
 
+        // Map payload tracking tu client sang entity moving_history de ghi database.
         MovingHistory history = MovingHistory.builder()
                 .user(user)
                 .lat(request.getLat())
@@ -40,17 +45,19 @@ public class TrackingServiceImpl implements TrackingService {
                 .name("Location update")
                 .build();
 
+        // Goi JPA repository de insert diem di chuyen moi vao database.
         movingHistoryRepository.save(history);
     }
 
     @Override
-    /** Xu ly nghiep vu cua ham getHistory. */
+    /** Truy van lich su di chuyen cua user hien tai trong khoang beginTime - endTime. */
     public List<TrackingHistoryInformation> getHistory(Long beginTime, Long endTime) {
+        // Lay user hien tai de dam bao khong doc lich su di chuyen cua tai khoan khac.
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User không tồn tại"));
 
-        // Client queries in ms but tracking events are logged in seconds.
+        // Client co the gui timestamp theo millisecond, trong khi du lieu cu co the luu theo second.
         long bTime = beginTime;
         long eTime = endTime;
         if (bTime > 100000000000L) {
@@ -60,10 +67,12 @@ public class TrackingServiceImpl implements TrackingService {
             eTime = eTime / 1000;
         }
 
+        // Goi database lay cac diem di chuyen theo user va khoang thoi gian, moi nhat truoc.
         List<MovingHistory> histories = movingHistoryRepository.findByUserIdAndTimestampBetweenOrderByTimestampDesc(
                 user.getId(), bTime, eTime
         );
 
+        // Map entity sang DTO va chuan hoa timestamp tra ve theo millisecond cho mobile app.
         return histories.stream().map(h -> TrackingHistoryInformation.builder()
                 .lat(h.getLat())
                 .lon(h.getLon())

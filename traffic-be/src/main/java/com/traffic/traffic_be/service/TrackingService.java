@@ -5,8 +5,11 @@ import com.traffic.traffic_be.dto.Response.TrackingHistoryInformation;
 
 import java.util.List;
 
-/** Mo ta vai tro cua TrackingService trong module hien tai. */
+/** Khai bao nghiep vu ghi nhan va truy van lich su di chuyen cua user. */
 public interface TrackingService {
+    /** Luu mot ban ghi toa do di chuyen duoc gui tu client. */
     void saveMovement(RequestTrackingMovementModel request);
+
+    /** Lay cac diem di chuyen trong khoang thoi gian yeu cau. */
     List<TrackingHistoryInformation> getHistory(Long beginTime, Long endTime);
 }

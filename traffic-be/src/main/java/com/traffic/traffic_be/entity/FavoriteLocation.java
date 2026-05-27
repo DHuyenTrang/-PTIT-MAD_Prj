@@ -13,23 +13,29 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor @AllArgsConstructor
 @Builder
-/** Mo ta vai tro cua FavoriteLocation trong module hien tai. */
+/** Entity anh xa bang favorite_locations, luu dia diem ma user da danh dau yeu thich. */
 public class FavoriteLocation {
+    /** Khoa chinh cua ban ghi dia diem yeu thich. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /** Ten dia diem hien thi tren ung dung. */
     @Column(nullable = false)
     private String name;
 
+    /** Dia chi day du cua dia diem, neu client/API ban do tra ve. */
     private String address;
 
+    /** Vi do cua dia diem. */
     @Column(nullable = false)
     private Double latitude;
 
+    /** Kinh do cua dia diem. */
     @Column(nullable = false)
     private Double longitude;
 
+    /** User so huu dia diem yeu thich nay. */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;

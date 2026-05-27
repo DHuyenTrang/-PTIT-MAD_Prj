@@ -16,14 +16,14 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @Tag(name = "Tracking", description = "Quản lý vị trí di chuyển và lộ trình")
-/** Mo ta vai tro cua TrackingController trong module hien tai. */
+/** REST API cho chuc nang ghi nhan toa do va truy van lich su di chuyen. */
 public class TrackingController {
 
     private final TrackingService trackingService;
 
     @PostMapping("/v5/api/tracking/movement")
     @Operation(summary = "Lưu lại toạ độ di chuyển (Cần Token)")
-    /** Xu ly request API hoac goi dich vu ben ngoai trong ham saveMovement. */
+    /** Nhan toa do hien tai tu mobile app va goi service de luu vao lich su di chuyen. */
     public ResponseEntity<ApiResponse<String>> saveMovement(@Valid @RequestBody RequestTrackingMovementModel request) {
         trackingService.saveMovement(request);
         return ResponseEntity.ok(ApiResponse.success("Đã cập nhật vị trí!", null));
@@ -31,7 +31,7 @@ public class TrackingController {
 
     @GetMapping("/v5/api/tracking/history")
     @Operation(summary = "Lấy danh sách điểm di chuyển trong một khoảng thời gian (Cần Token)")
-    /** Xu ly request API hoac goi dich vu ben ngoai trong ham getHistory. */
+    /** Lay cac diem di chuyen trong khoang thoi gian client truyen len. */
     public ResponseEntity<ApiResponse<List<TrackingHistoryInformation>>> getHistory(
             @RequestParam("beginTime") Long beginTime,
             @RequestParam("endTime") Long endTime) {

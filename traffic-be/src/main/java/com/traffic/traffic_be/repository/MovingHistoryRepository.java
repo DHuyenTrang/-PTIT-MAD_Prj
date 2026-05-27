@@ -7,9 +7,10 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-/** Mo ta vai tro cua MovingHistoryRepository trong module hien tai. */
+/** Repository truy van va ghi du lieu cac diem di chuyen cua user. */
 public interface MovingHistoryRepository extends JpaRepository<MovingHistory, Long> {
-    
+
+    /** Lay lich su di chuyen theo user va khoang timestamp, sap xep moi nhat truoc. */
     List<MovingHistory> findByUserIdAndTimestampBetweenOrderByTimestampDesc(Long userId, Long beginTime, Long endTime);
     
 }
