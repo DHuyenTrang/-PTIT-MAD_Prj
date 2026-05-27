@@ -3,6 +3,7 @@ package com.n3t.mobile.ui.moving_history
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -41,19 +42,22 @@ import com.mapbox.maps.Style
 import com.mapbox.maps.extension.style.expressions.generated.Expression
 import com.mapbox.maps.extension.style.layers.addLayer
 import com.mapbox.maps.extension.style.layers.generated.LineLayer
+import com.mapbox.maps.extension.style.layers.getLayerAs
 import com.mapbox.maps.extension.style.layers.properties.generated.LineCap
 import com.mapbox.maps.extension.style.layers.properties.generated.LineJoin
 import com.mapbox.maps.extension.style.sources.generated.geoJsonSource
+import com.mapbox.maps.extension.style.sources.getSourceAs
 import com.mapbox.services.android.navigation.v5.NavigationMapRoute
 import com.n3t.mobile.view_model.setting.AppSettingViewModel
 import com.n3t.mobile.data.model.common.MapStyleURL
 import com.n3t.mobile.data.model.common.getStyleUrl
 import org.koin.android.ext.android.inject
+import org.koin.android.ext.android.inject
 
 class MoveHistoryDetailFragment : Fragment() {
     private var _binding: FragmentMoveHistoryDetailBinding? = null
     private val appSettingViewModel by inject<AppSettingViewModel>()
-    private val movingHistoryDetailViewModel by inject<MovingHistoryDetailViewModel>()
+    private val movingHistoryDetailViewModel: MovingHistoryDetailViewModel by inject()
     private var mapView: MapView? = null
     private val replayLocationProvider = ReplayLocationProvider()
     private val transitionOptions: (ValueAnimator.() -> Unit) = { duration = 650 }
@@ -108,7 +112,9 @@ class MoveHistoryDetailFragment : Fragment() {
 
     private fun drawTrackingHistory(style: Style) {
         movingHistoryDetailViewModel.historyInformation?.let {
+            Log.d("MovingHistory", "drawTrackingHistory called with history size: ${it.size}")
             if (it.size < 2) {
+                Log.d("MovingHistory", "Skip drawing: history size < 2")
                 return
             }
 
@@ -128,7 +134,8 @@ class MoveHistoryDetailFragment : Fragment() {
             drawRouteBorder(style, it)
             drawRoute(style, it)
             val points = getPoints(it)
-
+            Log.d("MovingHistory", "Sending ${points.size} points to camera map view after postDelayed")
+            
             mapView?.postDelayed({
                 zoomToArea(points)
             }, 300)
@@ -153,14 +160,16 @@ class MoveHistoryDetailFragment : Fragment() {
         points: List<Point>,
     ) {
         if (points.isEmpty()) return
-        val cameraOptions = mapView?.mapboxMap?.cameraForCoordinates(
-            points,
-            EdgeInsets(60.0, 60.0, 60.0, 60.0),
-            null,
-            null
-        )
-        cameraOptions?.let {
-            mapView?.camera?.easeTo(it, MapAnimationOptions.Builder().duration(1000).build())
+        mapView?.post {
+            val cameraOptions = mapView?.mapboxMap?.cameraForCoordinates(
+                points,
+                EdgeInsets(100.0, 60.0, 120.0, 60.0),
+                null,
+                null
+            )
+            cameraOptions?.let {
+                mapView?.camera?.easeTo(it, MapAnimationOptions.Builder().duration(1000).build())
+            }
         }
     }
 
@@ -200,7 +209,9 @@ class MoveHistoryDetailFragment : Fragment() {
     private fun listenLiveData() {
         // Observe Map Style and Theme
         appSettingViewModel.mapStyleURLStr.observe(viewLifecycleOwner) { styleUrl ->
+            Log.d("MovingHistory", "Map Style loaded: $styleUrl. Now executing map load style")
             mapView?.mapboxMap?.loadStyle(styleUrl) { style ->
+                Log.d("MovingHistory", "Executing drawTrackingHistory...")
                 drawTrackingHistory(style)
                 updateMapStyle(style)
             }
@@ -263,6 +274,7 @@ class MoveHistoryDetailFragment : Fragment() {
                 }
                 launch {
                     movingHistoryDetailViewModel.distance.collect {
+                        Log.d("MovingHistory", "UI Collector updating distance button text to: $it")
                         _binding?.btnDistance?.setTitle(it)
                     }
                 }
@@ -322,11 +334,10 @@ class MoveHistoryDetailFragment : Fragment() {
         collection: FeatureCollection,
         sourceId: String,
     ) {
-        if (style.styleSourceExists(sourceId)) {
-            style.removeStyleSource(sourceId)
-        }
-
-        if (!style.styleSourceExists(sourceId)) {
+        val source = style.getSourceAs<com.mapbox.maps.extension.style.sources.generated.GeoJsonSource>(sourceId)
+        if (source != null) {
+            source.featureCollection(collection)
+        } else {
             geoJsonSource(sourceId) {
                 this.maxzoom(16)
             }.featureCollection(collection).bindTo(style)
@@ -341,7 +352,7 @@ class MoveHistoryDetailFragment : Fragment() {
 
         val featureCollection: FeatureCollection = FeatureCollection.fromFeature(feature)
         val sourceId = "line-source-border"
-        val layerId = NavigationMapRoute.border_layer_route
+        val layerId = "layer-route-border"
 
         updateMapSourceFromFeatureCollection(style, featureCollection, sourceId)
 
@@ -383,8 +394,10 @@ class MoveHistoryDetailFragment : Fragment() {
                             }
                         }
                     )
-            lineLayer.slot("middle")
             style.addLayer(lineLayer)
+        } else {
+            val lineLayer = style.getLayerAs<LineLayer>(layerId)
+            lineLayer?.lineColor(AppColor.borderRoute)
         }
     }
 
@@ -396,7 +409,7 @@ class MoveHistoryDetailFragment : Fragment() {
 
         val featureCollection: FeatureCollection = FeatureCollection.fromFeature(feature)
         val sourceId = "line-source"
-        val layerId = NavigationMapRoute.layer_route
+        val layerId = "layer-route"
 
         updateMapSourceFromFeatureCollection(style, featureCollection, sourceId)
 
@@ -438,8 +451,10 @@ class MoveHistoryDetailFragment : Fragment() {
                             }
                         }
                     )
-            lineLayer.slot("middle")
             style.addLayer(lineLayer)
+        } else {
+            val lineLayer = style.getLayerAs<LineLayer>(layerId)
+            lineLayer?.lineColor(AppColor.defaultRouteColor)
         }
     }
 

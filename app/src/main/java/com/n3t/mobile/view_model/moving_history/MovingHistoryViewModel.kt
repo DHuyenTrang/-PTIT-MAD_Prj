@@ -70,10 +70,14 @@ class MovingHistoryViewModel(private val trackingRepository: TrackingRepository)
                     }
                 } else {
                     val preItem = trackingInformationSort[i - 1]
-                    if (item.timestamp - preItem.timestamp > 1800) {
+                    if (item.timestamp - preItem.timestamp > 1800000) {
                         if (splitTrackingInformation.isNotEmpty()) {
                             listTrackingInformation.add(splitTrackingInformation)
                             splitTrackingInformation = arrayListOf()
+                        }
+                        splitTrackingInformation.add(item)
+                        if (i == trackingInformationSort.size - 1) {
+                            listTrackingInformation.add(splitTrackingInformation)
                         }
                     } else {
                         splitTrackingInformation.add(item)

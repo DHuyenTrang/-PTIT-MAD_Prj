@@ -3,6 +3,7 @@ package com.n3t.mobile.view_model.moving_history
 import android.location.Location
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.n3t.mobile.data.model.tracking.TrackingHistoryInformation
 import com.n3t.mobile.utils.TimeUtils
@@ -67,28 +68,41 @@ class MovingHistoryDetailViewModel : ViewModel() {
     val overSpeed: StateFlow<Int> = _overSpeed.asStateFlow()
 
     fun setHistoryInformation(tripInformation: ArrayList<TrackingHistoryInformation>) {
-        _historyInformation = tripInformation
+        try {
+            Log.d("MovingHistory", "setHistoryInformation requested with size: ${tripInformation.size}")
+            _historyInformation = tripInformation
 
-        if (tripInformation.size < 2) {
-            return
+            if (tripInformation.size < 2) {
+                Log.e("MovingHistory", "Trip history size < 2! Rendering fallback text.")
+                _distance.value = "Size: ${tripInformation.size}"
+                _waypointName.value = "Not enough pts"
+                _destinationName.value = "Not enough pts"
+                return
+            }
+
+            val waypoint = tripInformation.first()
+            val destination = tripInformation.last()
+
+            _waypoint.value = waypoint
+            _destination.value = destination
+            _waypointName.value = waypoint.name ?: "-"
+            _destinationName.value = destination.name ?: "-"
+            _timeString.value = getTimeString(waypoint, destination)
+            _duration.value = getDuration(waypoint, destination)
+            _distance.value = getDistance(tripInformation)
+            _averageSpeed.value = getSpeedAverage(tripInformation)
+            _overSpeed.value = getNumberOverSpeedLimit(tripInformation)
+
+            Log.d("MovingHistory", "Successfully generated stats. distance: ${_distance.value}, duration: ${_duration.value}, time: ${_timeString.value}")
+
+            resetProgress(waypoint)
+            _isPlay.value = false
+            speed.value = 1
+        } catch (e: Exception) {
+            Log.e("MovingHistory", "Exception in setHistoryInformation: ${e.message}", e)
+            _timeString.value = "Exception"
+            _distance.value = "Err: ${e.message?.take(20)}"
         }
-
-        val waypoint = tripInformation.first()
-        val destination = tripInformation.last()
-
-        _waypoint.value = waypoint
-        _destination.value = destination
-        _waypointName.value = waypoint.name ?: "-"
-        _destinationName.value = destination.name ?: "-"
-        _timeString.value = getTimeString(waypoint, destination)
-        _duration.value = getDuration(waypoint, destination)
-        _distance.value = getDistance(tripInformation)
-        _averageSpeed.value = getSpeedAverage(tripInformation)
-        _overSpeed.value = getNumberOverSpeedLimit(tripInformation)
-
-        resetProgress(waypoint)
-        _isPlay.value = false
-        speed.value = 1
     }
 
     fun togglePlay(playing: Boolean? = null) {
@@ -197,7 +211,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
 
                 val deltaTime = nextTracking.timestamp - time
                 _currentTimePlay = nextTracking.timestamp
-                playerTimer.postDelayed(this, (deltaTime * 1000) / speed.value)
+                playerTimer.postDelayed(this, deltaTime / speed.value)
             }
         }
         playerTimer.postDelayed(playerTask!!, 0)
@@ -248,8 +262,9 @@ class MovingHistoryDetailViewModel : ViewModel() {
         waypoint: TrackingHistoryInformation,
         destination: TrackingHistoryInformation
     ): String {
-        val startTime = TimeUtils.timestampToTimeString(waypoint.timestamp)
-        val endTime = TimeUtils.timestampToTimeString(destination.timestamp)
+        val sdf = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
+        val startTime = sdf.format(java.util.Date(waypoint.timestamp))
+        val endTime = sdf.format(java.util.Date(destination.timestamp))
         return "$startTime - $endTime"
     }
 
@@ -257,7 +272,7 @@ class MovingHistoryDetailViewModel : ViewModel() {
         waypoint: TrackingHistoryInformation,
         destination: TrackingHistoryInformation
     ): String {
-        val seconds = (destination.timestamp - waypoint.timestamp)
+        val seconds = (destination.timestamp - waypoint.timestamp) / 1000
         val minutes = seconds / 60.0
 
         return if (minutes >= 60) {

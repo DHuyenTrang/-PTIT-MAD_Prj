@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,10 +26,11 @@ import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
 import com.google.android.material.datepicker.MaterialDatePicker
 import org.koin.android.ext.android.inject
+import org.koin.android.ext.android.inject
 
 class MovingHistoryFragment : Fragment() {
     private val movingHistoryViewModel by inject<MovingHistoryViewModel>()
-    private val movingHistoryDetailViewModel by inject<MovingHistoryDetailViewModel>()
+    private val movingHistoryDetailViewModel: MovingHistoryDetailViewModel by inject()
     private val moveHistoryListenViewModel by inject<MoveHistoryListenViewModel>()
     private var _binding: FragmentMovingHistoryBinding? = null
     private lateinit var adapterDayItems: DayItemAdapter
@@ -108,6 +110,7 @@ class MovingHistoryFragment : Fragment() {
                         val adapter = MovingHistoryDetailAdapter(
                             trackingInfo
                         ) { tracking ->
+                            Log.d("MovingHistory", "Item clicked! Navigating with tracking size: ${tracking.size}")
                             movingHistoryDetailViewModel.setHistoryInformation(tracking)
                             findNavController().navigate(R.id.action_moveHistoryFragment_to_moveHistoryDetailFragment)
                         }

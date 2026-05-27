@@ -47,7 +47,7 @@ class MovingHistoryDetailAdapter(
         }else{
             holder.tvEndPlace.text = data.last().name
         }
-        holder.tvTime.text = convertTimestampToHour(data.first().timestamp*1000)
+        holder.tvTime.text = convertTimestampToHour(data.first().timestamp)
 
         holder.rootView.setOnClickListener {
             onClick(data)
