@@ -9,8 +9,9 @@
 .externalNativeBuild
 .cxx
 local.properties
-/codex
-
+.codex
+.vscode
+.idea
 # Generated build and diagnostic outputs
 build_err.txt
 build_error*.log
