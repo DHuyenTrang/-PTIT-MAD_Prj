@@ -3,7 +3,7 @@ package com.n3t.mobile.data.model.sound
 import com.n3t.mobile.utils.Constants
 import com.google.gson.annotations.SerializedName
 
-/** Mo ta vai tro cua SpeedLimitSoundType trong module hien tai. */
+/** Kieu am thanh canh bao toc do duoc luu trong cai dat ung dung. */
 enum class SpeedLimitSoundType {
     @SerializedName("VOICE")
     VOICE,
@@ -13,7 +13,7 @@ enum class SpeedLimitSoundType {
     NONE
 }
 
-/** Mo ta vai tro cua SoundSetting trong module hien tai. */
+/** Cau hinh am thanh canh bao dieu huong va an toan giao thong cua nguoi dung. */
 data class SoundSetting(
     @SerializedName("mute") val mute: Boolean = false,
     @SerializedName("warningVolume") val warningVolume: Int = Constants.VOLUME_SOUND_WARNING,

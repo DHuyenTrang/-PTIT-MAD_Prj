@@ -15,18 +15,18 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import android.util.Patterns
 
-/** Mo ta vai tro cua LoginWithPasswordActivity trong module hien tai. */
+/** Man hinh dang nhap bang email va mat khau. */
 class LoginWithPasswordActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginWithPasswordBinding
     private val viewModel: LoginViewModel by viewModel()
 
-    /** Xu ly nghiep vu cua ham onCreate. */
+    /** Khoi tao giao dien, dien san email tu man hinh truoc va quan sat ViewModel. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginWithPasswordBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Pre-fill email from AuthEntryActivity
+        // Dien san email da duoc AuthEntryActivity kiem tra truoc do.
         val emailFromEntry = intent.getStringExtra("EMAIL") ?: ""
         if (emailFromEntry.isNotEmpty()) {
             binding.etEmail.setText(emailFromEntry)
@@ -36,7 +36,7 @@ class LoginWithPasswordActivity : AppCompatActivity() {
         observeViewModel()
     }
 
-    /** Xu ly nghiep vu cua ham setupListeners. */
+    /** Validate email/mat khau va goi ViewModel dang nhap khi du lieu hop le. */
     private fun setupListeners() {
         binding.btnLogin.setOnClickListener {
             val email = binding.etEmail.text.toString().trim()
@@ -64,7 +64,7 @@ class LoginWithPasswordActivity : AppCompatActivity() {
         }
     }
 
-    /** Xu ly nghiep vu cua ham observeViewModel. */
+    /** Lang nghe ket qua dang nhap de khoa nut, hien loi hoac vao Dashboard. */
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

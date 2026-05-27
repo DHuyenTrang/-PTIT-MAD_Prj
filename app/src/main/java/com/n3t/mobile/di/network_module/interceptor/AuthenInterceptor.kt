@@ -11,7 +11,7 @@ import okhttp3.Headers
 import okhttp3.Interceptor
 import okhttp3.Response
 
-/** Mo ta vai tro cua AuthenInterceptor trong module hien tai. */
+/** OkHttp interceptor gan header xac thuc va tu dong refresh token khi backend tra 401. */
 class AuthenInterceptor(
     private val appStore: AppStore,
 ) : Interceptor {
@@ -20,7 +20,7 @@ class AuthenInterceptor(
         private const val TAG = "AuthenInterceptor"
     }
 
-    /** Xu ly nghiep vu cua ham intercept. */
+    /** Bo sung header chung cho request, xu ly refresh token va retry request khi can. */
     override fun intercept(chain: Interceptor.Chain): Response {
         val headers = Headers.Builder()
             .add("Content-Type", "application/json")
@@ -73,7 +73,7 @@ class AuthenInterceptor(
         return response
     }
 
-    /** Xu ly nghiep vu cua ham processRefreshToken. */
+    /** Goi endpoint refresh token bang refresh token trong AppStore va luu token moi neu thanh cong. */
     private fun processRefreshToken(
         response: Response,
         chain: Interceptor.Chain,

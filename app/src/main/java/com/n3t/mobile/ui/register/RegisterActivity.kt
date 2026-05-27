@@ -14,38 +14,38 @@ import com.n3t.mobile.view_model.authen.register.RegisterViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-/** Mo ta vai tro cua RegisterActivity trong module hien tai. */
+/** Man hinh tao mat khau cho email chua dang ky va gui OTP xac thuc. */
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
     private val viewModel: RegisterViewModel by viewModel()
 
     private var email: String = ""
 
-    /** Xu ly nghiep vu cua ham onCreate. */
+    /** Khoi tao binding, nhan email tu AuthEntryActivity va thiet lap listener/state observer. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Email is pre-filled from AuthEntryActivity
+        // Email da duoc kiem tra o AuthEntryActivity nen chi hien thi va khoa sua.
         email = intent.getStringExtra("EMAIL") ?: ""
         if (email.isNotEmpty()) {
             binding.etEmail.setText(email)
-            binding.etEmail.isEnabled = false // Email already validated, don't allow editing
+            binding.etEmail.isEnabled = false // Khong cho sua email de giu dung luong da validate.
         }
 
         setupListeners()
         observeViewModel()
     }
 
-    /** Xu ly nghiep vu cua ham setupListeners. */
+    /** Validate mat khau dang ky va gui OTP khi thong tin hop le. */
     private fun setupListeners() {
         binding.btnRegister.setOnClickListener {
             val password = binding.etCurrentPassword.text.toString().trim()
 
             var isValid = true
 
-            // Email was already validated in AuthEntryActivity
+            // Email da duoc validate o man hinh truoc, o day chi chan truong hop bi thieu.
             if (email.isEmpty()) {
                 binding.txtEmailError.text = "Email không hợp lệ"
                 binding.txtEmailError.visibility = View.VISIBLE
@@ -68,7 +68,7 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
-    /** Xu ly nghiep vu cua ham observeViewModel. */
+    /** Lang nghe ket qua gui OTP de hien loi hoac chuyen sang man hinh VerifyOtpActivity. */
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -84,7 +84,7 @@ class RegisterActivity : AppCompatActivity() {
                         }
                         is RegisterUIState.OtpSent -> {
                             binding.btnRegister.isEnabled = true
-                            // Navigate to OTP screen in REGISTER mode
+                            // Chuyen sang man hinh OTP voi che do dang ky de tao tai khoan moi.
                             val intent = Intent(this@RegisterActivity, VerifyOtpActivity::class.java).apply {
                                 putExtra("EMAIL", state.email)
                                 putExtra("PASSWORD", binding.etCurrentPassword.text.toString().trim())

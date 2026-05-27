@@ -2,7 +2,7 @@ package com.n3t.mobile.data.model.authen.verify_otp
 
 import com.google.gson.annotations.SerializedName
 
-/** Mo ta vai tro cua VerifyOTPRequest trong module hien tai. */
+/** Body xac thuc OTP; co them displayName/password khi dung cho luong dang ky. */
 data class VerifyOTPRequest(
     @SerializedName("email") val email: String,
     @SerializedName("otp_code") val otpCode: String,
@@ -10,14 +10,14 @@ data class VerifyOTPRequest(
     @SerializedName("password") val password: String? = null,
 )
 
-/** Mo ta vai tro cua VerifyOTPData trong module hien tai. */
+/** Response cua API xac thuc OTP hoac dang ky bang OTP. */
 data class VerifyOTPData(
     @SerializedName("success") val success: Boolean? = null,
     @SerializedName("message") val message: String? = null,
     @SerializedName("data") val data: VerifyOTPDataDetail? = null,
 )
 
-/** Mo ta vai tro cua VerifyOTPDataDetail trong module hien tai. */
+/** Du lieu phien dang nhap tra ve sau khi OTP hop le. */
 data class VerifyOTPDataDetail(
     @SerializedName("access_token") val accessToken: String? = null,
     @SerializedName("refresh_token") val refreshToken: String? = null,

@@ -2,7 +2,7 @@ package com.n3t.mobile.data.model.user
 
 import com.google.gson.annotations.SerializedName
 
-/** Mo ta vai tro cua UpdateProfileRequest trong module hien tai. */
+/** Body cap nhat ho so nguoi dung tren app. */
 data class UpdateProfileRequest(
     @SerializedName("fullName") val fullName: String?,
     @SerializedName("phone") val phone: String?,

@@ -14,21 +14,21 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/** Mo ta vai tro cua VerifyOtpUIState trong module hien tai. */
+/** Trang thai UI cua man hinh xac thuc OTP. */
 sealed class VerifyOtpUIState {
-    /** Mo ta vai tro cua Idle trong module hien tai. */
+    /** Trang thai ban dau khi chua xac thuc hoac gui lai OTP. */
     object Idle : VerifyOtpUIState()
-    /** Mo ta vai tro cua Loading trong module hien tai. */
+    /** Dang goi API xac thuc OTP hoac gui lai OTP. */
     object Loading : VerifyOtpUIState()
-    /** Mo ta vai tro cua Error trong module hien tai. */
+    /** Loi hien thi khi OTP sai, het han hoac co loi ket noi/server. */
     data class Error(val message: String) : VerifyOtpUIState()
-    /** Mo ta vai tro cua Success trong module hien tai. */
+    /** Xac thuc thanh cong va thong tin phien dang nhap da duoc luu. */
     object Success : VerifyOtpUIState()
-    /** OTP resent successfully */
+    /** Gui lai OTP thanh cong. */
     object OtpResent : VerifyOtpUIState()
 }
 
-/** Mo ta vai tro cua VerifyOtpViewModel trong module hien tai. */
+/** ViewModel xu ly xac thuc OTP cho ca dang ky moi va dang nhap bang OTP. */
 class VerifyOtpViewModel(
     private val authenRepository: AuthenRepository,
     private val appStore: AppStore,
@@ -38,8 +38,8 @@ class VerifyOtpViewModel(
     val uiState: StateFlow<VerifyOtpUIState> = _uiState.asStateFlow()
 
     /**
-     * Register flow: calls /register with OTP, email, password, display_name.
-     * Saves tokens on success.
+     * Luong dang ky: goi /register voi OTP, email, password va display_name.
+     * Neu thanh cong se luu token vao AppStore.
      */
     fun registerWithOtp(request: VerifyOTPRequest) {
         viewModelScope.launch {
@@ -66,8 +66,8 @@ class VerifyOtpViewModel(
     }
 
     /**
-     * Login OTP flow: calls /verify-otp-code with OTP and email.
-     * Saves tokens on success.
+     * Luong dang nhap OTP: goi /verify-otp-code voi email va OTP.
+     * Neu thanh cong se luu token vao AppStore.
      */
     fun verifyLoginOtp(request: VerifyOTPRequest) {
         viewModelScope.launch {
@@ -94,7 +94,7 @@ class VerifyOtpViewModel(
     }
 
     /**
-     * Resends OTP to the given email.
+     * Gui lai OTP cho email hien tai khi nguoi dung yeu cau nhan ma moi.
      */
     fun resendOtp(email: String) {
         viewModelScope.launch {
@@ -113,17 +113,17 @@ class VerifyOtpViewModel(
         }
     }
 
-    /** Xu ly nghiep vu cua ham resetState. */
+    /** Dua UI ve trang thai ban dau sau khi Activity da xu ly ket qua. */
     fun resetState() {
         _uiState.value = VerifyOtpUIState.Idle
     }
 
     /**
-     * Saves authentication data from VerifyOTPData (which is the response type
-     * from both /register and /verify-otp-code).
+     * Luu du lieu xac thuc tu VerifyOTPData.
+     * Response nay duoc dung chung cho /register va /verify-otp-code.
      */
     private fun saveAuthData(data: VerifyOTPData) {
-        // VerifyOTPData has nested data field with tokens
+        // Token nam trong truong data long nhau cua VerifyOTPData.
         data.data?.let { detail ->
             detail.accessToken?.let { appStore.setAccessToken(it) }
             detail.refreshToken?.let { appStore.setRefreshToken(it) }

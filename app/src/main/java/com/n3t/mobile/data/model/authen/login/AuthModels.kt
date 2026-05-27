@@ -2,20 +2,20 @@ package com.n3t.mobile.data.model.authen.login
 
 import com.google.gson.annotations.SerializedName
 
-/** Mo ta vai tro cua LoginWithPasswordRequest trong module hien tai. */
+/** Body gui len API dang nhap bang email va mat khau. */
 data class LoginWithPasswordRequest(
     @SerializedName("email") val email: String,
     @SerializedName("password") val password: String,
 )
 
-/** Mo ta vai tro cua LoginWithPasswordResponse trong module hien tai. */
+/** Response tong quat cua API dang nhap bang mat khau. */
 data class LoginWithPasswordResponse(
     @SerializedName("success") val success: Boolean? = null,
     @SerializedName("message") val message: String? = null,
     @SerializedName("data") val data: LoginData? = null,
 )
 
-/** Mo ta vai tro cua LoginData trong module hien tai. */
+/** Du lieu phien dang nhap dung de luu token va thong tin user vao AppStore. */
 data class LoginData(
     @SerializedName("access_token") val accessToken: String? = null,
     @SerializedName("refresh_token") val refreshToken: String? = null,
@@ -25,36 +25,36 @@ data class LoginData(
     @SerializedName("email") val email: String? = null,
 )
 
-/** Mo ta vai tro cua GetAccountStatus trong module hien tai. */
+/** Body gui len API kiem tra trang thai tai khoan theo email. */
 data class GetAccountStatus(
     @SerializedName("email") val email: String,
 )
 
-/** Mo ta vai tro cua GetAccountStatusResponse trong module hien tai. */
+/** Response cho biet email da dang ky va co mat khau hay chua. */
 data class GetAccountStatusResponse(
     @SerializedName("success") val success: Boolean? = null,
     @SerializedName("message") val message: String? = null,
     @SerializedName("data") val data: AccountStatusData? = null,
 )
 
-/** Mo ta vai tro cua AccountStatusData trong module hien tai. */
+/** Trang thai tai khoan dung de chon luong dang ky, dang nhap mat khau hoac dang nhap OTP. */
 data class AccountStatusData(
     @SerializedName("has_password") val hasPassword: Boolean? = null,
     @SerializedName("is_registered") val isRegistered: Boolean? = null,
 )
 
-/** Mo ta vai tro cua PasswordForgotRequest trong module hien tai. */
+/** Body gui len API quen mat khau. */
 data class PasswordForgotRequest(
     @SerializedName("email") val email: String,
 )
 
-/** Mo ta vai tro cua PasswordForgotResponse trong module hien tai. */
+/** Response cua API quen mat khau. */
 data class PasswordForgotResponse(
     @SerializedName("success") val success: Boolean? = null,
     @SerializedName("message") val message: String? = null,
 )
 
-/** Mo ta vai tro cua PasswordUpdateRequest trong module hien tai. */
+/** Body cap nhat mat khau, ho tro ca doi bang mat khau cu va dat lai bang OTP. */
 data class PasswordUpdateRequest(
     @SerializedName("old_password") val oldPassword: String? = null,
     @SerializedName("new_password") val newPassword: String,
@@ -62,18 +62,18 @@ data class PasswordUpdateRequest(
     @SerializedName("email") val email: String? = null,
 )
 
-/** Mo ta vai tro cua PasswordUpdateResponse trong module hien tai. */
+/** Response cua API cap nhat mat khau. */
 data class PasswordUpdateResponse(
     @SerializedName("success") val success: Boolean? = null,
     @SerializedName("message") val message: String? = null,
 )
 
-/** Mo ta vai tro cua ReSendOtpRequest trong module hien tai. */
+/** Body yeu cau backend gui lai OTP cho email. */
 data class ReSendOtpRequest(
     @SerializedName("email") val email: String,
 )
 
-/** Mo ta vai tro cua ReSendOtpResponse trong module hien tai. */
+/** Response cua API gui lai OTP. */
 data class ReSendOtpResponse(
     @SerializedName("success") val success: Boolean? = null,
     @SerializedName("message") val message: String? = null,

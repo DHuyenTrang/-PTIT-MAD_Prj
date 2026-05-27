@@ -18,7 +18,7 @@ import com.n3t.mobile.view_model.authen.verify_otp.VerifyOtpViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-/** Mo ta vai tro cua VerifyOtpActivity trong module hien tai. */
+/** Man hinh nhap OTP dung chung cho dang ky tai khoan va dang nhap bang OTP. */
 class VerifyOtpActivity : AppCompatActivity() {
 
     companion object {
@@ -33,7 +33,7 @@ class VerifyOtpActivity : AppCompatActivity() {
     private var passwordStr: String = ""
     private var mode: String = MODE_REGISTER
 
-    /** Xu ly nghiep vu cua ham onCreate. */
+    /** Lay du lieu tu Intent, hien email nhan OTP va khoi tao listener/state observer. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityVerifyOtpBinding.inflate(layoutInflater)
@@ -49,7 +49,7 @@ class VerifyOtpActivity : AppCompatActivity() {
         observeViewModel()
     }
 
-    /** Xu ly nghiep vu cua ham setupListeners. */
+    /** Gan su kien quay lai, gui lai OTP va tu dong xac thuc khi nhap du 6 ky tu. */
     private fun setupListeners() {
         binding.buttonBack.setOnClickListener { finish() }
 
@@ -58,12 +58,12 @@ class VerifyOtpActivity : AppCompatActivity() {
         }
 
         binding.otpPinView.addTextChangedListener(object : TextWatcher {
-            /** Xu ly nghiep vu cua ham beforeTextChanged. */
+            /** Khong can xu ly truoc khi noi dung OTP thay doi. */
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            /** Xu ly nghiep vu cua ham onTextChanged. */
+            /** Khong can xu ly trong luc noi dung OTP dang thay doi. */
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
 
-            /** Xu ly nghiep vu cua ham afterTextChanged. */
+            /** Khi du 6 ky tu OTP thi tao request va goi dung luong dang ky/dang nhap. */
             override fun afterTextChanged(s: Editable?) {
                 val otpCode = s.toString()
                 if (otpCode.length == 6) {
@@ -84,7 +84,7 @@ class VerifyOtpActivity : AppCompatActivity() {
         })
     }
 
-    /** Xu ly nghiep vu cua ham observeViewModel. */
+    /** Lang nghe state de mo/khoa o OTP, hien loi, gui lai OTP hoac vao Dashboard. */
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -103,7 +103,7 @@ class VerifyOtpActivity : AppCompatActivity() {
                             binding.otpPinView.setText("")
                         }
                         is VerifyOtpUIState.Success -> {
-                            // Tokens are already saved by ViewModel
+                            // Token da duoc ViewModel luu, Activity chi can mo Dashboard.
                             val intent = Intent(
                                 this@VerifyOtpActivity,
                                 DashboardActivity::class.java

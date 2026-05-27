@@ -32,45 +32,45 @@ import com.n3t.mobile.data.model.location.LocationResponse
 import retrofit2.http.DELETE
 import retrofit2.http.PUT
 
-/** Mo ta vai tro cua N3TApiService trong module hien tai. */
+/** Retrofit service dinh nghia cac endpoint backend cua ung dung N3T. */
 interface N3TApiService {
 
     // ====== AUTH ======
 
     @POST(ApiEndPoint.CHECK_EMAIL_EXIST)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham checkEmailExist. */
+    /** Goi endpoint kiem tra email de biet tai khoan da dang ky va co mat khau hay chua. */
     fun checkEmailExist(@Body data: GetAccountStatus): Call<GetAccountStatusResponse>
 
     @POST(ApiEndPoint.LOGIN_WITH_PASSWORD)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham loginWithPassword. */
+    /** Goi endpoint dang nhap bang email/mat khau, response chua access token va refresh token. */
     fun loginWithPassword(@Body data: LoginWithPasswordRequest): Call<LoginWithPasswordResponse>
 
     @POST(ApiEndPoint.RESEND_OTP)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham reSendOtp. */
+    /** Goi endpoint gui lai OTP cho email cua nguoi dung. */
     fun reSendOtp(@Body data: ReSendOtpRequest): Call<ReSendOtpResponse>
 
     @POST(ApiEndPoint.PASSWORD_FORGOT)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham forgotPassword. */
+    /** Goi endpoint bat dau quy trinh quen mat khau. */
     fun forgotPassword(@Body data: PasswordForgotRequest): Call<PasswordForgotResponse>
 
     @POST(ApiEndPoint.PASSWORD_UPDATE)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham updatePassword. */
+    /** Goi endpoint cap nhat mat khau bang mat khau cu hoac OTP. */
     fun updatePassword(@Body data: PasswordUpdateRequest): Call<PasswordUpdateResponse>
 
     @POST(ApiEndPoint.VERIFY_OTP)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham verifyOTP. */
+    /** Goi endpoint xac thuc OTP cho luong dang nhap OTP. */
     fun verifyOTP(@Body body: VerifyOTPRequest): Call<VerifyOTPData>
 
     @POST(ApiEndPoint.REGISTER)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham register. */
+    /** Goi endpoint dang ky tai khoan moi sau khi nhap OTP hop le. */
     fun register(@Body body: VerifyOTPRequest): Call<ApiResponse<VerifyOTPData>>
 
     @POST(ApiEndPoint.REFRESH_TOKEN)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham refreshToken. */
+    /** Goi endpoint lam moi token khi access token het han. */
     fun refreshToken(@Body body: RefreshTokenRequest): Call<RefreshTokenResponse>
 
     @POST(ApiEndPoint.LOGOUT)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham logout. */
+    /** Goi endpoint dang xuat phien dang nhap hien tai. */
     fun logout(): Call<LogoutResponse>
 
     // ====== LICENSE PLATE ======
@@ -93,19 +93,19 @@ interface N3TApiService {
 
     // ====== PROFILE / USER ======
     @GET(ApiEndPoint.USER_PROFILE_APP)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham getUserProfile. */
+    /** Goi endpoint lay ho so nguoi dung tren app. */
     fun getUserProfile(): Call<JsonElement>
 
     @PUT(ApiEndPoint.USER_PROFILE_APP)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham updateUserProfile. */
+    /** Goi endpoint cap nhat thong tin ho so nguoi dung. */
     fun updateUserProfile(@Body request: UpdateProfileRequest): Call<JsonElement>
 
     @POST(ApiEndPoint.CHANGE_PASSWORD)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham changePassword. */
+    /** Goi endpoint doi mat khau cho tai khoan dang dang nhap. */
     fun changePassword(@Body request: ChangePasswordRequest): Call<JsonElement>
 
     @DELETE(ApiEndPoint.DELETE_ACCOUNT)
-    /** Goi API ben ngoai hoac endpoint backend thong qua ham deleteAccount. */
+    /** Goi endpoint xoa tai khoan nguoi dung. */
     fun deleteAccount(): Call<JsonElement>
 
     // ====== LOCATION ======

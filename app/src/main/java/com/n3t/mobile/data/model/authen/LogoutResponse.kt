@@ -2,7 +2,7 @@ package com.n3t.mobile.data.model.authen
 
 import com.google.gson.annotations.SerializedName
 
-/** Mo ta vai tro cua LogoutResponse trong module hien tai. */
+/** Response toi thieu cua API dang xuat tai khoan. */
 data class LogoutResponse(
     @SerializedName("success") val success: Boolean? = null,
 )

@@ -18,7 +18,7 @@ import com.n3t.mobile.data.model.map.getDescription
 import com.n3t.mobile.data.model.sound.SoundSetting
 import com.n3t.mobile.utils.SingleLiveEvent
 
-/** Mo ta vai tro cua AppSettingViewModel trong module hien tai. */
+/** ViewModel luu va phat cac tuy chon cai dat ung dung nhu theme, ban do va am thanh. */
 class AppSettingViewModel(
     private val gson: Gson,
     private val appStore: AppStore,
@@ -32,7 +32,7 @@ class AppSettingViewModel(
     var themeMode = MutableLiveData<ThemeMode>()
         private set
     var logHost: String? = null
-    /** Xu ly nghiep vu cua ham setThemeMode. */
+    /** Luu che do giao dien va ap dung dark/light/system theme cho toan ung dung. */
     fun setThemeMode(themeMode: ThemeMode) {
         val oldIsDark = appStore.getDarkTheme()
         this.themeMode.value = themeMode
@@ -58,12 +58,12 @@ class AppSettingViewModel(
         applyTheme(themeMode)
     }
 
-    /** Xu ly nghiep vu cua ham isDarkThemeEnabled. */
+    /** Kiem tra cau hinh he thong hien tai co dang bat dark mode hay khong. */
     fun isDarkThemeEnabled(context: Context): Boolean {
         return context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
     }
 
-    /** Xu ly nghiep vu cua ham applyTheme. */
+    /** Ap dung ThemeMode vao AppCompatDelegate de Activity/Fragment nhan theme moi. */
     private fun applyTheme(themeMode: ThemeMode) {
         AppCompatDelegate.setDefaultNightMode(themeMode.getTheme())
     }
@@ -71,7 +71,7 @@ class AppSettingViewModel(
     var mapStyleURLStr: MutableLiveData<String> = MutableLiveData<String>()
         private set
 
-    /** Xu ly nghiep vu cua ham setMapStyleURL. */
+    /** Luu style ban do duoc chon va phat URL style moi cho cac man hinh ban do. */
     fun setMapStyleURL(mapStyleURL: MapStyleURL) {
         appStore.setMapStyleURL(mapStyleURL.getDescription())
         this.mapStyleURLStr.value = mapStyleURL.getStyleUrl()
@@ -80,7 +80,7 @@ class AppSettingViewModel(
 
     private var _soundSetting = MutableLiveData<SoundSetting>()
     val soundSetting: LiveData<SoundSetting> = _soundSetting
-    /** Xu ly nghiep vu cua ham setSoundSetting. */
+    /** Luu cau hinh am thanh canh bao vao SharedPreferences thong qua AppStore. */
     fun setSoundSetting(soundSetting: SoundSetting) {
         _soundSetting.value = soundSetting
 
@@ -88,7 +88,7 @@ class AppSettingViewModel(
         appStore.setSoundSetting(soundSettingJson)
     }
 
-    /** Xu ly nghiep vu cua ham toggleVolumeEnable. */
+    /** Bat/tat trang thai mute cua am thanh canh bao hien tai. */
     fun toggleVolumeEnable() {
         val soundSetting = _soundSetting.value ?: return
         setSoundSetting(soundSetting.copy(mute = !soundSetting.mute))
@@ -96,7 +96,7 @@ class AppSettingViewModel(
 
     var mapType = SingleLiveEvent<MapType>()
         private set
-    /** Xu ly nghiep vu cua ham updateMapType. */
+    /** Cap nhat loai ban do dang hien thi va luu lua chon cua nguoi dung. */
     fun updateMapType(mapType: MapType) {
         this.mapType.postValue(mapType)
         appStore.setMapType(mapType.getDescription())
@@ -104,7 +104,7 @@ class AppSettingViewModel(
 
     var trackingHistory = MutableLiveData<Boolean>(true)
         private set
-    /** Xu ly nghiep vu cua ham setTrackingHistory. */
+    /** Bat/tat ghi lich su di chuyen theo lua chon trong phan cai dat ung dung. */
     fun setTrackingHistory(move: Boolean) {
         trackingHistory.postValue(move)
         appStore.setTrackingHistoryState(move)

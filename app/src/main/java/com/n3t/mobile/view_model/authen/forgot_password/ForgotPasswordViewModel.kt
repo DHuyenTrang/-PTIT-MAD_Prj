@@ -17,7 +17,7 @@ import com.n3t.mobile.data.model.authen.login.PasswordUpdateResponse
 import com.n3t.mobile.data.repositories.AuthenRepository
 import kotlinx.coroutines.launch
 
-/** Mo ta vai tro cua ForgotPasswordViewModel trong module hien tai. */
+/** ViewModel quan ly luong quen/cap nhat mat khau cua tai khoan. */
 class ForgotPasswordViewModel(
     private val authenRepository: AuthenRepository,
 ) : ViewModel() {
@@ -30,14 +30,14 @@ class ForgotPasswordViewModel(
     private val _updatePasswordResult = MutableLiveData<Either<Failure, PasswordUpdateResponse?>>()
     val updatePasswordResult: LiveData<Either<Failure, PasswordUpdateResponse?>> = _updatePasswordResult
 
-    /** Xu ly nghiep vu cua ham savePassword. */
+    /** Nhan request dat mat khau lan dau; hien tai chi cap nhat trang thai loading/result. */
     fun savePassword(data: PasswordRequiredRequest) = viewModelScope.launch {
         _isLoading.value = true
         _savePasswordResult.value = null
         _isLoading.value = false
     }
 
-    /** Xu ly nghiep vu cua ham updatePassword. */
+    /** Goi repository cap nhat mat khau va day ket qua ve UI qua LiveData. */
     fun updatePassword(data: PasswordUpdateRequest) = viewModelScope.launch {
         _isLoading.value = true
         _updatePasswordResult.value = authenRepository.updatePassword(data)
