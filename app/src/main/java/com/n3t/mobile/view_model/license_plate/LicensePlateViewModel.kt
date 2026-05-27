@@ -66,7 +66,7 @@ class LicensePlateViewModel(private val licensePlateRepository: LicensePlateRepo
         // MOCK: No backend available yet. Default to 'no violations'
         kotlinx.coroutines.delay(1000) // Simulate slight network delay
         
-        _haveFine.value = false
+        _haveFine.value = true
         _licensePlatesQuery.value = emptyList()
         
         _isLoading.value = false
