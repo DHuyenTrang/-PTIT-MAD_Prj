@@ -219,6 +219,38 @@ class AppStore(context: Context) {
         setOfficePlace(json)
     }
 
+    // JSON Helpers for Recent Places
+    fun getRecentPlacesList(): List<PlaceDetailUiModel> {
+        val json = getRecentPlaces() ?: return emptyList()
+        val type = object : TypeToken<List<PlaceDetailUiModel>>() {}.type
+        return try {
+            gson.fromJson(json, type) ?: emptyList()
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    fun setRecentPlacesList(list: List<PlaceDetailUiModel>) {
+        val json = gson.toJson(list)
+        setRecentPlaces(json)
+    }
+
+    fun addRecentPlace(place: PlaceDetailUiModel) {
+        val list = getRecentPlacesList().toMutableList()
+        list.removeAll { it.placeId == place.placeId }
+        list.add(0, place)
+        if (list.size > 15) {
+            list.removeLast()
+        }
+        setRecentPlacesList(list)
+    }
+
+    fun removeRecentPlace(placeId: String) {
+        val list = getRecentPlacesList().toMutableList()
+        list.removeAll { it.placeId == placeId }
+        setRecentPlacesList(list)
+    }
+
     // ====== TRACKING ======
     fun getTrackingHistoryState(): Boolean {
         return _storage.getBoolean(PrefKeys.trackingHistory, true)

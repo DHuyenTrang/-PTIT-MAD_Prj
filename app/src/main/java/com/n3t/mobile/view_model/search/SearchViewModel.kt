@@ -6,7 +6,9 @@ import com.n3t.mobile.data.model.api_util.Either
 import com.n3t.mobile.data.model.api_util.ErrorType
 import com.n3t.mobile.data.model.place_flow.CoordinateModel
 import com.n3t.mobile.data.model.place_flow.PlaceSuggestionUiModel
+import com.n3t.mobile.data.model.place_flow.PlaceDetailUiModel
 import com.n3t.mobile.data.repositories.PlaceRepository
+import com.n3t.mobile.data.datasources.local.AppStore
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -37,16 +39,28 @@ data class OpenPlaceDetailEvent(
 
 class SearchViewModel(
     private val placeRepository: PlaceRepository,
+    private val appStore: AppStore,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SearchUiState())
     val uiState: StateFlow<SearchUiState> = _uiState.asStateFlow()
+
+    private val _recentSearches = MutableStateFlow<List<PlaceDetailUiModel>>(emptyList())
+    val recentSearches: StateFlow<List<PlaceDetailUiModel>> = _recentSearches.asStateFlow()
 
     private val _openPlaceDetail = MutableSharedFlow<OpenPlaceDetailEvent>()
     val openPlaceDetail: SharedFlow<OpenPlaceDetailEvent> = _openPlaceDetail.asSharedFlow()
 
     private var searchJob: Job? = null
     private var sessionToken: String? = null
+
+    init {
+        loadRecentSearches()
+    }
+
+    private fun loadRecentSearches() {
+        _recentSearches.value = appStore.getRecentPlacesList()
+    }
 
     fun onQueryChanged(query: String, currentLocation: CoordinateModel?) {
         _uiState.update {
@@ -70,6 +84,7 @@ class SearchViewModel(
                     errorMessage = null,
                 )
             }
+            loadRecentSearches()
             return
         }
 
@@ -116,6 +131,21 @@ class SearchViewModel(
                     sessionToken = activeSessionToken,
                     fallbackTitle = item.title,
                     fallbackSubtitle = item.subtitle,
+                    distanceMeters = item.distanceMeters ?: -1,
+                )
+            )
+        }
+    }
+
+    fun onRecentSearchSelected(item: PlaceDetailUiModel) {
+        val activeSessionToken = sessionToken ?: UUID.randomUUID().toString()
+        viewModelScope.launch {
+            _openPlaceDetail.emit(
+                OpenPlaceDetailEvent(
+                    placeId = item.placeId,
+                    sessionToken = activeSessionToken,
+                    fallbackTitle = item.name,
+                    fallbackSubtitle = item.formattedAddress,
                     distanceMeters = item.distanceMeters ?: -1,
                 )
             )

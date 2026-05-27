@@ -30,8 +30,8 @@ val viewModelModule = module {
     viewModel { VerifyOtpViewModel(get(), get()) }
     viewModel { SplashViewModel(get()) }
     viewModel { MapViewModel(get(), get(), get()) }
-    viewModel { SearchViewModel(get()) }
-    viewModel { DetailPlaceViewModel(get()) }
+    viewModel { SearchViewModel(get(), get()) }
+    viewModel { DetailPlaceViewModel(get(), get()) }
     viewModel { RoutingViewModel(get()) }
     viewModel { NavigationViewModel(get()) }
     viewModel { SettingViewModel(get(), get()) }
@@ -39,7 +39,7 @@ val viewModelModule = module {
     viewModel { LicensePlateViewModel(get()) }
     viewModel { VoiceAssistantViewModel(get()) }
     viewModel { MovingHistoryViewModel(get()) }
-    viewModel { MovingHistoryDetailViewModel() }
+    single { MovingHistoryDetailViewModel() }
     viewModel { MoveHistoryListenViewModel() }
     single { AppSettingViewModel(get(), get(), get()) }
 }
