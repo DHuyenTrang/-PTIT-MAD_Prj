@@ -25,7 +25,7 @@ public class AuthController {
 
     @PostMapping("/login")
     @Operation(summary = "Gửi OTP đăng nhập về email")
-    /** Xu ly request API hoac goi dich vu ben ngoai trong ham sendLoginOtp. */
+    /** Xu ly request API hoac goi dich vu ben ngoai trong  ham sendLoginOtp. */
     public ResponseEntity<ApiResponse<Void>> sendLoginOtp(@Valid @RequestBody EmailRequest request) {
         authService.sendLoginOtp(request.getEmail());
         return ResponseEntity.ok(ApiResponse.success("OTP đã được gửi đến email của bạn!", null));
